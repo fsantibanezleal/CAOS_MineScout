@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/fsantibanezleal/CAOS_MineScout/main/docs/contracts/schemas/minescout-recourse-result.schema.json",
+  "title": "MineScout budgeted recourse result",
+  "type": "object",
+  "required": ["schema", "algorithm", "request_sha256", "uncertainty_budget", "uncertainty_scenarios", "protected_commitment", "worst_case", "scenario_results", "synthetic_only", "safety_clearance"],
+  "properties": {
+    "schema": {"const": "minescout.recourse-result/v1"},
+    "algorithm": {"const": "budgeted-common-commitment-exact-recourse/v1"},
+    "request_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "uncertainty_budget": {"type": "integer", "minimum": 0, "maximum": 4},
+    "uncertainty_scenarios": {"type": "integer", "minimum": 1, "maximum": 128},
+    "protected_commitment": {"oneOf": [{"type": "null"}, {"type": "object", "required": ["task_id", "robot_id"], "properties": {"task_id": {"type": "string"}, "robot_id": {"type": "string"}}, "additionalProperties": false}]},
+    "worst_case": {"type": "object", "required": ["covered_priority", "uncovered_priority", "total_time_s", "total_energy_wh"], "properties": {"covered_priority": {"type": "number", "minimum": 0}, "uncovered_priority": {"type": "number", "minimum": 0}, "total_time_s": {"type": "number", "minimum": 0}, "total_energy_wh": {"type": "number", "minimum": 0}}, "additionalProperties": false},
+    "scenario_results": {"type": "array", "minItems": 1, "maxItems": 128, "items": {"type": "object", "required": ["scenario_id", "closed_edge_ids", "battery_scale", "assignments", "unassigned_task_ids", "covered_priority", "total_time_s", "total_energy_wh"], "properties": {"scenario_id": {"type": "string"}, "closed_edge_ids": {"type": "array", "items": {"type": "string"}}, "battery_scale": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}, "assignments": {"type": "array", "items": {"type": "object", "required": ["robot_id", "task_ids", "edge_ids", "estimated_energy_wh", "elapsed_s"], "properties": {"robot_id": {"type": "string"}, "task_ids": {"type": "array", "items": {"type": "string"}}, "edge_ids": {"type": "array", "items": {"type": "string"}}, "estimated_energy_wh": {"type": "number", "minimum": 0}, "elapsed_s": {"type": "number", "minimum": 0}}, "additionalProperties": false}}, "unassigned_task_ids": {"type": "array", "items": {"type": "string"}}, "covered_priority": {"type": "number", "minimum": 0}, "total_time_s": {"type": "number", "minimum": 0}, "total_energy_wh": {"type": "number", "minimum": 0}}, "additionalProperties": false}},
+    "synthetic_only": {"const": true},
+    "safety_clearance": {"type": "null"}
+  },
+  "additionalProperties": false
+}

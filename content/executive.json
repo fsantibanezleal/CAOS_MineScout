@@ -1,0 +1,584 @@
+{
+  "title": {
+    "en": "Post-blast inspection planning under uncertainty",
+    "es": "Planificación de inspecciones post tronadura bajo incertidumbre"
+  },
+  "key_statement": {
+    "en": "Blasting can leave unstable ground and lingering gases, while manual inspection exposes people and delays work. Teams need a way to rehearse robot assignments under explicit constraints.",
+    "es": "La tronadura puede dejar terreno inestable y gases persistentes, mientras la inspección manual expone personas y demora el trabajo. Los equipos necesitan ensayar asignaciones robóticas con restricciones explícitas."
+  },
+  "headline_figures": [
+    {
+      "heading": {
+        "en": "A field inspection at depth",
+        "es": "Inspección de campo en profundidad"
+      },
+      "value": {
+        "en": "700 m",
+        "es": "700 m"
+      },
+      "unit": {
+        "en": "depth of the demonstrated post-blast mission",
+        "es": "profundidad de la misión post tronadura demostrada"
+      },
+      "source": "field-uav"
+    },
+    {
+      "heading": {
+        "en": "Mining fatalities in 2024",
+        "es": "Fatalidades mineras en 2024"
+      },
+      "value": {
+        "en": "31",
+        "es": "31"
+      },
+      "unit": {
+        "en": "US mining fatalities across sectors; not all addressable by robots",
+        "es": "fatalidades mineras en Estados Unidos; no todas abordables con robots"
+      },
+      "source": "msha"
+    }
+  ],
+  "pain": {
+    "key_message": {
+      "en": "Post-blast checks must happen before people return, in conditions that can be hazardous and slow to inspect.",
+      "es": "Las revisiones post tronadura deben ocurrir antes del retorno de personas, en condiciones potencialmente peligrosas y lentas de inspeccionar."
+    },
+    "paragraphs": [
+      {
+        "en": "After blasting, mine teams need to check for unstable ground and gases left by explosives before excavation resumes. Manual entry into the affected area creates exposure, while waiting for a check can extend the production cycle.",
+        "es": "Después de una tronadura, los equipos deben revisar terreno inestable y gases de explosivos antes de reanudar la excavación. El ingreso manual expone al personal y esperar la revisión puede extender el ciclo productivo."
+      },
+      {
+        "en": "A field study demonstrated aerial inspection about forty minutes after a large-scale blast at a depth of seven hundred metres. That is evidence of feasibility in one setting, not a measured industry-wide reduction in injury or delay.",
+        "es": "Un estudio demostró inspección aérea unos cuarenta minutos después de una tronadura a setecientos metros de profundidad. Es evidencia de factibilidad en un contexto, no de una reducción general de lesiones o demoras."
+      }
+    ],
+    "bearers": [
+      {
+        "who": {
+          "en": "Mine safety and ventilation teams",
+          "es": "Equipos de seguridad y ventilación minera"
+        },
+        "cost": {
+          "en": "Exposure during checks and responsibility for deciding when conditions permit return",
+          "es": "Exposición durante revisiones y responsabilidad de decidir cuándo se puede volver"
+        },
+        "measure": {
+          "en": "Time from blast to documented inspection and authorized re-entry",
+          "es": "Tiempo desde tronadura hasta inspección documentada y reingreso autorizado"
+        }
+      },
+      {
+        "who": {
+          "en": "Shift planners",
+          "es": "Planificadores de turno"
+        },
+        "cost": {
+          "en": "Work waits while inspection tasks are completed and findings are reconciled",
+          "es": "El trabajo espera mientras se completan inspecciones y se concilian hallazgos"
+        },
+        "measure": {
+          "en": "Inspection duration and resulting idle time, measured at the site",
+          "es": "Duración de inspección y tiempo inactivo resultante, medidos en faena"
+        }
+      },
+      {
+        "who": {
+          "en": "Robotics engineers",
+          "es": "Ingenieros en robótica"
+        },
+        "cost": {
+          "en": "Mission plans must fit limited endurance, connectivity and difficult terrain",
+          "es": "Los planes deben ajustarse a autonomía limitada, conectividad y terreno difícil"
+        },
+        "measure": {
+          "en": "Task coverage, flight time, battery reserve and communication availability",
+          "es": "Cobertura de tareas, tiempo de vuelo, reserva de batería y conectividad"
+        }
+      }
+    ],
+    "figures": [
+      {
+        "heading": {
+          "en": "A demonstrated inspection depth",
+          "es": "Profundidad de inspección demostrada"
+        },
+        "value": {
+          "en": "700 m",
+          "es": "700 m"
+        },
+        "unit": {
+          "en": "underground depth in one field demonstration",
+          "es": "profundidad subterránea en una demostración"
+        },
+        "source": "field-uav"
+      },
+      {
+        "heading": {
+          "en": "Mining fatalities",
+          "es": "Fatalidades mineras"
+        },
+        "value": {
+          "en": "31",
+          "es": "31"
+        },
+        "unit": {
+          "en": "US fatalities in fiscal 2024 across the mining industry",
+          "es": "fatalidades en Estados Unidos durante el año fiscal 2024 en toda la minería"
+        },
+        "source": "msha"
+      }
+    ],
+    "causes": [
+      {
+        "cause": {
+          "en": "Hazards created or exposed by blasting, including unstable ground and residual gases",
+          "es": "Peligros creados o expuestos por tronadura, como terreno inestable y gases residuales"
+        },
+        "weight": null,
+        "weight_note": {
+          "en": "No comparable public data quantify this share across mines and operating conditions.",
+          "es": "No hay datos públicos comparables que cuantifiquen esta proporción entre minas y condiciones operativas."
+        }
+      },
+      {
+        "cause": {
+          "en": "Inspection tasks span multiple locations and require coordinated coverage",
+          "es": "Las tareas de inspección abarcan varias ubicaciones y requieren cobertura coordinada"
+        },
+        "weight": null,
+        "weight_note": {
+          "en": "Published deployments show feasibility but do not estimate the industry-wide share.",
+          "es": "Los despliegues publicados muestran factibilidad, pero no estiman la proporción en toda la industria."
+        }
+      },
+      {
+        "cause": {
+          "en": "Robot endurance, terrain and communications constrain how quickly checks can be completed",
+          "es": "La autonomía, el terreno y las comunicaciones limitan la rapidez de las revisiones"
+        },
+        "weight": null,
+        "weight_note": {
+          "en": "The available field studies do not provide a representative causal breakdown.",
+          "es": "Los estudios de campo disponibles no ofrecen un desglose causal representativo."
+        }
+      }
+    ]
+  },
+  "context": {
+    "key_message": {
+      "en": "Inspection joins sensing, mission planning and a human authority decision.",
+      "es": "La inspección integra sensores, planificación de misión y una decisión bajo autoridad humana."
+    },
+    "paragraphs": [
+      {
+        "en": "Underground workings combine poor visibility, changing access, limited communication and geometry that may change after blasting. Aerial robots can reach rough or elevated areas, but their endurance and measurement quality are bounded.",
+        "es": "Las labores subterráneas combinan baja visibilidad, acceso cambiante, comunicación limitada y geometría que puede cambiar tras la tronadura. Los robots aéreos alcanzan zonas difíciles, pero su autonomía y calidad de medición son acotadas."
+      }
+    ],
+    "setting": {
+      "en": "Underground mine operations coordinating safety checks, ventilation information, inspection tasks and robotic platforms",
+      "es": "Operaciones mineras subterráneas que coordinan revisiones de seguridad, información de ventilación, tareas de inspección y plataformas robóticas"
+    },
+    "forces": [
+      {
+        "force": {
+          "en": "Post-blast hazards require checks before work resumes",
+          "es": "Los peligros post tronadura exigen revisiones antes de reanudar labores"
+        },
+        "direction": "steady"
+      },
+      {
+        "force": {
+          "en": "Robotic inspection is moving from demonstrations toward field deployment",
+          "es": "La inspección robótica avanza desde demostraciones hacia despliegues de campo"
+        },
+        "direction": "rising"
+      },
+      {
+        "force": {
+          "en": "Battery and communications remain operational constraints",
+          "es": "La batería y las comunicaciones siguen siendo restricciones operacionales"
+        },
+        "direction": "steady"
+      }
+    ],
+    "evidence": [
+      {
+        "statement": {
+          "en": "A peer-reviewed field demonstration combined gas monitoring, visual inspection and LiDAR change detection after blasting.",
+          "es": "Una demostración revisada por pares combinó monitoreo de gases, inspección visual y detección de cambios LiDAR tras tronadura."
+        },
+        "source": "field-uav"
+      }
+    ]
+  },
+  "situation": {
+    "key_message": {
+      "en": "Robotic inspection is demonstrated, while task allocation and assurance still need site-specific validation.",
+      "es": "La inspección robótica ya se ha demostrado, pero asignación y aseguramiento requieren validación en cada faena."
+    },
+    "roles": [
+      {
+        "role": {
+          "en": "Mine safety engineer",
+          "es": "Ingeniero de seguridad minera"
+        },
+        "decides": {
+          "en": "Which checks and exclusion zones are mandatory",
+          "es": "Qué revisiones y zonas de exclusión son obligatorias"
+        },
+        "needs": {
+          "en": "Traceable observations and authority over re-entry",
+          "es": "Observaciones trazables y autoridad sobre el reingreso"
+        }
+      },
+      {
+        "role": {
+          "en": "Shift planner",
+          "es": "Planificador de turno"
+        },
+        "decides": {
+          "en": "Inspection priorities and timing",
+          "es": "Prioridades y tiempos de inspección"
+        },
+        "needs": {
+          "en": "Coverage, duration and explicit infeasibility",
+          "es": "Cobertura, duración e inviabilidad explícita"
+        }
+      },
+      {
+        "role": {
+          "en": "Robotics engineer",
+          "es": "Ingeniero en robótica"
+        },
+        "decides": {
+          "en": "Robot capabilities and feasible missions",
+          "es": "Capacidades del robot y misiones factibles"
+        },
+        "needs": {
+          "en": "Validated maps, endurance and communications constraints",
+          "es": "Mapas validados y restricciones de autonomía y comunicaciones"
+        }
+      }
+    ],
+    "interaction": {
+      "en": "The planner proposes inspection tasks, robotics engineers check platform feasibility, and mine safety staff retain the authority to decide whether work may resume.",
+      "es": "El planificador propone tareas, robótica verifica factibilidad y seguridad minera conserva la autoridad para decidir si se reanudan los trabajos."
+    },
+    "state_of_the_art": [
+      {
+        "approach": {
+          "en": "Manual post-blast inspection",
+          "es": "Inspección manual post tronadura"
+        },
+        "achieves": {
+          "en": "Direct human assessment with established site procedures",
+          "es": "Evaluación humana directa con procedimientos establecidos"
+        },
+        "falls_short": {
+          "en": "Requires personnel to enter or approach the affected area",
+          "es": "Requiere que el personal entre o se acerque al área afectada"
+        },
+        "source": "field-uav"
+      },
+      {
+        "approach": {
+          "en": "Single aerial robot inspection",
+          "es": "Inspección con un robot aéreo"
+        },
+        "achieves": {
+          "en": "Can gather gas, visual and mapping observations in rough terrain",
+          "es": "Puede reunir datos de gases, visuales y cartográficos en terreno difícil"
+        },
+        "falls_short": {
+          "en": "Flight time and coverage limit mission scope",
+          "es": "El tiempo de vuelo y la cobertura limitan el alcance"
+        },
+        "source": "field-uav"
+      },
+      {
+        "approach": {
+          "en": "Multi-agent task allocation",
+          "es": "Asignación de tareas multiagente"
+        },
+        "achieves": {
+          "en": "Coordinates inspection tasks across several aerial agents",
+          "es": "Coordina tareas de inspección entre varios agentes aéreos"
+        },
+        "falls_short": {
+          "en": "Demonstrated deployments do not establish safety certification or broad transferability",
+          "es": "Los despliegues demostrados no establecen certificación de seguridad ni transferencia general"
+        },
+        "source": "multi-agent"
+      }
+    ],
+    "status": {
+      "heading": {
+        "en": "US mining fatalities",
+        "es": "Fatalidades mineras en Estados Unidos"
+      },
+      "value": {
+        "en": "31",
+        "es": "31"
+      },
+      "unit": {
+        "en": "fatalities in fiscal 2024",
+        "es": "fatalidades en el año fiscal 2024"
+      },
+      "date": {
+        "en": "Fiscal year 2024",
+        "es": "Año fiscal 2024"
+      },
+      "source": "msha"
+    }
+  },
+  "trends": {
+    "key_message": {
+      "en": "Field robotics and planning research are advancing, but validation remains local and evidence-limited.",
+      "es": "La robótica de campo y la planificación avanzan, pero la validación sigue siendo local y limitada."
+    },
+    "items": [
+      {
+        "trend": {
+          "en": "Aerial inspection field deployments are becoming more capable",
+          "es": "Los despliegues de inspección aérea son cada vez más capaces"
+        },
+        "kind": "technological",
+        "direction": "rising",
+        "horizon": "two_years",
+        "signal": {
+          "statement": {
+            "en": "Published work demonstrates multi-agent inspection tasks in an underground mine.",
+            "es": "Un estudio publicado demuestra tareas de inspección multiagente en una mina subterránea."
+          },
+          "source": "multi-agent"
+        },
+        "effect": {
+          "en": "Robotics engineers can evaluate coordinated missions, while safety engineers still require local assurance.",
+          "es": "Robótica puede evaluar misiones coordinadas, mientras seguridad aún requiere aseguramiento local."
+        },
+        "confidence": "medium"
+      },
+      {
+        "trend": {
+          "en": "Post-blast robot inspection is moving into realistic field conditions",
+          "es": "La inspección robótica post tronadura opera en condiciones de campo realistas"
+        },
+        "kind": "practice",
+        "direction": "rising",
+        "horizon": "now",
+        "signal": {
+          "statement": {
+            "en": "A field study reports gas and visual inspection after a large underground blast.",
+            "es": "Un estudio de campo reporta inspección de gases y visual tras una gran tronadura subterránea."
+          },
+          "source": "field-uav"
+        },
+        "effect": {
+          "en": "Planners can consider robotic rehearsal, but local procedures remain controlling.",
+          "es": "Planificación puede considerar ensayos robóticos, pero mandan los procedimientos locales."
+        },
+        "confidence": "medium"
+      },
+      {
+        "trend": {
+          "en": "Mine safety risks remain material across the industry",
+          "es": "Los riesgos de seguridad siguen siendo relevantes en la minería"
+        },
+        "kind": "regulatory",
+        "direction": "steady",
+        "horizon": "now",
+        "signal": {
+          "statement": {
+            "en": "The US agency reported 31 mining fatalities in fiscal 2024.",
+            "es": "La agencia estadounidense reportó 31 fatalidades mineras durante el año fiscal 2024."
+          },
+          "source": "msha"
+        },
+        "effect": {
+          "en": "Safety roles need measurable evidence; the total does not show which incidents robots could address.",
+          "es": "Seguridad necesita evidencia medible; el total no indica qué incidentes podrían abordar los robots."
+        },
+        "confidence": "high"
+      }
+    ]
+  },
+  "proposal": {
+    "key_message": {
+      "en": "Rehearse constrained mission plans with synthetic scenarios, then validate every assumption with site experts.",
+      "es": "Ensayar misiones con escenarios sintéticos y validar cada supuesto con especialistas de la faena."
+    },
+    "paragraphs": [
+      {
+        "en": "A useful planning process makes tasks, constraints and unassigned work visible before a robot enters the mine. It compares algorithms on repeatable scenarios and preserves human authority over operational decisions.",
+        "es": "Un proceso útil hace visibles tareas, restricciones y trabajo no asignado antes de que un robot entre a la mina. Compara algoritmos en escenarios repetibles y conserva la autoridad humana sobre decisiones operacionales."
+      }
+    ],
+    "four_cs": [
+      {
+        "c": {
+          "en": "Choice",
+          "es": "Elección"
+        },
+        "applies": {
+          "en": "Compare feasible assignments and keep infeasible work visible.",
+          "es": "Comparar asignaciones factibles y mantener visible el trabajo inviable."
+        }
+      },
+      {
+        "c": {
+          "en": "Context",
+          "es": "Contexto"
+        },
+        "applies": {
+          "en": "Represent the drift graph, battery and communication assumptions explicitly.",
+          "es": "Representar explícitamente galerías, batería y supuestos de comunicación."
+        }
+      },
+      {
+        "c": {
+          "en": "Cost",
+          "es": "Costo"
+        },
+        "applies": {
+          "en": "Measure flight time, energy and uncovered priority without pricing unmeasured harm.",
+          "es": "Medir tiempo, energía y prioridad no cubierta sin asignar costo a daños no medidos."
+        }
+      },
+      {
+        "c": {
+          "en": "Control",
+          "es": "Control"
+        },
+        "applies": {
+          "en": "Keep all operational release decisions with mine safety authorities.",
+          "es": "Mantener toda decisión de liberación operacional en autoridades de seguridad minera."
+        }
+      }
+    ],
+    "actions": [
+      {
+        "action": {
+          "en": "Define required post-blast checks and exclusion zones.",
+          "es": "Definir revisiones post tronadura y zonas de exclusión."
+        },
+        "owner": {
+          "en": "Mine safety engineer",
+          "es": "Ingeniero de seguridad minera"
+        },
+        "horizon": {
+          "en": "Before scenario design",
+          "es": "Antes de diseñar escenarios"
+        },
+        "check": {
+          "en": "Each task maps to an approved procedure and responsible role.",
+          "es": "Cada tarea corresponde a un procedimiento aprobado y responsable."
+        }
+      },
+      {
+        "action": {
+          "en": "Measure robot speed, reserve and communication limits.",
+          "es": "Medir velocidad, reserva y límites de comunicación."
+        },
+        "owner": {
+          "en": "Robotics engineer",
+          "es": "Ingeniero en robótica"
+        },
+        "horizon": {
+          "en": "Before field evaluation",
+          "es": "Antes de evaluar en terreno"
+        },
+        "check": {
+          "en": "Inputs are backed by platform records and bounded tests.",
+          "es": "Los datos se respaldan con registros de plataforma y pruebas acotadas."
+        }
+      },
+      {
+        "action": {
+          "en": "Compare rehearsal assignments against exact small-case baselines.",
+          "es": "Comparar asignaciones con referencias exactas en casos pequeños."
+        },
+        "owner": {
+          "en": "Shift planner",
+          "es": "Planificador de turno"
+        },
+        "horizon": {
+          "en": "During pilot review",
+          "es": "Durante revisión piloto"
+        },
+        "check": {
+          "en": "Coverage, duration, energy and refusal cases are reported.",
+          "es": "Se reportan cobertura, duración, energía y casos rechazados."
+        }
+      }
+    ],
+    "risks": [
+      {
+        "en": "Synthetic graphs and scalar energy may misrepresent actual flight and mine conditions.",
+        "es": "Los grafos sintéticos y energía escalar pueden representar mal el vuelo y las condiciones reales."
+      }
+    ],
+    "unknowns": [
+      {
+        "en": "No operator has validated the model, data rights or operational usefulness.",
+        "es": "Ningún operador ha validado el modelo, derechos de datos ni utilidad operacional."
+      }
+    ],
+    "handoff": {
+      "en": "The technical view explores reproducible mission assignment on synthetic graphs only.",
+      "es": "La vista técnica explora asignación reproducible sólo en grafos sintéticos."
+    }
+  },
+  "illustrations": {
+    "pain": {
+      "file": "illustrations/pain.svg",
+      "caption": {
+        "en": "After a blast, inspection must precede re-entry.",
+        "es": "Tras una tronadura, la inspección debe preceder al reingreso."
+      }
+    },
+    "situation": {
+      "file": "illustrations/situation.svg",
+      "caption": {
+        "en": "Robots gather observations; people retain authority.",
+        "es": "Los robots reúnen observaciones; las personas conservan la autoridad."
+      }
+    },
+    "proposal": {
+      "file": "illustrations/proposal.svg",
+      "caption": {
+        "en": "Rehearse constraints before field validation.",
+        "es": "Ensayar restricciones antes de validar en terreno."
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "field-uav",
+      "title": {
+        "en": "Autonomous UAV safety inspection and gas monitoring after blasting",
+        "es": "Inspección autónoma con UAV y monitoreo de gases después de tronadura"
+      },
+      "url": "https://doi.org/10.1002/rob.22500"
+    },
+    {
+      "id": "multi-agent",
+      "title": {
+        "en": "Multi-agent aerial mission deployment in underground mines",
+        "es": "Despliegue de misiones aéreas multiagente en minas subterráneas"
+      },
+      "url": "https://arxiv.org/abs/2501.10262"
+    },
+    {
+      "id": "msha",
+      "title": {
+        "en": "Mine Safety and Health at a Glance, fiscal year 2024",
+        "es": "Seguridad y salud minera en cifras, año fiscal 2024"
+      },
+      "url": "https://www.msha.gov/sites/default/files/Data_Reports/Charts/FY2024-MSHA-ataGlance-1-31-2025.pdf"
+    }
+  ]
+}
+

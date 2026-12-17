@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/fsantibanezleal/CAOS_MineScout/main/docs/contracts/schemas/minescout-input.schema.json",
+  "title": "MineScout synthetic mission input",
+  "type": "object",
+  "required": ["schema", "time_limit_s", "nodes", "edges", "robots", "tasks"],
+  "properties": {
+    "schema": { "const": "minescout.input/v2" },
+    "time_limit_s": { "type": "number", "exclusiveMinimum": 0 },
+    "nodes": { "type": "array", "maxItems": 500, "items": { "$ref": "#/$defs/node" } },
+    "edges": { "type": "array", "maxItems": 2000, "items": { "$ref": "#/$defs/edge" } },
+    "robots": { "type": "array", "maxItems": 20, "items": { "$ref": "#/$defs/robot" } },
+    "tasks": { "type": "array", "maxItems": 200, "items": { "$ref": "#/$defs/task" } }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "id": { "type": "string", "minLength": 1 },
+    "node": { "type": "object", "required": ["id"], "properties": { "id": { "$ref": "#/$defs/id" } }, "additionalProperties": false },
+    "edge": { "type": "object", "required": ["id", "from", "to", "length_m", "hazard_index"], "properties": { "id": { "$ref": "#/$defs/id" }, "from": { "$ref": "#/$defs/id" }, "to": { "$ref": "#/$defs/id" }, "length_m": { "type": "number", "minimum": 0 }, "hazard_index": { "type": "number", "minimum": 0, "maximum": 1 }, "closed": { "type": "boolean" } }, "additionalProperties": false },
+    "robot": { "type": "object", "required": ["id", "node", "speed_mps", "battery_wh", "reserve_fraction", "wh_per_m"], "properties": { "id": { "$ref": "#/$defs/id" }, "node": { "$ref": "#/$defs/id" }, "speed_mps": { "type": "number", "exclusiveMinimum": 0 }, "battery_wh": { "type": "number", "minimum": 0 }, "reserve_fraction": { "type": "number", "minimum": 0, "maximum": 1 }, "wh_per_m": { "type": "number", "minimum": 0 } }, "additionalProperties": false },
+    "task": { "type": "object", "required": ["id", "node", "priority", "duration_s"], "properties": { "id": { "$ref": "#/$defs/id" }, "node": { "$ref": "#/$defs/id" }, "priority": { "type": "number", "minimum": 0 }, "duration_s": { "type": "number", "minimum": 0 } }, "additionalProperties": false }
+  }
+}
+

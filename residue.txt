@@ -1,0 +1,282 @@
+::error::370 line(s) of the template's example remain in this product:
+  data-pipeline/README.md:14: the example SIR model
+  data-pipeline/pipeline/__init__.py:3: prose about the example engine
+  data-pipeline/pipeline/cases/example_case.py:28: an example case id
+  data-pipeline/pipeline/cases/example_case.py:34: an example case id
+  data-pipeline/pipeline/cases/example_case.py:35: an example case id
+  data-pipeline/pipeline/cases/example_case.py:39: an example case id
+  data-pipeline/pipeline/cases/example_case.py:40: an example case id
+  data-pipeline/pipeline/cases/example_case.py:44: an example case id
+  data-pipeline/pipeline/cases/example_case.py:45: an example case id
+  data-pipeline/pipeline/cases/example_case.py:49: an example case id
+  data-pipeline/pipeline/cases/example_case.py:50: an example case id
+  data-pipeline/pipeline/cases/example_case.py:54: an example case id
+  data-pipeline/pipeline/cases/example_case.py:55: an example case id
+  data-pipeline/pipeline/core/manifest.py:12: an example contract schema id
+  data-pipeline/pipeline/core/manifest.py:13: an example contract schema id
+  data-pipeline/pipeline/core/manifest.py:38: the example SIR model
+  data-pipeline/pipeline/core/trace.py:7: an example contract schema id
+  data-pipeline/pipeline/io/contract.py:8: the example SIR model
+  data-pipeline/pipeline/io/schema.py:9: the example SIR model
+  data-pipeline/pipeline/model/__init__.py:2: the example SIR model
+  data-pipeline/pipeline/model/baseline.py:1: the example SIR model
+  data-pipeline/pipeline/model/sir.py:1: the example SIR model
+  data-pipeline/pipeline/model/sir.py:14: the example SIR model
+  data-pipeline/pipeline/oracles.py:7: an example reference
+  data-pipeline/pipeline/pipeline.py:7: an example case id
+  data-pipeline/pipeline/pipeline.py:8: an example case id
+  data-pipeline/pipeline/stages/infer.py:1: the example SIR model
+  data-pipeline/pipeline/stages/train.py:2: the example SIR model
+  data-pipeline/requirements.txt:3: the example SIR model
+  data/derived/CTRL_degenerate/trace.json:1: an example case id
+  data/derived/EX01_subcritical/trace.json:1: an example case id
+  data/derived/EX02_epidemic/trace.json:1: an example case id
+  data/derived/EX03_fast_burn/trace.json:1: an example case id
+  data/derived/EX04_slow_spread/trace.json:1: an example case id
+  data/derived/manifests/CTRL_degenerate.json:1: the example SIR model
+  data/derived/manifests/EX01_subcritical.json:1: the example SIR model
+  data/derived/manifests/EX02_epidemic.json:1: the example SIR model
+  data/derived/manifests/EX03_fast_burn.json:1: the example SIR model
+  data/derived/manifests/EX04_slow_spread.json:1: the example SIR model
+  data/derived/manifests/index.json:1: an example case id
+  docs/README.md:17: the example SIR model
+  docs/architecture/02_determinism-and-trace.md:7: an example contract schema id
+  docs/architecture/05_precompute-pipeline.md:10: the example SIR model
+  docs/architecture/08_data-contracts.md:34: an example contract schema id
+  docs/architecture/08_data-contracts.md:36: an example contract schema id
+  docs/architecture/08_data-contracts.md:39: an example contract schema id
+  docs/architecture/08_data-contracts.md:45: the example SIR model
+  docs/contracts/api.openapi.json:51: an example case id
+  docs/contracts/catalog.md:116: the example SIR model
+  docs/contracts/catalog.md:130: the example SIR model
+  docs/contracts/catalog.md:131: an example contract schema id
+  docs/contracts/catalog.md:132: an example contract schema id
+  docs/contracts/catalog.md:133: an example contract schema id
+  docs/contracts/examples/params-record.json:1: an example case id
+  docs/contracts/fixtures/data/derived/FX01_fixture/trace.json:1: an example contract schema id
+  docs/contracts/fixtures/data/derived/manifests/FX01_fixture.json:1: an example contract schema id
+  docs/contracts/fixtures/data/derived/manifests/index.json:1: an example contract schema id
+  docs/contracts/schemas/case-index.schema.json:10: an example contract schema id
+  docs/contracts/schemas/case-manifest.schema.json:10: an example contract schema id
+  docs/contracts/schemas/case-manifest.schema.json:46: an example contract schema id
+  docs/contracts/schemas/params-record.schema.json:5: the example SIR model
+  docs/contracts/schemas/surrogate-model.schema.json:5: the example SIR model
+  docs/contracts/schemas/trace.schema.json:10: an example contract schema id
+  docs/design/features/repository/validation.md:25: the example SIR model
+  docs/design/measured-resources.md:101: an example case id
+  docs/design/measured-resources.md:102: an example case id
+  docs/design/measured-resources.md:103: an example case id
+  docs/design/measured-resources.md:104: an example case id
+  docs/design/measured-resources.md:105: an example case id
+  docs/design/measured-resources.md:154: an example case id
+  docs/design/measured-resources.md:155: an example case id
+  docs/design/measured-resources.md:157: an example case id
+  docs/design/measured-resources.md:158: an example case id
+  docs/design/measured-resources.md:161: an example case id
+  docs/frameworks.md:9: the example SIR model
+  docs/guides/01_precompute-pipeline.md:5: an example case id
+  docs/guides/08_notebooks.md:7: the example SIR model
+  docs/guides/09_method-tiers.md:5: the example SIR model
+  frontend/src/architecture/03-web-flow.svg:39: an example case id
+  frontend/src/architecture/04-the-science.svg:1: the example SIR model
+  frontend/src/architecture/04-the-science.svg:26: the example SIR model
+  frontend/src/architecture/04-the-science.svg:27: the example SIR model
+  frontend/src/architecture/index.ts:49: the example SIR model
+  frontend/src/architecture/index.ts:51: the example SIR model
+  frontend/src/content/citations.ts:9: an example reference
+  frontend/src/content/citations.ts:11: an example reference
+  frontend/src/content/citations.ts:16: an example reference
+  frontend/src/content/citations.ts:17: an example reference
+  frontend/src/engine/sir.ts:73: the example SIR model
+  frontend/src/engine/sir.ts:74: an example reference
+  frontend/src/lib/contract.gen.ts:80: an example case id
+  frontend/src/lib/contract.gen.ts:117: the example SIR model
+  frontend/src/lib/contract.gen.ts:139: an example contract schema id
+  frontend/src/lib/contract.gen.ts:157: an example contract schema id
+  frontend/src/lib/contract.gen.ts:183: an example contract schema id
+  frontend/src/lib/contract.gen.ts:224: an example contract schema id
+  frontend/src/lib/contract.gen.ts:245: the example SIR model
+  frontend/src/lib/contract.types.ts:38: an example contract schema id
+  frontend/src/lib/contract.types.ts:39: an example contract schema id
+  frontend/src/lib/contract.types.ts:40: an example contract schema id
+  frontend/src/pages/Experiments.tsx:171: an example reference
+  frontend/src/pages/Experiments.tsx:172: an example reference
+  frontend/src/pages/Introduction.tsx:131: the example SIR model
+  frontend/src/pages/Introduction.tsx:132: the example SIR model
+  frontend/src/pages/Introduction.tsx:135: an example reference
+  frontend/src/pages/Introduction.tsx:136: an example reference
+  frontend/src/pages/Methodology.tsx:18: the example SIR model
+  frontend/src/pages/Methodology.tsx:21: the example SIR model
+  frontend/src/pages/Methodology.tsx:118: the example SIR model
+  frontend/src/pages/Methodology.tsx:213: an example reference
+  frontend/src/pages/Methodology.tsx:214: an example reference
+  frontend/src/workbench/model.ts:9: the example immunisation variants
+  frontend/src/workbench/views.test.tsx:17: the example SIR model
+  frontend/src/workbench/views.test.tsx:19: the example SIR model
+  frontend/src/workbench/views.tsx:86: the example SIR model
+  frontend/src/workbench/views.tsx:144: the example SIR model
+  frontend/src/workbench/views.tsx:145: the example SIR model
+  frontend/src/workbench/views.tsx:146: the example SIR model
+  frontend/src/workbench/views.tsx:165: the example SIR model
+  frontend/src/workbench/views.tsx:166: the example SIR model
+  frontend/src/workbench/views.tsx:223: the example SIR model
+  frontend/src/workbench/views.tsx:246: the example SIR model
+  frontend/src/workbench/views.tsx:491: the example SIR model
+  frontend/src/workbench/views.tsx:496: the example immunisation variants
+  notebooks/README.md:53: the example SIR model
+  notebooks/en/01-getting-started/01-the-problem-and-the-data.ipynb:114: an example case id
+  notebooks/en/01-getting-started/01-the-problem-and-the-data.ipynb:115: an example case id
+  notebooks/en/01-getting-started/01-the-problem-and-the-data.ipynb:116: an example case id
+  notebooks/en/01-getting-started/01-the-problem-and-the-data.ipynb:117: an example case id
+  notebooks/en/01-getting-started/01-the-problem-and-the-data.ipynb:118: an example case id
+  notebooks/en/01-getting-started/01-the-problem-and-the-data.ipynb:119: an example contract schema id
+  notebooks/en/01-getting-started/01-the-problem-and-the-data.ipynb:120: an example case id
+  notebooks/en/01-getting-started/01-the-problem-and-the-data.ipynb:121: an example case id
+  notebooks/en/01-getting-started/01-the-problem-and-the-data.ipynb:134: an example case id
+  notebooks/en/01-getting-started/01-the-problem-and-the-data.ipynb:135: an example case id
+  notebooks/en/01-getting-started/01-the-problem-and-the-data.ipynb:202: the example SIR model
+  notebooks/en/01-getting-started/01-the-problem-and-the-data.ipynb:214: an example case id
+  notebooks/en/01-getting-started/01-the-problem-and-the-data.ipynb:236: an example case id
+  notebooks/en/01-getting-started/01-the-problem-and-the-data.ipynb:278: an example case id
+  notebooks/en/01-getting-started/01-the-problem-and-the-data.ipynb:345: an example case id
+  notebooks/en/01-getting-started/01-the-problem-and-the-data.ipynb:346: an example case id
+  notebooks/en/01-getting-started/01-the-problem-and-the-data.ipynb:347: an example case id
+  notebooks/en/01-getting-started/01-the-problem-and-the-data.ipynb:348: an example case id
+  notebooks/en/01-getting-started/01-the-problem-and-the-data.ipynb:349: an example case id
+  notebooks/en/01-getting-started/01-the-problem-and-the-data.ipynb:509: an example reference
+  notebooks/en/01-getting-started/01-the-problem-and-the-data.ipynb:510: an example reference
+  notebooks/en/01-getting-started/01-the-problem-and-the-data.ipynb:530: an example case id
+  notebooks/en/01-getting-started/01-the-problem-and-the-data.ipynb:531: an example case id
+  notebooks/en/01-getting-started/01-the-problem-and-the-data.ipynb:532: an example case id
+  notebooks/en/01-getting-started/01-the-problem-and-the-data.ipynb:533: an example case id
+  notebooks/en/01-getting-started/01-the-problem-and-the-data.ipynb:534: an example case id
+  notebooks/en/01-getting-started/01-the-problem-and-the-data.ipynb:535: an example case id
+  notebooks/en/01-getting-started/02-the-method-step-by-step.ipynb:10: the example SIR model
+  notebooks/en/01-getting-started/02-the-method-step-by-step.ipynb:113: the example SIR model
+  notebooks/en/01-getting-started/02-the-method-step-by-step.ipynb:121: the example SIR model
+  notebooks/en/01-getting-started/02-the-method-step-by-step.ipynb:149: an example case id
+  notebooks/en/01-getting-started/02-the-method-step-by-step.ipynb:189: an example case id
+  notebooks/en/01-getting-started/02-the-method-step-by-step.ipynb:241: an example case id
+  notebooks/en/01-getting-started/02-the-method-step-by-step.ipynb:366: an example case id
+  notebooks/en/01-getting-started/02-the-method-step-by-step.ipynb:399: an example case id
+  notebooks/en/01-getting-started/02-the-method-step-by-step.ipynb:400: an example case id
+  notebooks/en/01-getting-started/02-the-method-step-by-step.ipynb:401: an example case id
+  notebooks/en/01-getting-started/02-the-method-step-by-step.ipynb:402: an example case id
+  notebooks/en/01-getting-started/02-the-method-step-by-step.ipynb:588: an example reference
+  notebooks/en/01-getting-started/02-the-method-step-by-step.ipynb:593: the example SIR model
+  notebooks/en/01-getting-started/02-the-method-step-by-step.ipynb:610: an example case id
+  notebooks/en/01-getting-started/02-the-method-step-by-step.ipynb:611: an example case id
+  notebooks/en/01-getting-started/02-the-method-step-by-step.ipynb:612: an example case id
+  notebooks/en/01-getting-started/02-the-method-step-by-step.ipynb:613: an example case id
+  notebooks/en/01-getting-started/02-the-method-step-by-step.ipynb:614: an example case id
+  notebooks/en/01-getting-started/03-a-higher-order-solver.ipynb:10: the example SIR model
+  notebooks/en/01-getting-started/03-a-higher-order-solver.ipynb:24: the example SIR model
+  notebooks/en/01-getting-started/03-a-higher-order-solver.ipynb:111: the example SIR model
+  notebooks/en/01-getting-started/03-a-higher-order-solver.ipynb:133: an example case id
+  notebooks/en/01-getting-started/03-a-higher-order-solver.ipynb:149: the example SIR model
+  notebooks/en/01-getting-started/03-a-higher-order-solver.ipynb:300: an example case id
+  notebooks/en/01-getting-started/03-a-higher-order-solver.ipynb:342: an example case id
+  notebooks/en/01-getting-started/03-a-higher-order-solver.ipynb:375: an example case id
+  notebooks/en/01-getting-started/03-a-higher-order-solver.ipynb:376: an example case id
+  notebooks/en/01-getting-started/03-a-higher-order-solver.ipynb:377: an example case id
+  notebooks/en/01-getting-started/03-a-higher-order-solver.ipynb:378: an example case id
+  notebooks/en/01-getting-started/03-a-higher-order-solver.ipynb:542: an example case id
+  notebooks/en/01-getting-started/03-a-higher-order-solver.ipynb:543: an example case id
+  notebooks/en/01-getting-started/03-a-higher-order-solver.ipynb:544: an example case id
+  notebooks/en/01-getting-started/03-a-higher-order-solver.ipynb:545: an example case id
+  notebooks/en/01-getting-started/03-a-higher-order-solver.ipynb:546: an example case id
+  notebooks/en/02-threshold-and-final-size/01-the-threshold.ipynb:111: the example SIR model
+  notebooks/en/02-threshold-and-final-size/01-the-threshold.ipynb:113: the example immunisation variants
+  notebooks/en/02-threshold-and-final-size/01-the-threshold.ipynb:121: the example immunisation variants
+  notebooks/en/02-threshold-and-final-size/01-the-threshold.ipynb:134: an example case id
+  notebooks/en/02-threshold-and-final-size/01-the-threshold.ipynb:135: an example case id
+  notebooks/en/02-threshold-and-final-size/01-the-threshold.ipynb:136: an example case id
+  notebooks/en/02-threshold-and-final-size/01-the-threshold.ipynb:137: an example case id
+  notebooks/en/02-threshold-and-final-size/01-the-threshold.ipynb:138: an example case id
+  notebooks/en/02-threshold-and-final-size/01-the-threshold.ipynb:143: the example immunisation variants
+  notebooks/en/02-threshold-and-final-size/01-the-threshold.ipynb:148: the example immunisation variants
+  notebooks/en/02-threshold-and-final-size/01-the-threshold.ipynb:169: an example case id
+  notebooks/en/02-threshold-and-final-size/01-the-threshold.ipynb:170: an example case id
+  notebooks/en/02-threshold-and-final-size/01-the-threshold.ipynb:171: an example case id
+  notebooks/en/02-threshold-and-final-size/01-the-threshold.ipynb:172: an example case id
+  ... and 170 more
+Affected paths (79; detail limited to 200 hits):
+  data-pipeline/README.md
+  data-pipeline/pipeline/__init__.py
+  data-pipeline/pipeline/cases/example_case.py
+  data-pipeline/pipeline/core/manifest.py
+  data-pipeline/pipeline/core/trace.py
+  data-pipeline/pipeline/io/contract.py
+  data-pipeline/pipeline/io/schema.py
+  data-pipeline/pipeline/model/__init__.py
+  data-pipeline/pipeline/model/baseline.py
+  data-pipeline/pipeline/model/sir.py
+  data-pipeline/pipeline/oracles.py
+  data-pipeline/pipeline/pipeline.py
+  data-pipeline/pipeline/stages/infer.py
+  data-pipeline/pipeline/stages/train.py
+  data-pipeline/requirements.txt
+  data/derived/CTRL_degenerate/trace.json
+  data/derived/EX01_subcritical/trace.json
+  data/derived/EX02_epidemic/trace.json
+  data/derived/EX03_fast_burn/trace.json
+  data/derived/EX04_slow_spread/trace.json
+  data/derived/manifests/CTRL_degenerate.json
+  data/derived/manifests/EX01_subcritical.json
+  data/derived/manifests/EX02_epidemic.json
+  data/derived/manifests/EX03_fast_burn.json
+  data/derived/manifests/EX04_slow_spread.json
+  data/derived/manifests/index.json
+  docs/README.md
+  docs/architecture/02_determinism-and-trace.md
+  docs/architecture/05_precompute-pipeline.md
+  docs/architecture/08_data-contracts.md
+  docs/contracts/api.openapi.json
+  docs/contracts/catalog.md
+  docs/contracts/examples/params-record.json
+  docs/contracts/fixtures/data/derived/FX01_fixture/trace.json
+  docs/contracts/fixtures/data/derived/manifests/FX01_fixture.json
+  docs/contracts/fixtures/data/derived/manifests/index.json
+  docs/contracts/schemas/case-index.schema.json
+  docs/contracts/schemas/case-manifest.schema.json
+  docs/contracts/schemas/params-record.schema.json
+  docs/contracts/schemas/surrogate-model.schema.json
+  docs/contracts/schemas/trace.schema.json
+  docs/design/features/repository/validation.md
+  docs/design/measured-resources.md
+  docs/frameworks.md
+  docs/guides/01_precompute-pipeline.md
+  docs/guides/08_notebooks.md
+  docs/guides/09_method-tiers.md
+  frontend/src/architecture/03-web-flow.svg
+  frontend/src/architecture/04-the-science.svg
+  frontend/src/architecture/index.ts
+  frontend/src/content/citations.ts
+  frontend/src/engine/sir.ts
+  frontend/src/lib/contract.gen.ts
+  frontend/src/lib/contract.types.ts
+  frontend/src/pages/Experiments.tsx
+  frontend/src/pages/Introduction.tsx
+  frontend/src/pages/Methodology.tsx
+  frontend/src/workbench/model.ts
+  frontend/src/workbench/views.test.tsx
+  frontend/src/workbench/views.tsx
+  notebooks/README.md
+  notebooks/en/01-getting-started/01-the-problem-and-the-data.ipynb
+  notebooks/en/01-getting-started/02-the-method-step-by-step.ipynb
+  notebooks/en/01-getting-started/03-a-higher-order-solver.ipynb
+  notebooks/en/02-threshold-and-final-size/01-the-threshold.ipynb
+  notebooks/en/02-threshold-and-final-size/02-the-final-size.ipynb
+  notebooks/en/02-threshold-and-final-size/03-what-r0-prediction-misses.ipynb
+  notebooks/es/01-getting-started/01-the-problem-and-the-data.ipynb
+  notebooks/es/01-getting-started/02-the-method-step-by-step.ipynb
+  notebooks/es/01-getting-started/03-a-higher-order-solver.ipynb
+  notebooks/es/02-threshold-and-final-size/01-the-threshold.ipynb
+  notebooks/es/02-threshold-and-final-size/02-the-final-size.ipynb
+  notebooks/es/02-threshold-and-final-size/03-what-r0-prediction-misses.ipynb
+  tests/contracts/test_api.py
+  tests/contracts/test_readiness.py
+  tests/contracts/test_surrogate.py
+  tests/test_dormant_api.py
+  tests/test_manifest.py
+  tests/test_pipeline_smoke.py

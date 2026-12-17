@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/fsantibanezleal/CAOS_MineScout/main/docs/contracts/schemas/minescout-result.schema.json",
+  "title": "MineScout synthetic mission result",
+  "type": "object",
+  "required": ["schema", "algorithm", "input_sha256", "seed", "assignments", "unassigned_task_ids", "synthetic_only", "safety_clearance"],
+  "properties": {
+    "schema": { "const": "minescout.result/v1" },
+    "algorithm": { "type": "string" },
+    "input_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "seed": { "type": "integer" },
+    "assignments": { "type": "array", "items": { "type": "object", "required": ["robot_id", "task_ids", "edge_ids", "estimated_energy_wh", "elapsed_s"], "properties": { "robot_id": { "type": "string" }, "task_ids": { "type": "array", "items": { "type": "string" } }, "edge_ids": { "type": "array", "items": { "type": "string" } }, "estimated_energy_wh": { "type": "number", "minimum": 0 }, "elapsed_s": { "type": "number", "minimum": 0 } }, "additionalProperties": false } },
+    "unassigned_task_ids": { "type": "array", "items": { "type": "string" } },
+    "synthetic_only": { "const": true },
+    "safety_clearance": { "type": "null" }
+  },
+  "additionalProperties": false
+}
+

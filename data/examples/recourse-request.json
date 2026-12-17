@@ -1,0 +1,23 @@
+{
+  "schema": "minescout.recourse-request/v1",
+  "mission": {
+    "schema": "minescout.input/v2",
+    "time_limit_s": 180,
+    "nodes": [{"id": "entry"}, {"id": "junction"}, {"id": "face"}],
+    "edges": [
+      {"id": "e1", "from": "entry", "to": "junction", "length_m": 35, "hazard_index": 0.1},
+      {"id": "e2", "from": "junction", "to": "face", "length_m": 20, "hazard_index": 0.2}
+    ],
+    "robots": [
+      {"id": "uav-1", "node": "entry", "speed_mps": 1.2, "battery_wh": 600, "reserve_fraction": 0.25, "wh_per_m": 3},
+      {"id": "uav-2", "node": "junction", "speed_mps": 1.0, "battery_wh": 420, "reserve_fraction": 0.2, "wh_per_m": 2.8}
+    ],
+    "tasks": [
+      {"id": "inspect-face", "node": "face", "priority": 5, "duration_s": 120},
+      {"id": "inspect-junction", "node": "junction", "priority": 3, "duration_s": 45}
+    ]
+  },
+  "uncertain_edge_ids": ["e1", "e2"],
+  "battery_scales": [0.8],
+  "uncertainty_budget": 2
+}

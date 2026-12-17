@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" width="900" class="arch-svg" role="img" aria-label="MineScout synthetic graph planning model / Modelo de planificación sintética en grafo">
+  <style>
+    .arch-svg text { font-family: var(--font-sans); }
+    .arch-svg .node { fill: var(--color-surface); stroke: var(--color-accent); stroke-width: 3; }
+    .arch-svg .edge { stroke: var(--color-fg-subtle); stroke-width: 8; }
+    .arch-svg .box { fill: var(--color-surface); stroke: var(--color-border); stroke-width: 1; }
+    .arch-svg .title { fill: var(--color-fg); font-size: 19px; font-weight: 700; }
+    .arch-svg .label { fill: var(--color-fg); font-size: 14px; }
+    .arch-svg .sub { fill: var(--color-fg-subtle); font-size: 12px; }
+  </style>
+  <text class="title l-en" x="28" y="38">Synthetic mission graph and constrained assignment</text>
+  <text class="title l-es" x="28" y="38">Grafo sintético de misión y asignación restringida</text>
+  <path class="edge" d="M120 145 H450 M450 145 H780"/>
+  <circle class="node" cx="120" cy="145" r="40"/><circle class="node" cx="450" cy="145" r="40"/><circle class="node" cx="780" cy="145" r="40"/>
+  <text class="label" x="120" y="151" text-anchor="middle">entry</text>
+  <text class="label" x="450" y="151" text-anchor="middle">junction</text>
+  <text class="label" x="780" y="151" text-anchor="middle">task</text>
+  <text class="sub" x="285" y="91" text-anchor="middle">edge length · ordinal weight</text>
+  <text class="sub" x="615" y="91" text-anchor="middle">open or declared closed</text>
+  <rect class="box" x="50" y="250" width="245" height="112" rx="8"/>
+  <rect class="box" x="328" y="250" width="245" height="112" rx="8"/>
+  <rect class="box" x="606" y="250" width="245" height="112" rx="8"/>
+  <text class="label" x="72" y="282">Priority greedy / Prioridad voraz</text>
+  <text class="sub" x="72" y="310">route, reserve, time</text>
+  <text class="label" x="350" y="282">Sequential auction / Subasta</text>
+  <text class="sub" x="350" y="310">marginal bid with feasibility</text>
+  <text class="label" x="628" y="282">Finite recourse / Recourse finito</text>
+  <text class="sub" x="628" y="310">small declared scenario set</text>
+  <text class="sub l-en" x="450" y="414" text-anchor="middle">Synthetic inputs only · no sensing, safety clearance, or flight control</text>
+  <text class="sub l-es" x="450" y="414" text-anchor="middle">Sólo entradas sintéticas · sin sensores, autorización ni control de vuelo</text>
+</svg>

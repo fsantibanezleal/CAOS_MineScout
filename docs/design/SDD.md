@@ -1,0 +1,90 @@
+# System Design Document
+
+## Problem and non-goals
+
+Mine planning and robotics teams need reproducible rehearsal of autonomous aerial inspection after underground blasting. The research prototype plans task assignment and routes on explicitly synthetic graphs. It does not control robots, measure gas, assess ground stability, clear personnel entry, certify mine safety, or model a real site.
+
+## Executive brief
+
+Data file: content/executive.json
+
+The executive view frames this operational problem for mine safety, planning, and robotics roles. Its numerical claims must cite source evidence. No product effectiveness claim is made.
+
+## Research basis
+
+Nordström et al. document post-blast inspection for unstable ground and lingering gases, including a field demonstration at depth ([doi:10.1002/rob.22500](https://doi.org/10.1002/rob.22500)). Dahlquist et al. report auction task allocation and field deployment of three aerial agents underground ([study](https://arxiv.org/abs/2501.10262)). MSHA reports mining fatality counts across sectors ([FY2024 data](https://www.msha.gov/sites/default/files/Data_Reports/Charts/FY2024-MSHA-ataGlance-1-31-2025.pdf)); these counts do not establish robot-addressable risk. NVIDIA documents simulation, synthetic-data and model roles, including ([Isaac Sim 6.2 workstation requirements](https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-sim/latest/building-and-importing-robots-in-isaac-sim/01-getting-around-isaac-sim.html)) and ([Cosmos Transfer's structured visual transformations](https://developer.nvidia.com/blog/scale-synthetic-data-and-physical-ai-reasoning-with-nvidia-cosmos-world-foundation-models)); vendor material informs tool roles and device limits, not efficacy. See [research/problem-and-evidence.md](../research/problem-and-evidence.md).
+
+UNVERIFIED: no operator has validated MineScout's model, inputs, outputs, or safety boundary.
+
+## Sizing and contracts
+
+Input contract is JSON `minescout.input/v2`; output is `minescout.result/v1`. Schemas: `docs/contracts/schemas/minescout-input.schema.json` and `minescout-result.schema.json`. Distances use metres, speed metres/second, time seconds, energy watt-hours. Hazard index is ordinal [0,1], never probability. Reject duplicates, invalid references, nonfinite or out-of-range values. Enforced input limits are 500 nodes, 2,000 edges, 20 robots and 200 tasks. Recourse separately allows 6 tasks and 3 robots. Unmeasured performance at the caps remains provisional.
+
+## Technology and versions
+
+Python 3.12 standard library provides deterministic heap-based shortest paths and canonical JSON hashing. A React/TypeScript browser planner mirrors the Python baseline on the CPU, with a synthetic mission workbench, localized readouts, linked story and reproducibility display. The verified local device is an RTX 4070 with 8 GB VRAM. No GPU, ML model, CUDA, Blender, Isaac Sim or Cosmos dependency is installed in the product; NVIDIA simulation and world-model workflows are documented as deferred.
+
+## Resources
+
+| stage | memory | disk | time | where it runs |
+|---|---|---|---|---|
+| bake | target <512 MiB RSS; not yet measured | target <10 MiB artifacts; not yet measured | 2 s target at cap; not yet measured | local CPU |
+| tests | bounded fixtures; measured by runner | temporary only | suite duration recorded | local/CI CPU |
+| build | Node memory; not yet measured | dependency install + static output | build duration recorded | CI CPU |
+| deploy | static hosting | static artifact | hosted workflow duration | GitHub Pages |
+
+Current device is RTX 4070 with 8 GB VRAM, 47.7 GiB installed RAM and 0.6 GiB free project-drive space at the 2026-12-15 check. Isaac Sim is below its current workstation GPU and storage minimums; documented Cosmos profiles exceed local memory. GPU workflows were not attempted.
+
+## Lanes
+
+The implemented offline CPU planner provides priority-greedy and sequential auction assignment on synthetic graphs. The browser mirrors both methods in TypeScript and exposes their assumptions. The auction is a small graph adaptation of published underground multi-agent coordination; it does not reproduce that system's communication mesh, onboard behavior trees, 3-D navigation or field deployment. No robot connection, model inference, or GPU lane is active. Future generated imagery must remain separate from physical evidence.
+
+## Method ladder
+
+| id | tier | method | acceptance criterion | gate |
+|---|---|---|---|---|
+| M1 | classical | priority-greedy allocation with risk-weighted Dijkstra | exact tiny-graph routes, feasibility invariants, deterministic output | `tests/unit/test_planner.py` |
+| M2 | sota | sequential auction assignment with risk-aware route costs, adapted to the declared graph and resource constraints | deterministic feasible bids, paired-scenario coverage/time/energy comparison against M1 and an exact tiny-instance oracle | `tests/unit/test_planner.py::test_adversarial_auction_never_exceeds_reserve_and_is_deterministic` |
+| BS-1 | beyond | budgeted common-commitment allocation with exact scenario-specific recourse on a finite closure/battery uncertainty set | maximize worst-case covered task priority, then minimize worst-case time and energy while preserving feasibility for every scenario | `tests/unit/test_recourse.py::test_adversarial_budget_expands_the_finite_set_and_closures_are_not_traversed` |
+
+## Beyond the state of the art
+
+BS-1 is an implemented research hypothesis, not an established novelty or superiority claim. For tiny inputs, it enumerates a finite uncertainty set with a declared event budget, chooses one common protected task/robot commitment feasible in every scenario, and solves the remaining assignment exactly after each scenario is observed. The current bound is six tasks, three robots, eight uncertain edges, four battery scales, and 128 generated scenarios. The objective is lexicographic: maximize worst-case covered priority, minimize worst-case summed robot time, then energy, with stable identifier ties. Falsify a claimed advantage if an exact matched recourse oracle or priority-greedy policy dominates coverage, duration, energy, or feasibility under a preregistered equal scenario and compute budget. This prototype's finite set is authored and synthetic; no general uncertainty distribution, safety probability, mine risk score, superiority, or field benefit is claimed.
+
+## Cases
+
+Synthetic case categories: connectivity/closure, battery reserve, task priority, multi-robot competition, communication partition, and infeasibility. Fixtures must never be described as mine replicas. The initial executable fixture covers a linear drift only.
+
+## Oracles
+
+Known shortest paths, independent exhaustive assignment on tiny graphs, direct energy/time arithmetic, and invariants are the oracles. Refuse malformed data and retain infeasible tasks as unassigned. Generative models and human-readable plausibility are not correctness evidence.
+
+## Deploy driver
+
+Target is GitHub Pages. Deployment remains blocked until inherited examples are removed, the public-boundary and template-residue checks pass, and CI plus browser acceptance succeeds. Custom DNS has not been verified.
+
+## Risks and kill criteria
+
+Synthetic geometry and scalar energy simplify real flight; hazard weights are not calibrated; greedy assignment can be suboptimal; outputs could be mistaken for safety clearance. Remove operational framing if safety-role review finds ambiguity. No site use before independent engineering and safety validation.
+
+## ADR fit
+
+| ADR | disposition |
+|---|---|
+| 0057 | static replay product archetype adopted |
+| 0069 | scientific method vertical requirements remain open |
+| ADR-0070 | focus applies to the MineScout workbench | `frontend/src/App.test.tsx::the App route opens Focus mode` |
+| 0074 | no training or heavy work in CI |
+| 0075 / 0080 | design-first, dimensioned contracts adopted |
+| 0082 | catalog and story are designed; implementation/acceptance remain open |
+
+## Visualization catalog
+
+| id | question | data contract | kind | interactions | linked views | placement |
+|---|---|---|---|---|---|---|
+| V1 | Which tasks are assigned? | result assignments | matrix | filter robot | V2,V5 | App |
+| V2 | Which edges form each route? | graph plus result edge IDs | network | select robot | V1,V3 | App |
+| V3 | Which constraint binds? | battery and elapsed fields | linked bars | select robot/task | V2,V5 | App |
+| V4 | How do outcomes vary by scenario? | batch results | small multiples | select scenario | V1,V6 | Experiments |
+| V5 | What remains unassigned? | unassigned IDs | table | sort by priority | V1,V3 | App |
+| V6 | Which evidence supports the framing? | source register | evidence map | open citation | V4 | Introduction |

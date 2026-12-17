@@ -1,0 +1,23 @@
+{
+  "schema": "minescout.result/v1",
+  "algorithm": "priority-greedy-risk-weighted-dijkstra/v1",
+  "input_sha256": "8e4621fca6257b48558fa5765f5fb33665db61adf48be0cdd4982578fd394f9c",
+  "seed": 0,
+  "assignments": [
+    {
+      "robot_id": "uav-1",
+      "task_ids": [
+        "inspect-face"
+      ],
+      "edge_ids": [
+        "e1",
+        "e2"
+      ],
+      "estimated_energy_wh": 165.0,
+      "elapsed_s": 165.83333333333334
+    }
+  ],
+  "unassigned_task_ids": [],
+  "synthetic_only": true,
+  "safety_clearance": null
+}

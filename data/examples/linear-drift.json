@@ -1,0 +1,11 @@
+{
+  "schema": "minescout.input/v2",
+  "time_limit_s": 600,
+  "nodes": [{"id":"entry"},{"id":"junction"},{"id":"face"}],
+  "edges": [
+    {"id":"e1","from":"entry","to":"junction","length_m":35,"hazard_index":0.1},
+    {"id":"e2","from":"junction","to":"face","length_m":20,"hazard_index":0.2}
+  ],
+  "robots": [{"id":"uav-1","node":"entry","speed_mps":1.2,"battery_wh":600,"reserve_fraction":0.25,"wh_per_m":3}],
+  "tasks": [{"id":"inspect-face","node":"face","priority":5,"duration_s":120}]
+}
