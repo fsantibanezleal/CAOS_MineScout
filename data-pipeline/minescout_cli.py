@@ -7,16 +7,19 @@ import sys
 from pipeline.minescout.evaluation import evaluate
 from pipeline.minescout.planner import plan_method, ScenarioError
 from pipeline.minescout.recourse import plan_recourse
+from pipeline.minescout.world import simulate
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("method", choices=("greedy", "auction", "recourse", "evaluate"))
+    parser.add_argument("method", choices=("greedy", "auction", "recourse", "evaluate", "simulate"))
     parser.add_argument("input", type=Path, help="mission or recourse request JSON")
     args = parser.parse_args()
     try:
         payload = json.loads(args.input.read_text(encoding="utf-8-sig"))
-        if args.method == "recourse":
+        if args.method == "simulate":
+            result = simulate(payload)
+        elif args.method == "recourse":
             result = plan_recourse(payload)
         elif args.method == "evaluate":
             result = evaluate(payload)

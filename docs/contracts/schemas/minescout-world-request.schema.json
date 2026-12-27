@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MineScout ordered synthetic world request",
+  "type": "object",
+  "required": ["schema", "mission", "actions"],
+  "properties": {
+    "schema": {"const": "minescout.world-request/v1"},
+    "mission": {"$ref": "minescout-input.schema.json"},
+    "actions": {
+      "type": "array", "maxItems": 5000,
+      "items": {
+        "oneOf": [
+          {"type": "object", "required": ["kind", "edge_id", "closed"], "properties": {"kind": {"const": "observe_closure"}, "edge_id": {"type": "string", "minLength": 1}, "closed": {"type": "boolean"}}, "additionalProperties": false},
+          {"type": "object", "required": ["kind", "robot_id", "edge_id"], "properties": {"kind": {"const": "move"}, "robot_id": {"type": "string", "minLength": 1}, "edge_id": {"type": "string", "minLength": 1}}, "additionalProperties": false},
+          {"type": "object", "required": ["kind", "robot_id", "task_id"], "properties": {"kind": {"const": "inspect"}, "robot_id": {"type": "string", "minLength": 1}, "task_id": {"type": "string", "minLength": 1}}, "additionalProperties": false}
+        ]
+      }
+    }
+  },
+  "additionalProperties": false
+}

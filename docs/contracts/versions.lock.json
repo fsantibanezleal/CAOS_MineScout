@@ -1,4 +1,14 @@
 {
+  "minescout-world-request": {
+    "version": "1.0.0",
+    "schema": "docs/contracts/schemas/minescout-world-request.schema.json",
+    "sha256": "62358f2b4989dda3560a3cf987c16c61e070ef2543eeceb379f340e03abc439c"
+  },
+  "minescout-world-result": {
+    "version": "1.0.0",
+    "schema": "docs/contracts/schemas/minescout-world-result.schema.json",
+    "sha256": "a65e26e50815c630526c90ccc139bde2e200e07fbd70486ca5583f63b03c7d6a"
+  },
   "params-record": {
     "version": "1.0.0",
     "schema": "docs/contracts/schemas/params-record.schema.json",

@@ -59,6 +59,10 @@ Synthetic case categories: connectivity/closure, battery reserve, task priority,
 
 ## Oracles
 
+The ordered synthetic world simulator in `pipeline.minescout.world` applies movement, inspection and closure observations to a copy of the mission state. Each move checks edge connectivity, closure, battery reserve and per robot time. Inspection requires the robot to be at the task node and prevents duplicate completion. An invalid event rejects the request. The result records state after each event for deterministic replay.
+
+The event order is supplied by the caller and has no global clock semantics. Movement is instantaneous as a state transition with a calculated per robot time increment. The simulator excludes continuous dynamics, collisions, communications and energy during inspection. It is a symbolic model and has no NVIDIA model inference or physical safety validation. Request and result schemas are in the contract catalog.
+
 Known shortest paths, independent exhaustive assignment on tiny graphs, direct energy/time arithmetic, and invariants are the oracles. Refuse malformed data and retain infeasible tasks as unassigned. Generative models and human-readable plausibility are not correctness evidence.
 
 ## Deploy driver
