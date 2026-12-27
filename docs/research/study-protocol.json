@@ -10,7 +10,8 @@
   "source_sha256": {
     "data-pipeline/pipeline/minescout/planner.py": "a0b9a7eed5404ef2e48c9d2a27530b289bf34612107c6ad1a3a200e9c4898d1c",
     "data-pipeline/pipeline/minescout/recourse.py": "d5c0f146f983841385143b55bc9ced794bb3592d0a0d4b3dfe962f96dba207d7",
-    "data-pipeline/pipeline/minescout/evaluation.py": "d04ba8dbec2b66a8a7252697e148a47b29304e6c38245403ece00eb4613eba61",
-    "data-pipeline/pipeline/minescout/study.py": "2c9d0ae17fd8a085c625fdbb2f1b3cb6ece6fdd8e63cc8a2cac884923b29a753"
-  }
+    "data-pipeline/pipeline/minescout/evaluation.py": "3ab0c8dd0a6f5a02c57af822cc6821cea5ffb7fcb783a25e2d60e50968b424ed",
+    "data-pipeline/pipeline/minescout/study.py": "3fbc61ad28409356239606201ce94fdbab6487d30f2bc9f9a35e00de40dad53d"
+  },
+  "amendment": "After first execution, normalize source hashes to LF for portable Git checkouts. No policies, seeds, metrics or sampling rules changed. Initial results were inspected before this administrative amendment."
 }

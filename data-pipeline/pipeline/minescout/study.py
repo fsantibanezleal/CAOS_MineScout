@@ -13,7 +13,8 @@ MANIFEST = ROOT / "docs/research/study-protocol.json"
 
 
 def digest(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    """Hash UTF-8 text with LF endings so Git checkout settings cannot alter identity."""
+    return hashlib.sha256(path.read_text(encoding="utf-8").encode("utf-8")).hexdigest()
 
 
 def generate(seed: int) -> dict:
