@@ -1,5 +1,6 @@
 """Fail closed on malformed or uncited public evidence entries."""
-import json, sys
+import json
+import sys
 from pathlib import Path
 p = Path(sys.argv[1] if len(sys.argv) > 1 else "content/sources.json")
 data = json.loads(p.read_text(encoding="utf-8"))

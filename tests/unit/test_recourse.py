@@ -8,7 +8,7 @@ from jsonschema import Draft202012Validator
 ROOT = Path(__file__).parents[2]
 REQUEST = json.loads((ROOT / "data/examples/recourse-request.json").read_text(encoding="utf-8"))
 sys.path.insert(0, str(ROOT / "data-pipeline"))
-from pipeline.minescout import recourse as RECOURSE
+from pipeline.minescout import recourse as RECOURSE  # noqa: E402
 
 
 def test_adversarial_recourse_result_matches_schema_and_is_deterministic():

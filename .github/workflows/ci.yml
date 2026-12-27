@@ -42,10 +42,8 @@ jobs:
         run: |
           pip install pyyaml==6.0.2
           python -c "import sys, yaml, pathlib; [yaml.safe_load(p.read_text()) for p in pathlib.Path('.github/workflows').glob('*.yml')]; print('workflows: OK')"
-      - name: CONTRACT 2, manifests and artifacts consistent
-        run: |
-          python scripts/check_artifacts.py
-          python scripts/check_minescout_bake.py
+      - name: Synthetic exports match their producers
+        run: python scripts/check_minescout_bake.py
       - name: VERSION is the single source (T4)
         run: python scripts/check_version_coherence.py
       - name: The SDD, every requirement with a real gate (ADR-0075)

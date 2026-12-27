@@ -8,7 +8,7 @@ from jsonschema import Draft202012Validator
 
 ROOT = Path(__file__).parents[2]
 sys.path.insert(0, str(ROOT / "data-pipeline"))
-from pipeline.minescout.bake import bake
+from pipeline.minescout.bake import bake  # noqa: E402
 
 
 def test_bake_is_reproducible_and_refuses_overwrite(tmp_path):

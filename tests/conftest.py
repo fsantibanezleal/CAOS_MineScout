@@ -124,14 +124,3 @@ def pytest_sessionfinish(session: pytest.Session, exitstatus: int) -> None:
         listing = "\n  ".join(changed[:20])
         print(f"\nERROR: the test run changed committed artifacts (tests write only to tmp_path):\n  {listing}")
         session.exitstatus = 1
-
-
-@pytest.fixture(autouse=True)
-def _sandboxed_pipeline(tmp_path: pathlib.Path, monkeypatch: pytest.MonkeyPatch) -> pathlib.Path:
-    from pipeline import pipeline
-
-    root = tmp_path / "sandbox-derived"
-    monkeypatch.setattr(pipeline, "DERIVED", root)
-    monkeypatch.setattr(pipeline, "MANIFESTS", root / "manifests")
-    monkeypatch.setattr(pipeline, "MODELS", tmp_path / "sandbox-models")
-    return root

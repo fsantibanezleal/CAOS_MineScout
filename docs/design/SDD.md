@@ -24,7 +24,41 @@ Input contract is JSON `minescout.input/v2`; output is `minescout.result/v1`. Sc
 
 ## Technology and versions
 
-Python 3.12 standard library provides deterministic heap-based shortest paths and canonical JSON hashing. A React/TypeScript browser planner mirrors the Python baseline on the CPU, with a synthetic mission workbench, localized readouts, linked story and reproducibility display. The verified local device is an RTX 4070 with 8 GB VRAM. No GPU, ML model, CUDA, Blender, Isaac Sim or Cosmos dependency is installed in the product; NVIDIA simulation and world-model workflows are documented as deferred.
+Python 3.12 standard library provides the CPU planner. The browser uses React and TypeScript. The verified RTX 4070 has 8 GB VRAM. No GPU runtime or model is installed in this product.
+
+| component | package | version | use | alternative considered |
+|---|---|---|---|---|
+| Web | @fasl-work/caos-app-shell | 0.26.4 | Shared application shell | Standard library or existing runtime considered against required capability |
+| Web | @types/node | 24.19.1 | Node types | Standard library or existing runtime considered against required capability |
+| Web | @types/react | 19.3.0 | React types | Standard library or existing runtime considered against required capability |
+| Web | @types/react-dom | 19.3.0 | React DOM types | Standard library or existing runtime considered against required capability |
+| Web | @vitejs/plugin-react | 6.1.1 | React build integration | Standard library or existing runtime considered against required capability |
+| Python | fastapi | 0.135.3 | Optional read-only HTTP API | Standard library or existing runtime considered against required capability |
+| Python | httpx | 0.28.1 | HTTP contract tests | Standard library or existing runtime considered against required capability |
+| Python | ipykernel | 7.4.0 | Notebook kernel | Standard library or existing runtime considered against required capability |
+| Python | jsonschema | 4.26.0 | JSON Schema validation | Standard library or existing runtime considered against required capability |
+| Web | katex | 0.19.1 | Mathematical notation | Standard library or existing runtime considered against required capability |
+| Web | lucide-react | 1.52.0 | Interface icons | Standard library or existing runtime considered against required capability |
+| Python | matplotlib | 3.11.2 | Notebook figures | Standard library or existing runtime considered against required capability |
+| Web | minimatch | 11.0.1 | Build or test dependency | Standard library or existing runtime considered against required capability |
+| Python | nbclient | 0.11.0 | Notebook execution | Standard library or existing runtime considered against required capability |
+| Python | nbformat | 5.11.1 | Notebook format | Standard library or existing runtime considered against required capability |
+| Python | numpy | 2.4.6 | Notebook numerical arrays | Standard library or existing runtime considered against required capability |
+| Python | openapi-spec-validator | 0.9.0 | OpenAPI validation | Standard library or existing runtime considered against required capability |
+| Web | openapi-typescript | 7.13.0 | Contract type generation | Standard library or existing runtime considered against required capability |
+| Web | playwright | 1.63.0 | Headless browser gates | Standard library or existing runtime considered against required capability |
+| Python | pytest | 9.1.1 | Python tests | Standard library or existing runtime considered against required capability |
+| Web | react | 19.3.0 | Browser components | Standard library or existing runtime considered against required capability |
+| Web | react-dom | 19.3.0 | Browser rendering | Standard library or existing runtime considered against required capability |
+| Web | react-router | 8.4.0 | Browser routes | Standard library or existing runtime considered against required capability |
+| Python | ruff | 0.15.18 | Python lint | Standard library or existing runtime considered against required capability |
+| Python | scipy | 1.18.1 | Notebook scientific environment | Standard library or existing runtime considered against required capability |
+| Web | typescript | 5.9.3 | Type checking | Standard library or existing runtime considered against required capability |
+| Web | uplot | 1.6.32 | Plots | Standard library or existing runtime considered against required capability |
+| Web | vite | 8.3.5 | Browser bundling | Standard library or existing runtime considered against required capability |
+| Web | vitest | 5.0.3 | Browser unit tests | Standard library or existing runtime considered against required capability |
+| Web | zustand | 5.0.15 | View state | Standard library or existing runtime considered against required capability |
+| Python | uvicorn | 0.44.0 | Optional HTTP server | Static hosting is the default |
 
 ## Resources
 

@@ -25,5 +25,15 @@
       "/story/decision",
       "/story/method"
     ]
+  },
+  "pipeline_stage_sources": {
+    "validate": "data-pipeline/pipeline/minescout/planner.py",
+    "route": "data-pipeline/pipeline/minescout/planner.py",
+    "greedy": "data-pipeline/pipeline/minescout/planner.py",
+    "auction": "data-pipeline/pipeline/minescout/planner.py",
+    "recourse": "data-pipeline/pipeline/minescout/recourse.py",
+    "evaluate": "data-pipeline/pipeline/minescout/evaluation.py",
+    "bake": "data-pipeline/pipeline/minescout/bake.py",
+    "simulate": "data-pipeline/pipeline/minescout/world.py"
   }
 }

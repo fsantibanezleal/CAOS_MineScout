@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).parents[2]
 sys.path.insert(0, str(ROOT / "data-pipeline"))
-from pipeline.minescout.evaluation import evaluate, oracle
+from pipeline.minescout.evaluation import evaluate, oracle  # noqa: E402
 
 
 def test_paired_evaluation_is_deterministic_and_oracle_bounds_policies():

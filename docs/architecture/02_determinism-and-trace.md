@@ -1,10 +1,8 @@
-# Determinism + the trace
+# Determinism and replay
 
-**A run is a pure function of `(params, seed)`.** Use `core/rng.py :: make_rng(seed)`, never a global/implicit
-RNG. Same inputs ⇒ byte-identical artifact (asserted in `tests/test_pipeline_smoke.py`). This is what makes the
-committed artifact a trustworthy source-of-truth the SPA merely animates (ADR-0052 / ADR-0054).
+The planner sorts task and robot identifiers and uses stable route tie breaks. A result includes the input digest and
+algorithm identifier. Identical inputs and seeds produce identical output. The symbolic world simulator applies events
+in caller order and records each resulting state. It has no shared clock or continuous flight dynamics.
 
-**The trace** (`core/trace.py`, schema `example.trace/v1`) is the compact, decimated replay artifact, not the raw
-solver state. `build_trace()` down-samples long trajectories to `MAX_POINTS` so the committed JSON stays small.
-For a heavy product the offline run also emits the full raw output (kept local/LFS, git-ignored); only the compact
-trace is committed and shipped. Its shape is mirrored by `frontend/src/lib/contract.types.ts` (CONTRACT 2).
+The export index records the SHA-256 digest of each document. The producer refuses to overwrite a nonempty output
+directory. The bake check regenerates documents in memory and compares their bytes with the committed export.

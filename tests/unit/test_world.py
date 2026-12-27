@@ -8,8 +8,8 @@ from referencing import Registry, Resource
 
 ROOT = Path(__file__).parents[2]
 sys.path.insert(0, str(ROOT / "data-pipeline"))
-from pipeline.minescout.planner import ScenarioError
-from pipeline.minescout.world import simulate
+from pipeline.minescout.planner import ScenarioError  # noqa: E402
+from pipeline.minescout.world import simulate  # noqa: E402
 
 
 def request():
@@ -23,7 +23,8 @@ def request():
 
 def test_world_transition_contract_and_replay():
     schemas = ROOT / "docs/contracts/schemas"
-    read = lambda name: json.loads((schemas / name).read_text(encoding="utf-8"))
+    def read(name):
+        return json.loads((schemas / name).read_text(encoding="utf-8"))
     registry = Registry().with_resource("minescout-input.schema.json", Resource.from_contents(read("minescout-input.schema.json")))
     Draft202012Validator(read("minescout-world-request.schema.json"), registry=registry).validate(request())
     result = simulate(request())

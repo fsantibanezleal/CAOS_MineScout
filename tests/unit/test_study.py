@@ -6,7 +6,7 @@ import pytest
 
 ROOT = Path(__file__).parents[2]
 sys.path.insert(0, str(ROOT / "data-pipeline"))
-from pipeline.minescout.study import generate, interval, run
+from pipeline.minescout.study import generate, interval, run  # noqa: E402
 
 
 def test_study_reproduces_frozen_evidence():

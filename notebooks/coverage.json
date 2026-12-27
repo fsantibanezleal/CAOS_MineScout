@@ -24,8 +24,48 @@
     ],
     "minescout-recourse-result": [
       "01-mission-planning/04-shared-commitments.ipynb"
+    ],
+    "api": [
+      "01-mission-planning/04-shared-commitments.ipynb"
+    ],
+    "minescout-bake-index": [
+      "01-mission-planning/04-shared-commitments.ipynb"
+    ],
+    "minescout-paired-evaluation": [
+      "01-mission-planning/04-shared-commitments.ipynb"
+    ],
+    "minescout-world-request": [
+      "01-mission-planning/01-graph-and-coverage.ipynb"
+    ],
+    "minescout-world-result": [
+      "01-mission-planning/01-graph-and-coverage.ipynb"
     ]
   },
-  "stages": {},
+  "stages": {
+    "validate": [
+      "01-mission-planning/01-graph-and-coverage.ipynb"
+    ],
+    "route": [
+      "01-mission-planning/01-graph-and-coverage.ipynb"
+    ],
+    "greedy": [
+      "01-mission-planning/02-priority-planning.ipynb"
+    ],
+    "auction": [
+      "01-mission-planning/03-priority-and-auction.ipynb"
+    ],
+    "recourse": [
+      "01-mission-planning/04-shared-commitments.ipynb"
+    ],
+    "evaluate": [
+      "01-mission-planning/04-shared-commitments.ipynb"
+    ],
+    "bake": [
+      "01-mission-planning/04-shared-commitments.ipynb"
+    ],
+    "simulate": [
+      "01-mission-planning/01-graph-and-coverage.ipynb"
+    ]
+  },
   "packages": {}
 }

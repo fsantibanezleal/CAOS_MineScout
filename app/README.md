@@ -1,12 +1,8 @@
-# app/, DORMANT FastAPI backend
+# Optional read-only API
 
-**This solution does not require a request-time backend at the moment.** The product is static
-deterministic-replay (ADR-0054): the frontend loads the committed artifacts in `data/derived/` directly.
+The static workbench runs without a server. To serve the indexed synthetic exports over HTTP, install
+`requirements-api.txt` in an external environment and run `python -m uvicorn app.main:app`.
 
-Activate this lane ONLY on an ADR-0002 trigger (server-side processing of uploaded data, auth-gated private data,
-paid heavy compute). To activate: pin `requirements-api.txt`, install it, run `uvicorn app.main:app`. The
-endpoints serve the SAME committed documents read-only and unchanged, a thin layer over `data/`, never a
-re-implementation of the engine: `GET /api/cases` (the index), `GET /api/cases/{case_id}/manifest`,
-`GET /api/artifacts/{path}` (any artifact a manifest names, by its path under `data/derived`), `GET /health`. They
-read either form of contract 2 (one `artifact` or a list of `artifacts`) and nothing outside `data/derived`
-(`tests/test_dormant_api.py`).
+The API exposes `GET /health`, `GET /api/bake` and `GET /api/missions/{mission}/{kind}`.
+Only indexed mission documents are served. Unknown names return 404 and unavailable data returns 503.
+The contract is in `docs/contracts/api.openapi.json`.

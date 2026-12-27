@@ -4,14 +4,8 @@
   "readiness_excludes": [
     "readiness"
   ],
-  "stage_inputs": [
-    "data/examples/params.csv"
-  ],
+  "stage_inputs": [],
   "stage_engine_versions": {},
-  "readiness_exceptions": {
-    "params-record": "partial",
-    "api": "missing"
-  },
   "readiness_check": "scripts/check_readiness.py",
   "primary_environment": ".venv-pipeline",
   "generation_environments": [
@@ -42,17 +36,14 @@
   ],
   "node_stamp": ".caos-package-lock.sha256",
   "required": [
-    "data/derived/manifests/index.json",
-    "data/derived/readiness.json",
-    "models/surrogate.json"
+    "data/derived/bake/index.json"
   ],
   "promote": [
-    "data/derived",
-    "models"
+    "data/derived"
   ],
   "api": {
     "environment": ".venv",
-    "active": "auto",
+    "active": false,
     "port": 8000,
     "health": "/health",
     "command": [
@@ -70,13 +61,7 @@
   "frontend_environment": {
     "CAOS_DATA_ROOT": "{root}/data/derived"
   },
-  "frontend_prepare": [
-    [
-      "{npm}",
-      "run",
-      "predev"
-    ]
-  ],
+  "frontend_prepare": [],
   "frontend_command": [
     "node",
     "node_modules/vite/bin/vite.js",
@@ -91,27 +76,13 @@
       "script": "data-pipeline/run.py",
       "args": [
         "--output",
-        "{derived}"
-      ]
-    },
-    {
-      "script": "scripts/local/producer_bridge.py",
-      "args": [
-        "template-finalize",
-        "{stage}"
+        "{derived}/bake"
       ]
     }
   ],
   "validators": [
     {
-      "script": "scripts/local/producer_bridge.py",
-      "args": [
-        "template-validate",
-        "{stage}"
-      ]
-    },
-    {
-      "script": "scripts/check_artifacts.py",
+      "script": "scripts/check_minescout_bake.py",
       "args": [
         "{stage}"
       ]
@@ -123,7 +94,7 @@
       ]
     }
   ],
-  "generation_modules": [
-    "numpy"
-  ]
+  "generation_modules": [],
+  "product_admission": true,
+  "readiness_provider": "scripts/minescout_readiness.py"
 }
