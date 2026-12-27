@@ -1,0 +1,77 @@
+\section{Experimental protocol}
+The prospective study compares the three implemented policies on twenty four generated missions. Table~\ref{tab:protocol} describes the fixed sampling design. Each mission contains four nodes, two robots and three tasks. The generator draws lengths, hazard indices, speeds, capacities, task priorities and durations from declared distributions. Two uncertain edges and one battery reduction define the finite scenario family. The seeds and source hashes were committed before the second study was run. The source identity check prevents a changed policy from silently reproducing an earlier result under the same protocol.
+
+The primary outcome is the paired difference in worst scenario covered priority. Let $C_{im\xi}$ denote covered priority for mission $i$, method $m$ and scenario $\xi$. The mission outcome is
+\begin{equation} Y_{im}=\min_{\xi\in\mathcal{S}_i} C_{im\xi}. \end{equation}
+For baseline $b$, define the paired difference and its mean by
+\begin{equation} D_{ib}=Y_{i,\mathrm{recourse}}-Y_{ib}, \end{equation}
+\begin{equation} \overline D_b=\frac{1}{N}\sum_{i=1}^{N}D_{ib}. \end{equation}
+The mission is the sampling unit. Scenarios share the same graph, robots and tasks, so resampling scenario rows as independent observations would understate the dependence. The percentile bootstrap resamples the mission differences with replacement and takes the empirical endpoints at the declared quantiles \cite{efron}. The small sample and discrete outcome make the interval sensitive to individual missions. It is a descriptive uncertainty estimate for the synthetic generator.
+
+The same graph, route rule, resources and uncertainty set are used for all methods. The perfect information oracle searches all task orders and assignments for each known scenario. Its maximum coverage is an upper bound for policies restricted to the same leg model. It does not impose the shared commitment that constrains recourse. The oracle is used for checking and comparison, not as a deployable policy. Table~\ref{tab:cases} describes the separate authored cases distributed with the application. Those cases demonstrate specific interaction states and are not the sample used for the paired study.
+
+The hardware campaign measures greedy and auction planning at three graph sizes after a warmup and across ten repetitions. Table~\ref{tab:cpu} reports the maximum observed elapsed planning time and the peak worker resident memory. These observations apply to one machine and the generated workload family. They exclude browser rendering, exact recourse and the complete export build. The benchmark records parsing, validation and export measurements separately so readers can distinguish the planning boundary from end to end latency.
+
+\input{protocol-detail}
+
+\section{Results}
+Table~\ref{tab:comparisons} reports the paired primary outcome. Recourse improved over greedy on three missions and tied on twenty one. It improved over auction on one mission and tied on twenty three. Neither comparison showed a loss in these missions. The mean differences were 0.208 and 0.125 priority units respectively. Both percentile intervals include zero. A sample with no observed losses does not demonstrate that losses are impossible.
+
+Figure~\ref{fig:difference-greedy} shows which missions contribute to the greedy comparison. Figure~\ref{fig:difference-auction} shows the smaller number of nonzero differences against auction. Figure~\ref{fig:paired-counts} summarizes wins, ties and losses without displaying their magnitudes. The differences are paired because each policy sees the same mission. None of these plots establishes a benefit in a physical mine.
+
+Figure~\ref{fig:worst-coverage} shows the worst coverage for each policy across the mission sample. The trajectories often overlap because the small graphs allow several feasible allocations. Figure~\ref{fig:nominal-drop} contrasts base coverage with worst coverage. A zero drop can indicate stability, but it can also occur when the base policy covers few tasks. Coverage levels must therefore be read alongside changes.
+
+Table~\ref{tab:base} gives mean base scenario time, energy and coverage. Figures~\ref{fig:base-time} and~\ref{fig:base-energy} show the corresponding mission level tradeoffs. Lower resource use is not necessarily better when a policy leaves more tasks unassigned. A comparison conditional on equal coverage would answer a different question and is not the primary outcome. The plots are descriptive and do not supply independent measurements of physical power consumption.
+
+Table~\ref{tab:oracle} summarizes gaps to the perfect information coverage oracle in the base scenario. Figure~\ref{fig:oracle-gap} displays those gaps by mission. A zero gap indicates equality of covered priority under the stated route model. It does not show that the assignment is unique or that the same decision remains feasible when an edge closes.
+
+Figure~\ref{fig:scenario-count} records the number of scenarios per mission. Equal counts do not imply equal difficulty because the selected edges can have different connectivity roles. Table~\ref{tab:sensitivity} reports an exploratory event budget comparison on the same observed missions. This analysis varies the budget after the primary study and cannot serve as independent validation. Expanding the scenario family can reduce guaranteed coverage even when the underlying graph is unchanged.
+
+Figures~\ref{fig:cpu-time} and~\ref{fig:cpu-memory} display the local CPU campaign. The graph sizes change together with the number of robots and tasks. These plots do not isolate the contribution of any single dimension. The results support a bounded software performance statement for the tested inputs only. The exact solver has a different complexity and is not represented by these measurements.
+
+\input{../shared/tables-report}
+\input{figures}
+
+\input{results-detail}
+
+\section{Validation}
+Validation combines schema checks, analytic resource arithmetic, small graph examples and an independently implemented exhaustive coverage oracle \cite{sargent}. The tests exercise closed edges, unreachable tasks, exhausted resources and deterministic tie handling. The corrected search is checked against the all order oracle on small generated missions. Browser parity tests compare the actual CPU assignments and scenario results. Agreement detects implementation divergence but cannot validate a shared modeling assumption.
+
+The symbolic world provides an additional replay boundary. A move must traverse an open incident edge. An inspection must occur at the task node and cannot complete a task twice. The simulator checks accumulated time and energy after each action. The test suite includes invalid events and resource violations. These checks establish properties of the symbolic transitions. They do not establish sensor accuracy, collision avoidance or safe access.
+
+The first study used a restricted search that could fail when a task was unreachable. Its source and evidence remain archived in the repository history and historical evidence files. The corrected implementation was evaluated with a new protocol and new public seeds. The original outcomes are not combined with the second sample. This separation prevents a repaired algorithm from inheriting evidence produced by a different search.
+
+\input{validation-detail}
+\input{verification-detail}
+
+\section{Discussion}
+The main result is a small difference in worst scenario coverage with uncertainty that includes zero. The method can preserve a common first task while adapting later assignments to the scenario. That flexibility is most useful when a commitment remains feasible across closures and the remaining tasks can be redistributed. When all policies can cover the same tasks, the primary metric cannot distinguish them. A larger difference in time or energy may still occur without a coverage difference.
+
+The auction and greedy baselines make irreversible choices under one scenario at a time. The recourse method uses a finite scenario family and more computation. It also receives a different decision structure because later decisions can depend on the observed scenario. Any comparison should disclose this difference in information. A policy that must commit every task before observing a closure solves a more restrictive problem.
+
+The product recommends inspecting the graph, the unassigned tasks and the resource limits before interpreting a result. A route selected by weighted distance may be physically longer than an alternative. The chosen hazard index is not calibrated to an incident rate. A deployment decision would require site measurements, engineering review and independent validation of the assumed resource model.
+
+\input{discussion-detail}
+
+\section{Limitations}
+The graph is undirected and contains no continuous geometry. Travel is represented by a constant speed and a distance proportional energy rate. Inspection consumes time but no energy. Robots do not interfere with one another, and the model does not require a return journey. A field system would need to account for motion dynamics, localization, communication, charging and recovery. None of those capabilities is established by the symbolic replay.
+
+The scenario family is finite and authored. It includes no probability distribution for events and no simultaneous reduction at different battery scales. The protected task is the first task of its assigned robot. Exactness is limited to deterministic weighted shortest paths and independent robot resource limits. The solver does not search every physical path or prove that a mine is safe. The study's public synthetic seeds are not a sealed field holdout.
+
+\input{limitations-detail}
+
+\section{Reproducibility}
+Run the CPU producer from the repository root and direct new exports to an empty directory. The committed export can be checked with \path{python scripts/check_minescout_bake.py}. Run \path{python data-pipeline/run_study.py} to reproduce the current paired study and \path{python data-pipeline/run_sensitivity.py} to reproduce the exploratory budget analysis. The study checks normalized source hashes before execution. The figure and table scripts read the committed evidence. Their output must be regenerated when evidence changes.
+
+The historical protocol and results remain available with the earlier source revision. Reproducing those results requires that revision because the current solver has changed. The CPU benchmark records its platform, interpreter and source hashes. A new hardware measurement is a separate observation and should retain its own provenance rather than overwrite the original record.
+
+\input{reproduction-detail}
+
+\section{Conclusions}
+MineScout implements reproducible synthetic inspection planning and a bounded common commitment search. The second study found three wins against greedy and one against auction across twenty four missions, with both paired intervals including zero. These results support inspection of the mechanism and motivate further evaluation. They do not establish general superiority or field readiness. Independent data and a site specific validation design remain necessary for operational claims.
+
+The most useful next comparison would separate the contribution of a protected first task from the contribution of exhaustive scenario allocation. Both variants should receive the same graph, scenario information and resource limits. A second comparison could require a frozen plan before observations and define the permitted repair actions explicitly. The results should report coverage together with time and energy, since omitting tasks can make a route appear efficient. A field study would also need independently measured resource parameters and an evaluation set kept separate from method development.
+
+The distinction between the original and corrected search is part of the evidence record. Future changes to route selection, resource accounting or the candidate family should be evaluated under a new protocol. A result from the current generator cannot establish how often these situations occur at an operating mine.
+
+\input{contract-examples}

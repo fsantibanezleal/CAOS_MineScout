@@ -16,7 +16,7 @@ export function MissionGraph({ mission, assignments, es }: { mission: Input; ass
           const curved = Math.abs(x1 - x2) > 300;
           const path = curved ? `M ${x1} ${y1} Q ${(x1 + x2) / 2} -75 ${x2} ${y2}` : `M ${x1} ${y1} L ${x2} ${y2}`;
           return <g key={edge.id}>
-            <path d={path} fill="none" stroke={edge.closed ? 'var(--color-danger)' : used.has(edge.id) ? 'var(--color-accent)' : 'var(--color-border)'}
+            <path d={path} fill="none" stroke={edge.closed ? 'var(--color-bad)' : used.has(edge.id) ? 'var(--color-accent)' : 'var(--color-border)'}
               strokeWidth={used.has(edge.id) && !edge.closed ? 14 : 8} strokeDasharray={edge.closed ? '12 10' : undefined}/>
             <text x={(x1 + x2) / 2} y={curved ? 60 : 180} textAnchor="middle" fill="var(--color-fg)" fontSize="18">
               {edge.id} · {edge.length_m} m{edge.closed ? (es ? ' · cerrado' : ' · closed') : ''}

@@ -17,7 +17,22 @@
     "pipeline.minescout.planner.auction_plan",
     "pipeline.minescout.evaluation.evaluate"
   ],
-  "manuscripts": [],
+  "manuscripts": [
+    {
+      "kind": "technical-report",
+      "concept_doi": null,
+      "title": "Synthetic Mine Inspection Planning with Bounded Recourse",
+      "version": "0.01.000",
+      "covers": ["BS-1"]
+    },
+    {
+      "kind": "manuscript",
+      "concept_doi": null,
+      "title": "Budgeted Common Commitments for Synthetic Inspection Allocation",
+      "version": "v0.01",
+      "covers": ["BS-1"]
+    }
+  ],
   "showcase": {
     "story_routes": [
       "/story/context",

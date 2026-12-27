@@ -6319,7 +6319,7 @@
       }
     }
   ],
-  "protocol_sha256": "121f9dc1b7e932426535b921cc4c2a6a744c873a20250915960cf8809955f046",
+  "protocol_sha256": "014dd85c1b90620ec0dfeec483c35a782eeccf72729557ed5f993942795a5997",
   "schema": "minescout.synthetic-study/v2",
   "superiority_claim": null,
   "synthetic_only": true

@@ -1,0 +1,18 @@
+\section{Problem formulation}
+Let $G=(V,E)$ be an undirected graph with nonnegative edge length $d_e$ and index $h_e\in[0,1]$. A scenario removes a subset of edges and scales robot battery capacity. The path rule minimizes the sum of $d_e(1+h_e)$ over open edges. The selected path's physical length is used for resource accounting. The rule is deterministic, including tie handling. It does not optimize travel time jointly with the path or search a constrained family of alternative paths.
+
+\begin{equation} P_{ab}^{\xi}\in\arg\min_{P:a\leadsto b,\ P\subseteq E^\xi}\sum_{e\in P}d_e(1+h_e). \end{equation}
+For robot $r$ let $v_r>0$ be speed, $B_r$ capacity, $q_r$ reserve fraction and $c_r$ consumption per metre. Task $j$ has node $n_j$, duration $s_j$ and priority $p_j$. For a leg of physical length $D$ the time and energy increments are
+\begin{equation} \Delta t_{rj}^{\xi}=D/v_r+s_j, \end{equation}
+\begin{equation} \Delta b_{rj}^{\xi}=c_rD. \end{equation}
+The resource constraints apply to each robot's accumulated route. No return to the starting node is required. Service consumes time but no energy. A task may be omitted, and no task may be assigned to two robots. The graph does not represent collision constraints or a shared charging resource. Those exclusions allow a route for one robot to be evaluated independently of the routes of the others.
+
+The uncertainty family contains a set $U$ of eligible closures and a set $A$ of battery reductions. The budget $\Gamma$ counts one event for each closure and one for a reduction. At most one reduction appears in a scenario. The nominal case is always included. No probability is assigned to a scenario. The family is a finite design input, and a reported minimum applies only to this family.
+
+The decision made before observing the scenario is either empty or a pair $(j,r)$ requiring task $j$ to be first on robot $r$. After observation the remaining tasks may be reordered and reassigned. The task and robot pair is common, but the path to the first task can differ because the graph can change. This information structure is stronger than a fully adaptive allocation and weaker than requiring a complete route to be fixed in advance.
+
+The resource units matter when comparing policies. Speed is measured in metres per second, battery in watt hours, and consumption in watt hours per metre. Priority is a dimensionless authored score. A sum of priorities assumes that the scores are additive across tasks. It is not a count of inspected locations unless all scores are equal. The time limit applies to each robot separately. Summed time is a secondary objective and is not the wall clock time at which the last robot finishes.
+
+An allocation can omit a task even when its location is connected to the starting node. The robot may lack sufficient battery after its earlier visits, or the service duration may exceed its remaining time. The model retains the task as unassigned. A route that ends at the last task is feasible without returning to the starting location. This assumption should be changed before using the model for a setting that requires recovery at a depot.
+
+The input contains no probability for a closure. The event budget defines which combinations must be considered. If two eligible edges close together, the combination is included only when the budget permits two events. A battery reduction uses one event regardless of its magnitude. The model considers one scale at a time, so simultaneous reductions at different scales are not represented.

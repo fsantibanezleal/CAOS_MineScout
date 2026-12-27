@@ -24,7 +24,7 @@ function WorldView({ step, es }: { step: number; es: boolean }) {
       <table><thead><tr><th>{es ? 'Robot' : 'Robot'}</th><th>{es ? 'Nodo' : 'Node'}</th>
         <th>{es ? 'Tiempo (s)' : 'Time (s)'}</th><th>{es ? 'Energía (Wh)' : 'Energy (Wh)'}</th></tr></thead>
         <tbody>{Object.entries(robots).map(([id, r]) => <tr key={id}><td>{id}</td><td>{r.node}</td>
-          <td>{r.elapsed_s.toFixed(1)}</td><td>{r.energy_wh.toFixed(1)}</td></tr>)}</tbody></table>
+          <td>{formatNumber(r.elapsed_s, es ? 'es' : 'en', { decimals: 1 })}</td><td>{formatNumber(r.energy_wh, es ? 'es' : 'en', { decimals: 1 })}</td></tr>)}</tbody></table>
       <p>{es ? 'Tareas completadas' : 'Completed tasks'}: {frame?.completed_task_ids.join(', ') || (es ? 'ninguna' : 'none')}</p>
       <p>{es ? 'Tramos cerrados' : 'Closed passages'}: {frame?.closed_edge_ids.join(', ') || (es ? 'ninguna' : 'none')}</p>
     </div>

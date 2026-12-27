@@ -161,7 +161,7 @@ def test_adversarial_no_story_route_is_written_in_the_base_runner_or_story_check
 
 
 SDD_INPUTS = ("scripts/*.py", "docs/design", "tests", "data", "frontend/src/**/*.test.ts", "frontend/src/**/*.test.tsx",
-              "frontend/scripts", "requirements*.txt", "data-pipeline/requirements.txt", "content", "frontend/public/executive",
+              "frontend/scripts", "requirements*.txt", "data-pipeline/requirements.txt", "content", "frontend/public/executive", "frontend/public/illustrations",
               "product.json", "deploy/TARGET", ".template-source")
 
 

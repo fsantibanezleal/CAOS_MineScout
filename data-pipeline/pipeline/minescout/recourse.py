@@ -1,7 +1,6 @@
 """Exact tiny-instance recourse under a finite, budgeted synthetic uncertainty set."""
 from __future__ import annotations
 
-from copy import deepcopy
 from itertools import combinations
 import hashlib
 import json

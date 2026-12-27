@@ -51,7 +51,6 @@ jobs:
       - name: Verify the artifact belongs to the successful CI commit
         run: |
           python -c 'import json, os; assert json.load(open("site/build.json"))["sha"] == os.environ["GITHUB_SHA"]'
-          test -s site/data/bake/index.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

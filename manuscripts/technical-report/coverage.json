@@ -1,0 +1,20 @@
+{
+  "kind": "technical-report",
+  "title_support": ["fig:worst-coverage", "tab:comparisons"],
+  "methods": {
+    "M-1": "sec:greedy",
+    "M-2": "sec:auction",
+    "BS-1": "sec:recourse"
+  },
+  "contracts": {
+    "minescout-input": "sec:data-input",
+    "minescout-result": "sec:data-result",
+    "minescout-recourse-request": "sec:data-recourse-request",
+    "minescout-recourse-result": "sec:data-recourse-result",
+    "minescout-world-request": "sec:data-world-request",
+    "minescout-world-result": "sec:data-world-result",
+    "minescout-paired-evaluation": "sec:data-evaluation",
+    "minescout-bake-index": "sec:data-index",
+    "api": "sec:data-api"
+  }
+}
