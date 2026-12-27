@@ -2,11 +2,34 @@ import { useMemo, useState } from 'react';
 import { CaseWorkbench, formatNumber, PlotCard, Readout, Stage, useShellLang, useWorkbenchState } from '@fasl-work/caos-app-shell';
 import { useSearchParams } from 'react-router';
 import recourseFixture from '../../../data/examples/recourse-request.json';
+import worldFixture from '../../../docs/contracts/examples/world-request.json';
 import { plan, type Assignment, type Input } from '../engine/planner';
 import { planRecourse, type RecourseRequest } from '../engine/recourse';
+import { simulate, type WorldRequest } from '../engine/world';
 import './minescout.css';
 
 const initial = (recourseFixture as RecourseRequest).mission as Input;
+const worldRequest = worldFixture as WorldRequest;
+const worldResult = simulate(worldRequest);
+
+function WorldView({ step, es }: { step: number; es: boolean }) {
+  const key = useWorkbenchState()?.stateKey;
+  const frame = step ? worldResult.history[step - 1] : undefined;
+  const robots = frame?.robots ?? Object.fromEntries(worldRequest.mission.robots.map((r) =>
+    [r.id, { node: r.node, elapsed_s: 0, energy_wh: 0 }]));
+  return <PlotCard fill title={{ en: 'Ordered world replay', es: 'Reproducción del mundo ordenado' }}
+    lane="live" provenance="synthetic" dataKey={key}>
+    <div className="world-replay">
+      <p>{es ? `Evento ${step} de ${worldResult.history.length}` : `Event ${step} of ${worldResult.history.length}`}</p>
+      <table><thead><tr><th>{es ? 'Robot' : 'Robot'}</th><th>{es ? 'Nodo' : 'Node'}</th>
+        <th>{es ? 'Tiempo (s)' : 'Time (s)'}</th><th>{es ? 'Energía (Wh)' : 'Energy (Wh)'}</th></tr></thead>
+        <tbody>{Object.entries(robots).map(([id, r]) => <tr key={id}><td>{id}</td><td>{r.node}</td>
+          <td>{r.elapsed_s.toFixed(1)}</td><td>{r.energy_wh.toFixed(1)}</td></tr>)}</tbody></table>
+      <p>{es ? 'Tareas completadas' : 'Completed tasks'}: {frame?.completed_task_ids.join(', ') || '—'}</p>
+      <p>{es ? 'Tramos cerrados' : 'Closed passages'}: {frame?.closed_edge_ids.join(', ') || '—'}</p>
+    </div>
+  </PlotCard>;
+}
 const caseOptions = [
   { id: 'open-drift', name: 'Open drift / Galería abierta', category: 'Synthetic / Sintético', kind: 'synthetic' as const },
   { id: 'blocked-drift', name: 'First segment closed / Primer tramo cerrado', category: 'Synthetic / Sintético', kind: 'synthetic' as const },
@@ -53,6 +76,7 @@ export function Workbench() {
   const lang = useShellLang(); const es = lang === 'es'; const [search, setSearch] = useSearchParams();
   const caseId = caseOptions.some((option) => option.id === search.get('case')) ? search.get('case')! : 'open-drift';
   const [method, setMethod] = useState<'greedy' | 'auction' | 'recourse'>('greedy');
+  const [worldStep, setWorldStep] = useState(0);
   const [closed, setClosed] = useState<string[] | null>(null);
   const baseClosed = caseId === 'blocked-drift' ? ['e1'] : [];
   const closedEdges = closed ?? baseClosed;
@@ -72,7 +96,7 @@ export function Workbench() {
     caseId={caseId}
     cases={{ cases: caseOptions, selectedId: caseId, onSelect: (id) => { const next = new URLSearchParams(search); next.set('case', id); setSearch(next); setClosed(null); }, deepLink: true, layout: 'select', ariaLabel: es ? 'Escenario de misión' : 'Mission scenario' }}
     source="synthetic"
-    controls={{ closed_edges: [...closedEdges].sort(), method }}
+    controls={{ closed_edges: [...closedEdges].sort(), method, world_step: worldStep }}
     railLabel={{ en: 'Scenario controls', es: 'Controles del escenario' }}
     railWidth={300}
     noteFit
@@ -80,8 +104,15 @@ export function Workbench() {
     groups={[
       { id: 'route', label: { en: 'Drift graph and routes', es: 'Galería y rutas' }, lane: 'live', provenance: 'synthetic', content: <RouteView closedEdges={closedEdges} es={es}/> },
       { id: 'assignment', label: { en: 'Task assignment', es: 'Asignación de tareas' }, lane: 'live', provenance: 'synthetic', content: <AssignmentView assignments={result.assignments} unassigned={result.unassigned} es={es}/> },
+      { id: 'world', label: { en: 'World replay', es: 'Reproducción del mundo' }, lane: 'live', provenance: 'synthetic', content: <WorldView step={worldStep} es={es}/> },
     ]}
     rail={<>
+      <fieldset data-control="world-replay"><legend>{es ? 'Secuencia de eventos del ejemplo' : 'Example event sequence'}</legend>
+        <input type="range" min={0} max={worldResult.history.length} value={worldStep}
+          aria-label={es ? 'Paso de reproducción' : 'Replay step'} onChange={(e) => setWorldStep(Number(e.target.value))}/>
+        <output>{worldStep} / {worldResult.history.length}</output>
+        <p>{es ? 'Secuencia fija independiente del escenario seleccionado.' : 'Fixed sequence independent of the selected mission.'}</p>
+      </fieldset>
       <p>{es ? `Límite de misión: ${data.time_limit_s} s. Batería por robot: ${data.robots.map((r) => `${r.id}: ${r.battery_wh} Wh`).join(', ')}.` : `Mission limit: ${data.time_limit_s} s. Battery by robot: ${data.robots.map((r) => `${r.id}: ${r.battery_wh} Wh`).join(', ')}.`}</p>
       <fieldset data-control="method-selection"><legend>{es ? 'Método de asignación' : 'Assignment method'}</legend><button type="button" aria-pressed={method === 'greedy'} onClick={() => setMethod('greedy')}>{es ? 'Prioridad voraz' : 'Priority greedy'}</button><button type="button" aria-pressed={method === 'auction'} onClick={() => setMethod('auction')}>{es ? 'Subasta secuencial' : 'Sequential auction'}</button><button type="button" aria-pressed={method === 'recourse'} onClick={() => setMethod('recourse')}>{es ? 'Recourse robusto' : 'Budgeted recourse'}</button><p>{method === 'recourse' ? (es ? `Compromiso común en ${recourse.uncertainty_scenarios} escenarios sintéticos; prioridad cubierta de peor caso: ${formatNumber(recourse.worst_case.covered_priority, lang, { decimals: 0 })}.` : `Common commitment across ${recourse.uncertainty_scenarios} synthetic scenarios; worst-case covered priority: ${formatNumber(recourse.worst_case.covered_priority, lang, { decimals: 0 })}.`) : (es ? 'La subasta es una adaptación en grafo para investigación. No implementa la pila desplegada de robots.' : 'The auction is a graph research adaptation. It does not implement the deployed robot stack.')}</p></fieldset>
       <fieldset data-control="closure-toggles"><legend>{es ? 'Ensayo de cierre' : 'Closure rehearsal'}</legend>{initial.edges.map((edge) => <button key={edge.id} type="button" aria-pressed={closedEdges.includes(edge.id)} className="edge-toggle" onClick={() => setClosed((old) => { const current = old ?? baseClosed; return current.includes(edge.id) ? current.filter((id) => id !== edge.id) : [...current, edge.id]; })}>{edge.from} ↔ {edge.to} · {formatNumber(edge.length_m, lang, { decimals: 0 })} m · {closedEdges.includes(edge.id) ? (es ? 'cerrado' : 'closed') : (es ? 'abierto' : 'open')}</button>)}</fieldset>
