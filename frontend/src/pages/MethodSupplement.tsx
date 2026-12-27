@@ -10,7 +10,7 @@ const topics: Record<number, Topic> = {
       ['The bid denominator combines incremental elapsed time and a scaled weighted route cost. The coefficient has a fixed numerical value in the implementation and is a preference parameter. It is not inferred from a mine or calibrated against an operating fleet. Changing the units without changing that coefficient would change the ranking.', 'El denominador de la oferta combina tiempo incremental y costo ponderado de ruta. El coeficiente tiene un valor numérico fijo en la implementación y representa una preferencia. No se infiere de una mina ni se calibra con una flota. Cambiar las unidades sin ajustar el coeficiente cambiaría el orden.'],
       ['The auction commits only the winning task in each round. A robot that wins changes its position and remaining budget, so its next bid must use the new state. Reusing the first round bids would violate the sequential decision rule and could assign an infeasible task.', 'La subasta confirma sólo la tarea ganadora en cada ronda. Un robot ganador cambia de posición y presupuesto restante, por lo que su próxima oferta usa el estado nuevo. Reutilizar las ofertas iniciales violaría la regla secuencial y podría asignar una tarea inviable.']
     ],
-    equations: [['t_i^{k+1}=t_i^k+d_{ij}/v_i+\tau_j', ['Time update after a winning task with distance d, speed v and service duration τ.', 'Actualización de tiempo con distancia d, velocidad v y duración de servicio τ.']]]
+    equations: [['t_i^{k+1}=t_i^k+d_{ij}/v_i+\\tau_j', ['Time update after a winning task with distance d, speed v and service duration τ.', 'Actualización de tiempo con distancia d, velocidad v y duración de servicio τ.']]]
   },
   3: {
     paragraphs: [
@@ -18,8 +18,8 @@ const topics: Record<number, Topic> = {
       ['A feasible allocation is a collection of robot routes with no task assigned twice. The energy constraint uses each robot capacity after subtracting its declared reserve. The time limit applies separately to each robot route. These assumptions allow independent route arithmetic and make no statement about collisions or communication.', 'Una asignación factible reúne rutas sin tareas asignadas dos veces. La restricción energética usa la capacidad tras descontar la reserva declarada. El límite de tiempo se aplica por ruta de robot. Estos supuestos permiten aritmética independiente y no describen colisiones ni comunicaciones.']
     ],
     equations: [
-      ['P=\sum_{j\in A}p_j', ['Covered priority P sums the declared priorities of assigned tasks A.', 'La prioridad cubierta P suma las prioridades declaradas de tareas asignadas A.']],
-      ['E_i=q_i\sum_{e\in R_i}d_e', ['Estimated energy E for robot i is distance along its route R multiplied by its energy coefficient q.', 'La energía estimada E del robot i es distancia de su ruta R por su coeficiente energético q.']]
+      ['P=\\sum_{j\\in A}p_j', ['Covered priority P sums the declared priorities of assigned tasks A.', 'La prioridad cubierta P suma las prioridades declaradas de tareas asignadas A.']],
+      ['E_i=q_i\\sum_{e\\in R_i}d_e', ['Estimated energy E for robot i is distance along its route R multiplied by its energy coefficient q.', 'La energía estimada E del robot i es distancia de su ruta R por su coeficiente energético q.']]
     ],
     steps: [['Input', 'Entrada'], ['Validate', 'Validar'], ['Allocate', 'Asignar']],
     limit: ['The model treats hazard weights as preferences. A closed edge is forbidden, and an open edge carries no safety clearance.', 'Los pesos de peligro son preferencias. Un tramo cerrado está prohibido y uno abierto no implica autorización de seguridad.']
@@ -40,7 +40,7 @@ const topics: Record<number, Topic> = {
       ['For a fixed commitment and scenario, the solver enumerates feasible task orders and subsets for each robot. It combines only disjoint task subsets so no task is duplicated. Exactness applies to the deterministic weighted shortest path for each leg and the independent resource model used by the implementation.', 'Para un compromiso y escenario fijos se enumeran órdenes y subconjuntos factibles por robot. Sólo se combinan subconjuntos disjuntos para evitar duplicaciones. La exactitud se limita a la ruta mínima ponderada determinista por tramo y al modelo de recursos independientes implementado.'],
       ['The worst coverage, worst time and worst energy may occur in different scenarios. The lexicographic comparison first considers coverage, then time and finally energy, with stable identifier ties. A smaller time can reflect fewer assigned tasks, so the components must be read together.', 'La cobertura, el tiempo y la energía de peor caso pueden ocurrir en escenarios distintos. La comparación lexicográfica considera primero cobertura, luego tiempo y energía, con empates estables por identificador. Un tiempo menor puede reflejar menos tareas asignadas, por lo que se deben leer juntos los componentes.']
     ],
-    equations: [['P_{\min}(x)=\min_{s\in\mathcal U}P(x,s)', ['Worst covered priority for commitment x across the finite scenario set U.', 'Prioridad cubierta mínima para el compromiso x sobre el conjunto finito U.']]],
+    equations: [['P_{\\min}(x)=\\min_{s\\in\\mathcal U}P(x,s)', ['Worst covered priority for commitment x across the finite scenario set U.', 'Prioridad cubierta mínima para el compromiso x sobre el conjunto finito U.']]],
     steps: [['Commit', 'Comprometer'], ['Solve scenarios', 'Resolver escenarios'], ['Compare worst', 'Comparar peor caso']],
     limit: ['The exact search is bounded to small instances. It does not optimize continuous flight trajectories or provide a safety guarantee.', 'La búsqueda exacta se limita a instancias pequeñas. No optimiza trayectorias continuas ni ofrece garantías de seguridad.']
   },
@@ -51,8 +51,8 @@ const topics: Record<number, Topic> = {
       ['An improved experiment should compare protected and empty commitments under equal exact search and information. Independent field evaluation would need sourced access changes, measured robot resources and a defined site population. No such operational dataset has been used in these synthetic experiments.', 'Un experimento mejorado debería comparar compromisos protegidos y vacíos con igual búsqueda exacta e información. Una evaluación independiente de terreno requeriría cambios de acceso documentados, recursos medidos y una población de sitios definida. Estos experimentos sintéticos no han usado datos operacionales.']
     ],
     equations: [
-      ['\Delta_i=P^{\mathrm{recourse}}_{\min,i}-P^{\mathrm{baseline}}_{\min,i}', ['Paired difference in worst covered priority for mission i.', 'Diferencia pareada en prioridad mínima cubierta para la misión i.']],
-      ['\bar\Delta=\frac{1}{n}\sum_{i=1}^{n}\Delta_i', ['Mean paired difference across n missions; bootstrap resampling operates on missions.', 'Diferencia media sobre n misiones. El remuestreo bootstrap opera sobre misiones.']]
+      ['\\Delta_i=P^{\\mathrm{recourse}}_{\\min,i}-P^{\\mathrm{baseline}}_{\\min,i}', ['Paired difference in worst covered priority for mission i.', 'Diferencia pareada en prioridad mínima cubierta para la misión i.']],
+      ['\\bar\\Delta=\\frac{1}{n}\\sum_{i=1}^{n}\\Delta_i', ['Mean paired difference across n missions; bootstrap resampling operates on missions.', 'Diferencia media sobre n misiones. El remuestreo bootstrap opera sobre misiones.']]
     ],
     steps: [['Pair missions', 'Parear misiones'], ['Resample', 'Remuestrear'], ['Report interval', 'Informar intervalo']],
     limit: ['A bootstrap interval on synthetic missions describes this generator and sample. It does not establish field efficacy or novelty.', 'Un intervalo bootstrap sobre misiones sintéticas describe este generador y muestra. No demuestra eficacia en terreno ni novedad.']

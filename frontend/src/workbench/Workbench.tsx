@@ -109,7 +109,7 @@ export function Workbench() {
     source="synthetic"
     controls={{ closed_edges: [...closedEdges].sort(), method, world_step: worldStep }}
     railLabel={{ en: 'Scenario controls', es: 'Controles del escenario' }}
-    railWidth={300}
+    railWidth={280}
     noteFit
     focus
     groups={[
