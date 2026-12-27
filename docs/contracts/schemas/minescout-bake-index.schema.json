@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MineScout deterministic synthetic export index",
+  "type": "object",
+  "required": ["schema", "synthetic_only", "files"],
+  "properties": {
+    "schema": {"const": "minescout.bake-index/v1"},
+    "synthetic_only": {"const": true},
+    "files": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}
+  },
+  "additionalProperties": false
+}

@@ -1,4 +1,9 @@
 {
+  "minescout-bake-index": {
+    "version": "1.0.0",
+    "schema": "docs/contracts/schemas/minescout-bake-index.schema.json",
+    "sha256": "3b016e5eb89289d31145aaae3244a23df3d91e3da494c6852f5bcaf55fe0d2ba"
+  },
   "minescout-world-request": {
     "version": "1.0.0",
     "schema": "docs/contracts/schemas/minescout-world-request.schema.json",
