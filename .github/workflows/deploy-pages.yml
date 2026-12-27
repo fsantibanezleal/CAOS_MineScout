@@ -10,6 +10,7 @@ on:
     branches: [main]
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -36,25 +37,24 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: The committed artifacts are consistent, and Pages is this product's one deploy place
+      - name: Pages is this product's one deploy place
         run: |
-          python scripts/check_artifacts.py
           python scripts/check_deploy_place.py
           test "$(tr -d '[:space:]' < deploy/TARGET)" = pages
-      - name: Base path (a custom domain serves from /, a project page from /<repository>/)
-        run: |
-          if [ -f frontend/public/CNAME ]; then echo "VITE_BASE=/" >> "$GITHUB_ENV"
-          else echo "VITE_BASE=/${{ github.event.repository.name }}/" >> "$GITHUB_ENV"; fi
-      - uses: actions/setup-node@v4
+      - name: Download the exact tested CI artifact
+        uses: actions/download-artifact@v4
         with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: frontend/package-lock.json
-      - name: Build the site from the committed artifacts
-        run: cd frontend && npm ci && npm run build
+          name: minescout-site
+          path: site
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - name: Verify the artifact belongs to the successful CI commit
+        run: |
+          python -c 'import json, os; assert json.load(open("site/build.json"))["sha"] == os.environ["GITHUB_SHA"]'
+          test -s site/data/bake/index.json
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: frontend/dist
+          path: site
 
   deploy:
     needs: build

@@ -1,6 +1,6 @@
 {
-  "schema": "minescout.recourse-result/v1",
-  "algorithm": "budgeted-common-commitment-exact-recourse/v1",
+  "schema": "minescout.recourse-result/v2",
+  "algorithm": "budgeted-common-commitment-exact-recourse/v2",
   "request_sha256": "e5e101edfa0dd91eea7721b1097be5977afc623e62966c1907064384457a838c",
   "uncertainty_budget": 2,
   "uncertainty_scenarios": 7,

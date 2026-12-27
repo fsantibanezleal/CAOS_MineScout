@@ -14,9 +14,9 @@
           "total_time_s": 80.0
         },
         "recourse": {
-          "covered_priority": 5.0,
+          "covered_priority": 8.0,
           "total_energy_wh": 56.0,
-          "total_time_s": 80.0
+          "total_time_s": 115.0
         }
       },
       "oracle_covered_priority": 8.0,
@@ -35,9 +35,9 @@
           "total_time_s": 80.0
         },
         "recourse": {
-          "covered_priority": 5.0,
+          "covered_priority": 8.0,
           "total_energy_wh": 56.0,
-          "total_time_s": 80.0
+          "total_time_s": 115.0
         }
       },
       "oracle_covered_priority": 8.0,
@@ -119,9 +119,9 @@
           "total_time_s": 80.0
         },
         "recourse": {
-          "covered_priority": 5.0,
+          "covered_priority": 8.0,
           "total_energy_wh": 56.0,
-          "total_time_s": 80.0
+          "total_time_s": 115.0
         }
       },
       "oracle_covered_priority": 8.0,
@@ -182,9 +182,9 @@
           "total_time_s": 80.0
         },
         "recourse": {
-          "covered_priority": 5.0,
+          "covered_priority": 8.0,
           "total_energy_wh": 56.0,
-          "total_time_s": 80.0
+          "total_time_s": 115.0
         }
       },
       "oracle_covered_priority": 8.0,

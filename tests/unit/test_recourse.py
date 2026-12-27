@@ -64,3 +64,27 @@ def test_adversarial_exact_solver_size_limit_and_unhashable_edge_input_are_refus
         assert "unique strings" in str(error)
     else:
         raise AssertionError("unhashable uncertainty edge was accepted")
+
+
+def test_exact_recourse_can_skip_unreachable_tasks_and_reorder_reachable_tasks():
+    from pipeline.minescout.evaluation import oracle
+
+    request = copy.deepcopy(REQUEST)
+    mission = request["mission"]
+    mission["nodes"].append({"id": "isolated"})
+    mission["tasks"].append({"id": "unreachable", "node": "isolated", "priority": 99, "duration_s": 1})
+    request["uncertainty_budget"] = 0
+    result = RECOURSE.plan_recourse(request)["scenario_results"][0]
+    assert "unreachable" in result["unassigned_task_ids"]
+    assert result["covered_priority"] == oracle(mission)
+
+
+def test_exact_recourse_matches_independent_all_order_oracle_on_small_cases():
+    from pipeline.minescout.evaluation import oracle
+    from pipeline.minescout.study import generate
+
+    for seed in range(8):
+        request = generate(seed)
+        request["uncertainty_budget"] = 0
+        result = RECOURSE.plan_recourse(request)["scenario_results"][0]
+        assert result["covered_priority"] == oracle(request["mission"])

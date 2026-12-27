@@ -1,8 +1,8 @@
 {
-  "algorithm": "budgeted-common-commitment-exact-recourse/v1",
+  "algorithm": "budgeted-common-commitment-exact-recourse/v2",
   "protected_commitment": {
-    "robot_id": "uav-2",
-    "task_id": "junction-check"
+    "robot_id": "uav-1",
+    "task_id": "entry-check"
   },
   "request_sha256": "21406fdc02577de9381a32a1ba623c09f37663f61126117cf285dec8781cc137",
   "safety_clearance": null,
@@ -247,7 +247,7 @@
       ]
     }
   ],
-  "schema": "minescout.recourse-result/v1",
+  "schema": "minescout.recourse-result/v2",
   "synthetic_only": true,
   "uncertainty_budget": 2,
   "uncertainty_scenarios": 7,

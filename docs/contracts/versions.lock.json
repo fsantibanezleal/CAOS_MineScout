@@ -35,9 +35,9 @@
     "sha256": "a1014bbdae74fcdb98e21d03fbbd0b14a0718a9bfdfe9619aa71b7a351929541"
   },
   "minescout-recourse-result": {
-    "version": "1.0.0",
+    "version": "2.0.0",
     "schema": "docs/contracts/schemas/minescout-recourse-result.schema.json",
-    "sha256": "e60e6fd44ffd22ac2d1a37d2407f36b9112dd03005b2a6de4cb2505dc928e5d3"
+    "sha256": "4f8609c533688ce426be78b5379f02e7ad01a00ba660ce3d328cb7128a64dd4a"
   },
   "api": {
     "version": "2.0.0",

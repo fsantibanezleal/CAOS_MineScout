@@ -9,7 +9,7 @@ from pathlib import Path
 from .evaluation import evaluate
 
 ROOT = Path(__file__).resolve().parents[3]
-MANIFEST = ROOT / "docs/research/study-protocol.json"
+MANIFEST = ROOT / "docs/research/study-protocol-v2.json"
 
 
 def digest(path: Path) -> str:
@@ -68,5 +68,5 @@ def run(protocol_path: Path = MANIFEST) -> dict:
                                  "wins": sum(d > 0 for d in differences),
                                  "ties": sum(d == 0 for d in differences),
                                  "losses": sum(d < 0 for d in differences)}
-    return {"schema": "minescout.synthetic-study/v1", "protocol_sha256": digest(protocol_path),
+    return {"schema": "minescout.synthetic-study/v2", "protocol_sha256": digest(protocol_path),
             "synthetic_only": True, "superiority_claim": None, "comparisons": comparisons, "missions": rows}

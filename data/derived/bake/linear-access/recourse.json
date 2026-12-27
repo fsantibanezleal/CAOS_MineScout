@@ -1,5 +1,5 @@
 {
-  "algorithm": "budgeted-common-commitment-exact-recourse/v1",
+  "algorithm": "budgeted-common-commitment-exact-recourse/v2",
   "protected_commitment": {
     "robot_id": "uav-2",
     "task_id": "junction-check"
@@ -226,7 +226,7 @@
       ]
     }
   ],
-  "schema": "minescout.recourse-result/v1",
+  "schema": "minescout.recourse-result/v2",
   "synthetic_only": true,
   "uncertainty_budget": 2,
   "uncertainty_scenarios": 7,

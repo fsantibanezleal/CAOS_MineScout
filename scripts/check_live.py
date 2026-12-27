@@ -66,7 +66,7 @@ def main() -> int:
     status, _, _ = get(base + "__caos_live_missing__.json")
     if status != 404:
         errs.append(f"a missing file answered {status}, not 404")
-    status, ctype, _ = get(base + "data/manifests/index.json")
+    status, ctype, _ = get(base + "data/bake/index.json")
     if status != 200 or "json" not in ctype:
         errs.append(f"the artifact index answered {status} {ctype}")
     for e in errs:

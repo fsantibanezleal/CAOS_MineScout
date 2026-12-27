@@ -103,9 +103,9 @@ export interface components {
         /** MineScout budgeted recourse result */
         RecourseResult: {
             /** @constant */
-            schema: "minescout.recourse-result/v1";
+            schema: "minescout.recourse-result/v2";
             /** @constant */
-            algorithm: "budgeted-common-commitment-exact-recourse/v1";
+            algorithm: "budgeted-common-commitment-exact-recourse/v2";
             request_sha256: string;
             uncertainty_budget: number;
             uncertainty_scenarios: number;

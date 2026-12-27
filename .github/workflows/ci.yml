@@ -113,6 +113,14 @@ jobs:
         run: cd frontend && npm test
       - name: Web baseline (tokens, classes, numbers, images, animation loops)
         run: python scripts/check_web_baseline.py
+      - name: Preserve the tested main build for deployment
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: minescout-site
+          path: frontend/dist
+          if-no-files-found: error
+          retention-days: 3
 
   guards:
     runs-on: ubuntu-latest

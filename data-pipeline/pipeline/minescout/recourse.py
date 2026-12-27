@@ -49,83 +49,93 @@ def _scenarios(request: dict[str, Any]) -> list[dict[str, Any]]:
 
 
 def _solve(mission: dict[str, Any], scenario: dict[str, Any], protected: tuple[str, str] | None) -> dict[str, Any] | None:
+    """Enumerate feasible task orders, then combine disjoint robot routes exactly.
+
+    Each leg follows the deterministic risk-weighted shortest path. For a fixed
+    task subset on one robot, the least elapsed time and then energy dominates
+    other routes because robots have independent resources.
+    """
     closed = set(scenario["closed_edge_ids"])
     graph: dict[str, list[tuple[str, str, float, float]]] = defaultdict(list)
+    lengths = {}
     for edge in mission["edges"]:
         if edge.get("closed", False) or edge["id"] in closed:
             continue
-        graph[edge["from"]].append((edge["to"], edge["id"], float(edge["length_m"]), float(edge["hazard_index"])))
-        graph[edge["to"]].append((edge["from"], edge["id"], float(edge["length_m"]), float(edge["hazard_index"])))
+        length, hazard = float(edge["length_m"]), float(edge["hazard_index"])
+        lengths[edge["id"]] = length
+        graph[edge["from"]].append((edge["to"], edge["id"], length, hazard))
+        graph[edge["to"]].append((edge["from"], edge["id"], length, hazard))
     robots = sorted(mission["robots"], key=lambda x: x["id"])
-    tasks = sorted(mission["tasks"], key=lambda x: (-x["priority"], x["id"]))
-    task_by_id = {task["id"]: task for task in tasks}
-    states = {robot["id"]: {"node": robot["node"], "elapsed": 0.0, "energy": 0.0, "edges": [], "tasks": []} for robot in robots}
-    lengths = {edge["id"]: float(edge["length_m"]) for edge in mission["edges"]}
+    tasks = sorted(mission["tasks"], key=lambda x: x["id"])
     scale = float(scenario["battery_scale"])
-    if protected is not None:
-        task_id, robot_id = protected
-        task = task_by_id[task_id]
-        robot = next(item for item in robots if item["id"] == robot_id)
-        route = _path(graph, robot["node"], task["node"])
-        if route is None:
+    paths = {}
+
+    def leg(start, goal):
+        key = (start, goal)
+        if key not in paths:
+            route = _path(graph, start, goal)
+            paths[key] = None if route is None else (list(route[0]), sum(lengths[e] for e in route[0]))
+        return paths[key]
+
+    options = []
+    for robot in robots:
+        routes = {}
+        required = protected[0] if protected and protected[1] == robot["id"] else None
+        available = [i for i, t in enumerate(tasks) if not protected or t["id"] != protected[0] or required]
+        capacity = float(robot["battery_wh"]) * scale * (1 - float(robot["reserve_fraction"]))
+
+        def extend(mask, node, elapsed, energy, task_ids, edge_ids):
+            score = (elapsed, energy, json.dumps(task_ids, separators=(",", ":"), ensure_ascii=False))
+            if mask not in routes or score < routes[mask][0]:
+                routes[mask] = (score, {"robot_id": robot["id"], "task_ids": task_ids,
+                    "edge_ids": edge_ids, "estimated_energy_wh": energy, "elapsed_s": elapsed})
+            for i in available:
+                task = tasks[i]
+                if mask & (1 << i) or (required and not mask and task["id"] != required):
+                    continue
+                route = leg(node, task["node"])
+                if route is None:
+                    continue
+                edges, distance = route
+                e = energy + distance * float(robot["wh_per_m"])
+                t = elapsed + distance / float(robot["speed_mps"]) + float(task["duration_s"])
+                if e <= capacity and t <= float(mission["time_limit_s"]):
+                    extend(mask | (1 << i), task["node"], t, e, task_ids + [task["id"]], edge_ids + edges)
+
+        extend(0, robot["node"], 0.0, 0.0, [], [])
+        if required:
+            routes.pop(0, None)
+        if not routes:
             return None
-        edge_ids, _ = route
-        distance = sum(lengths[edge_id] for edge_id in edge_ids)
-        energy = distance * float(robot["wh_per_m"])
-        elapsed = distance / float(robot["speed_mps"]) + float(task["duration_s"])
-        if energy > float(robot["battery_wh"]) * scale * (1 - float(robot["reserve_fraction"])) or elapsed > float(mission["time_limit_s"]):
-            return None
-        state = states[robot_id]
-        state.update(node=task["node"], elapsed=elapsed, energy=energy, edges=list(edge_ids), tasks=[task_id])
-        tasks = [item for item in tasks if item["id"] != task_id]
+        options.append(routes)
 
-    best: tuple[float, float, float, tuple[tuple[str, tuple[str, ...]], ...]] | None = None
-    best_states: dict[str, dict[str, Any]] | None = None
-
-    def visit(index: int) -> None:
-        nonlocal best, best_states
-        if index == len(tasks):
-            covered = sum(float(task_by_id[task_id]["priority"]) for state in states.values() for task_id in state["tasks"])
-            total_time = sum(float(state["elapsed"]) for state in states.values())
-            total_energy = sum(float(state["energy"]) for state in states.values())
-            stable = tuple((robot["id"], tuple(states[robot["id"]]["tasks"])) for robot in robots)
-            score = (-covered, total_time, total_energy, stable)
-            if best is None or score < best:
-                best = score
-                best_states = deepcopy(states)
-            return
-        task = tasks[index]
-        for robot in robots:
-            state = states[robot["id"]]
-            route = _path(graph, state["node"], task["node"])
-            if route is None:
-                continue
-            edge_ids, _ = route
-            distance = sum(lengths[edge_id] for edge_id in edge_ids)
-            energy = distance * float(robot["wh_per_m"])
-            elapsed = distance / float(robot["speed_mps"]) + float(task["duration_s"])
-            if state["energy"] + energy > float(robot["battery_wh"]) * scale * (1 - float(robot["reserve_fraction"])):
-                continue
-            if state["elapsed"] + elapsed > float(mission["time_limit_s"]):
-                continue
-            old = deepcopy(state)
-            state["node"] = task["node"]
-            state["elapsed"] += elapsed
-            state["energy"] += energy
-            state["edges"].extend(edge_ids)
-            state["tasks"].append(task["id"])
-            visit(index + 1)
-            states[robot["id"]] = old
-        visit(index + 1)
-
-    visit(0)
-    assert best is not None and best_states is not None
-    assignments = [{"robot_id": robot["id"], "task_ids": best_states[robot["id"]]["tasks"], "edge_ids": best_states[robot["id"]]["edges"],
-                    "estimated_energy_wh": best_states[robot["id"]]["energy"], "elapsed_s": best_states[robot["id"]]["elapsed"]} for robot in robots]
-    assigned = {task_id for assignment in assignments for task_id in assignment["task_ids"]}
-    covered_priority = sum(float(task["priority"]) for task in task_by_id.values() if task["id"] in assigned)
-    return {"assignments": assignments, "unassigned_task_ids": sorted(set(task_by_id) - assigned), "covered_priority": covered_priority,
-            "total_time_s": sum(item["elapsed_s"] for item in assignments), "total_energy_wh": sum(item["estimated_energy_wh"] for item in assignments)}
+    # For each union of tasks, retain the best allocation across processed robots.
+    allocations = {0: (0.0, 0.0, [])}
+    for routes in options:
+        following = {}
+        for mask, (time, energy, assignments) in allocations.items():
+            for other, (_, assignment) in routes.items():
+                if mask & other:
+                    continue
+                union = mask | other
+                candidate = (time + assignment["elapsed_s"], energy + assignment["estimated_energy_wh"],
+                             assignments + [assignment])
+                def key(value):
+                    return (value[0], value[1], json.dumps([a["task_ids"] for a in value[2]], separators=(",", ":"), ensure_ascii=False))
+                if union not in following or key(candidate) < key(following[union]):
+                    following[union] = candidate
+        allocations = following
+    if not allocations:
+        return None
+    def objective(item):
+        mask, (time, energy, assignments) = item
+        priority = sum(float(t["priority"]) for i, t in enumerate(tasks) if mask & (1 << i))
+        return (-priority, time, energy, json.dumps([a["task_ids"] for a in assignments], separators=(",", ":"), ensure_ascii=False))
+    mask, (time, energy, assignments) = min(allocations.items(), key=objective)
+    assigned = {t for a in assignments for t in a["task_ids"]}
+    covered = sum(float(t["priority"]) for t in tasks if t["id"] in assigned)
+    return {"assignments": assignments, "unassigned_task_ids": sorted(t["id"] for t in tasks if t["id"] not in assigned),
+            "covered_priority": covered, "total_time_s": time, "total_energy_wh": energy}
 
 
 def plan_recourse(request: dict[str, Any]) -> dict[str, Any]:
@@ -156,7 +166,7 @@ def plan_recourse(request: dict[str, Any]) -> dict[str, Any]:
         raise ScenarioError("no common commitment is feasible across the declared uncertainty set")
     score, protected, outcomes = min(winners, key=lambda item: item[0])
     payload = json.dumps(request, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
-    return {"schema": "minescout.recourse-result/v1", "algorithm": "budgeted-common-commitment-exact-recourse/v1",
+    return {"schema": "minescout.recourse-result/v2", "algorithm": "budgeted-common-commitment-exact-recourse/v2",
             "request_sha256": hashlib.sha256(payload).hexdigest(), "uncertainty_budget": request["uncertainty_budget"],
             "uncertainty_scenarios": len(scenarios), "protected_commitment": None if protected is None else {"task_id": protected[0], "robot_id": protected[1]},
             "worst_case": {"covered_priority": -score[0], "uncovered_priority": total_priority + score[0], "total_time_s": score[1], "total_energy_wh": score[2]},

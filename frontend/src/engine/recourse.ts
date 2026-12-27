@@ -1,4 +1,4 @@
-import { type Assignment, type Input, type Task, type Robot, plan } from './planner';
+import { type Assignment, type Input, type Task, type Robot, shortest, validateInput } from './planner';
 
 export type RecourseRequest = {
   schema: 'minescout.recourse-request/v1'; mission: Input; uncertain_edge_ids: string[]; battery_scales: number[]; uncertainty_budget: number;
@@ -32,50 +32,62 @@ function scenarios(request: RecourseRequest): Scenario[] {
 }
 
 function solve(mission: Input, scenario: Scenario, protectedTask: Task | undefined, protectedRobot: Robot | undefined): Outcome | null {
-  const tasks = [...mission.tasks].sort((a, b) => b.priority - a.priority || a.id.localeCompare(b.id));
+  const tasks = [...mission.tasks].sort((a, b) => a.id.localeCompare(b.id));
   const robots = [...mission.robots].sort((a, b) => a.id.localeCompare(b.id));
-  const activeEdges = mission.edges.map((edge) => ({ ...edge, closed: Boolean(edge.closed) || scenario.closed_edge_ids.includes(edge.id) }));
-  const state = new Map(robots.map((robot) => [robot.id, { node: robot.node, elapsed: 0, energy: 0, task_ids: [] as string[], edge_ids: [] as string[] }]));
-  if (protectedTask && protectedRobot) {
-    const initial = plan({ ...mission, edges: activeEdges, tasks: [protectedTask], robots: [{ ...protectedRobot, battery_wh: protectedRobot.battery_wh * scenario.battery_scale }] });
-    const assignment = initial.assignments[0];
-    if (initial.unassigned.length) return null;
-    state.set(protectedRobot.id, { node: protectedTask.node, elapsed: assignment.elapsed_s, energy: assignment.estimated_energy_wh, task_ids: [protectedTask.id], edge_ids: assignment.edge_ids });
-  }
-  const pending = protectedTask ? tasks.filter((task) => task.id !== protectedTask.id) : tasks;
-  type State = { node: string; elapsed: number; energy: number; task_ids: string[]; edge_ids: string[] };
-  let best: { score: [number, number, number, string]; states: Map<string, State> } | null = null;
-  const visit = (index: number) => {
-    if (index === pending.length) {
-      const covered = [...state.values()].flatMap((row) => row.task_ids).reduce((sum, id) => sum + (tasks.find((task) => task.id === id)?.priority ?? 0), 0);
-      const time = [...state.values()].reduce((sum, row) => sum + row.elapsed, 0);
-      const energy = [...state.values()].reduce((sum, row) => sum + row.energy, 0);
-      const stable = JSON.stringify([...state.entries()].map(([id, row]) => [id, row.task_ids]));
-      const score: [number, number, number, string] = [-covered, time, energy, stable];
-      if (!best || compare(score, best.score) < 0) best = { score, states: new Map([...state].map(([id, row]) => [id, { ...row, task_ids: [...row.task_ids], edge_ids: [...row.edge_ids] }])) };
-      return;
-    }
-    const task = pending[index];
-    for (const robot of robots) {
-      const current = state.get(robot.id)!;
-      const one = plan({ ...mission, edges: activeEdges, tasks: [task], robots: [{ ...robot, node: current.node, battery_wh: robot.battery_wh * scenario.battery_scale }] });
-      const assignment = one.assignments[0];
-      const usedBefore = current.energy;
-      const elapsedBefore = current.elapsed;
-      if (one.unassigned.length || usedBefore + assignment.estimated_energy_wh > robot.battery_wh * scenario.battery_scale * (1 - robot.reserve_fraction) || elapsedBefore + assignment.elapsed_s > mission.time_limit_s) continue;
-      const old = { ...current, task_ids: [...current.task_ids], edge_ids: [...current.edge_ids] };
-      state.set(robot.id, { node: task.node, elapsed: current.elapsed + assignment.elapsed_s, energy: current.energy + assignment.estimated_energy_wh, task_ids: [...current.task_ids, task.id], edge_ids: [...current.edge_ids, ...assignment.edge_ids] });
-      visit(index + 1);
-      state.set(robot.id, old);
-    }
-    visit(index + 1);
+  const edges = mission.edges.map((edge) => ({ ...edge, closed: Boolean(edge.closed) || scenario.closed_edge_ids.includes(edge.id) }));
+  const paths = new Map<string, ReturnType<typeof shortest>>();
+  const leg = (start: string, goal: string) => {
+    const key = JSON.stringify([start, goal]);
+    if (!paths.has(key)) paths.set(key, shortest(edges, start, goal));
+    return paths.get(key)!;
   };
-  visit(0);
+  const options: Map<number, Assignment>[] = [];
+  const routeCompare = (a: Assignment, b: Assignment) => a.elapsed_s - b.elapsed_s || a.estimated_energy_wh - b.estimated_energy_wh ||
+    (JSON.stringify(a.task_ids) < JSON.stringify(b.task_ids) ? -1 : JSON.stringify(a.task_ids) > JSON.stringify(b.task_ids) ? 1 : 0);
+  for (const robot of robots) {
+    const routes = new Map<number, Assignment>();
+    const required = protectedRobot?.id === robot.id ? protectedTask?.id : undefined;
+    const capacity = robot.battery_wh * scenario.battery_scale * (1 - robot.reserve_fraction);
+    const extend = (mask: number, node: string, elapsed: number, energy: number, taskIds: string[], edgeIds: string[]) => {
+      const row: Assignment = { robot_id: robot.id, task_ids: taskIds, edge_ids: edgeIds, elapsed_s: elapsed, estimated_energy_wh: energy };
+      if ((!required || mask !== 0) && (!routes.has(mask) || routeCompare(row, routes.get(mask)!) < 0)) routes.set(mask, row);
+      tasks.forEach((task, i) => {
+        if ((mask & (1 << i)) || (protectedTask && task.id === protectedTask.id && !required) || (required && !mask && task.id !== required)) return;
+        const route = leg(node, task.node);
+        if (!route) return;
+        const e = energy + route.length * robot.wh_per_m;
+        const t = elapsed + route.length / robot.speed_mps + task.duration_s;
+        if (e <= capacity && t <= mission.time_limit_s) extend(mask | (1 << i), task.node, t, e, [...taskIds, task.id], [...edgeIds, ...route.path.map((edge) => edge.id)]);
+      });
+    };
+    extend(0, robot.node, 0, 0, [], []);
+    if (!routes.size) return null;
+    options.push(routes);
+  }
+  type Allocation = { time: number; energy: number; rows: Assignment[] };
+  const key = (a: Allocation): [number, number, number, string] => [0, a.time, a.energy, JSON.stringify(a.rows.map((r) => r.task_ids))];
+  let allocations = new Map<number, Allocation>([[0, { time: 0, energy: 0, rows: [] }]]);
+  for (const routes of options) {
+    const following = new Map<number, Allocation>();
+    for (const [mask, previous] of allocations) for (const [other, row] of routes) {
+      if (mask & other) continue;
+      const union = mask | other;
+      const candidate = { time: previous.time + row.elapsed_s, energy: previous.energy + row.estimated_energy_wh, rows: [...previous.rows, row] };
+      const old = following.get(union);
+      if (!old || compare(key(candidate), key(old)) < 0) following.set(union, candidate);
+    }
+    allocations = following;
+  }
+  let best: { score: [number, number, number, string]; allocation: Allocation; mask: number } | undefined;
+  for (const [mask, allocation] of allocations) {
+    const priority = tasks.reduce((sum, task, i) => sum + ((mask & (1 << i)) ? task.priority : 0), 0);
+    const score = [-priority, allocation.time, allocation.energy, key(allocation)[3]] as [number, number, number, string];
+    if (!best || compare(score, best.score) < 0) best = { score, allocation, mask };
+  }
   if (!best) return null;
-  const assignments = robots.map((robot) => { const row = best!.states.get(robot.id)!; return { robot_id: robot.id, task_ids: row.task_ids, edge_ids: row.edge_ids, estimated_energy_wh: row.energy, elapsed_s: row.elapsed }; });
-  const assigned = new Set(assignments.flatMap((assignment) => assignment.task_ids));
-  const covered = tasks.filter((task) => assigned.has(task.id)).reduce((sum, task) => sum + task.priority, 0);
-  return { ...scenario, assignments, unassigned_task_ids: tasks.filter((task) => !assigned.has(task.id)).map((task) => task.id).sort(), covered_priority: covered, total_time_s: assignments.reduce((sum, item) => sum + item.elapsed_s, 0), total_energy_wh: assignments.reduce((sum, item) => sum + item.estimated_energy_wh, 0) };
+  const assigned = new Set(best.allocation.rows.flatMap((row) => row.task_ids));
+  return { ...scenario, assignments: best.allocation.rows, unassigned_task_ids: tasks.filter((task) => !assigned.has(task.id)).map((task) => task.id).sort(),
+    covered_priority: -best.score[0], total_time_s: best.allocation.time, total_energy_wh: best.allocation.energy };
 }
 
 function compare(a: [number, number, number, string], b: [number, number, number, string]): number {
@@ -84,6 +96,7 @@ function compare(a: [number, number, number, string], b: [number, number, number
 }
 
 export function planRecourse(request: RecourseRequest): RecourseResult {
+  validateInput(request.mission);
   if (request.schema !== 'minescout.recourse-request/v1' || request.mission.tasks.length > 6 || request.mission.robots.length > 3 || request.uncertainty_budget < 0 || request.uncertainty_budget > 4) throw new Error('invalid bounded recourse request');
   if (request.uncertain_edge_ids.some((id) => !request.mission.edges.some((edge) => edge.id === id))) throw new Error('uncertain edge does not exist in mission');
   const cases = scenarios(request);
