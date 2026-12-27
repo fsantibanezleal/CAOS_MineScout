@@ -10,6 +10,8 @@ const initial = (recourseFixture as RecourseRequest).mission as Input;
 const caseOptions = [
   { id: 'open-drift', name: 'Open drift / Galería abierta', category: 'Synthetic / Sintético', kind: 'synthetic' as const },
   { id: 'blocked-drift', name: 'First segment closed / Primer tramo cerrado', category: 'Synthetic / Sintético', kind: 'synthetic' as const },
+  { id: 'low-battery', name: 'Limited battery / Batería limitada', category: 'Synthetic / Sintético', kind: 'synthetic' as const },
+  { id: 'short-window', name: 'Short mission window / Ventana breve', category: 'Synthetic / Sintético', kind: 'synthetic' as const },
 ];
 
 function RouteView({ closedEdges, es }: { closedEdges: string[]; es: boolean }) {
@@ -49,16 +51,20 @@ function AssignmentView({ assignments, unassigned, es }: { assignments: Assignme
 
 export function Workbench() {
   const lang = useShellLang(); const es = lang === 'es'; const [search, setSearch] = useSearchParams();
-  const caseId = search.get('case') === 'blocked-drift' ? 'blocked-drift' : 'open-drift';
+  const caseId = caseOptions.some((option) => option.id === search.get('case')) ? search.get('case')! : 'open-drift';
   const [method, setMethod] = useState<'greedy' | 'auction' | 'recourse'>('greedy');
   const [closed, setClosed] = useState<string[] | null>(null);
   const baseClosed = caseId === 'blocked-drift' ? ['e1'] : [];
   const closedEdges = closed ?? baseClosed;
-  const data = useMemo(() => ({ ...initial, edges: initial.edges.map((edge) => ({ ...edge, closed: closedEdges.includes(edge.id) })) }), [caseId, closedEdges.join('|')]);
+  const data = useMemo(() => ({ ...initial,
+    time_limit_s: caseId === 'short-window' ? 65 : initial.time_limit_s,
+    robots: initial.robots.map((robot) => ({ ...robot, battery_wh: caseId === 'low-battery' ? 95 : robot.battery_wh })),
+    edges: initial.edges.map((edge) => ({ ...edge, closed: closedEdges.includes(edge.id) }))
+  }), [caseId, closedEdges.join('|')]);
   const recourseRequest = useMemo(() => {
     const request = recourseFixture as RecourseRequest;
-    return { ...request, mission: { ...request.mission, edges: request.mission.edges.map((edge) => ({ ...edge, closed: closedEdges.includes(edge.id) })) }, uncertain_edge_ids: request.uncertain_edge_ids.filter((id) => !closedEdges.includes(id)) };
-  }, [closedEdges.join('|')]);
+    return { ...request, mission: data, uncertain_edge_ids: request.uncertain_edge_ids.filter((id) => !closedEdges.includes(id)) };
+  }, [data, closedEdges.join('|')]);
   const recourse = useMemo(() => planRecourse(recourseRequest), [recourseRequest]);
   const recourseWorst = recourse.scenario_results.reduce((worst, row) => row.covered_priority < worst.covered_priority || (row.covered_priority === worst.covered_priority && row.total_time_s > worst.total_time_s) ? row : worst, recourse.scenario_results[0]);
   const result = useMemo(() => method === 'recourse' ? { assignments: recourseWorst.assignments, unassigned: recourseWorst.unassigned_task_ids.map((id) => ({ id })) } : plan(data, method), [data, method, recourseWorst]);
@@ -76,6 +82,7 @@ export function Workbench() {
       { id: 'assignment', label: { en: 'Task assignment', es: 'Asignación de tareas' }, lane: 'live', provenance: 'synthetic', content: <AssignmentView assignments={result.assignments} unassigned={result.unassigned} es={es}/> },
     ]}
     rail={<>
+      <p>{es ? `Límite de misión: ${data.time_limit_s} s. Batería por robot: ${data.robots.map((r) => `${r.id}: ${r.battery_wh} Wh`).join(', ')}.` : `Mission limit: ${data.time_limit_s} s. Battery by robot: ${data.robots.map((r) => `${r.id}: ${r.battery_wh} Wh`).join(', ')}.`}</p>
       <fieldset data-control="method-selection"><legend>{es ? 'Método de asignación' : 'Assignment method'}</legend><button type="button" aria-pressed={method === 'greedy'} onClick={() => setMethod('greedy')}>{es ? 'Prioridad voraz' : 'Priority greedy'}</button><button type="button" aria-pressed={method === 'auction'} onClick={() => setMethod('auction')}>{es ? 'Subasta secuencial' : 'Sequential auction'}</button><button type="button" aria-pressed={method === 'recourse'} onClick={() => setMethod('recourse')}>{es ? 'Recourse robusto' : 'Budgeted recourse'}</button><p>{method === 'recourse' ? (es ? `Compromiso común en ${recourse.uncertainty_scenarios} escenarios sintéticos; prioridad cubierta de peor caso: ${formatNumber(recourse.worst_case.covered_priority, lang, { decimals: 0 })}.` : `Common commitment across ${recourse.uncertainty_scenarios} synthetic scenarios; worst-case covered priority: ${formatNumber(recourse.worst_case.covered_priority, lang, { decimals: 0 })}.`) : (es ? 'La subasta es una adaptación en grafo para investigación. No implementa la pila desplegada de robots.' : 'The auction is a graph research adaptation. It does not implement the deployed robot stack.')}</p></fieldset>
       <fieldset data-control="closure-toggles"><legend>{es ? 'Ensayo de cierre' : 'Closure rehearsal'}</legend>{initial.edges.map((edge) => <button key={edge.id} type="button" aria-pressed={closedEdges.includes(edge.id)} className="edge-toggle" onClick={() => setClosed((old) => { const current = old ?? baseClosed; return current.includes(edge.id) ? current.filter((id) => id !== edge.id) : [...current, edge.id]; })}>{edge.from} ↔ {edge.to} · {formatNumber(edge.length_m, lang, { decimals: 0 })} m · {closedEdges.includes(edge.id) ? (es ? 'cerrado' : 'closed') : (es ? 'abierto' : 'open')}</button>)}</fieldset>
       <p>{es ? 'Las tareas se ordenan por prioridad y se asignan mientras ruta, batería simplificada y tiempo lo permiten.' : 'Tasks are ordered by priority and assigned while route, simplified battery and time limits permit.'}</p>
