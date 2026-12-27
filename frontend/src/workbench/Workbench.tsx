@@ -48,10 +48,9 @@ function AssignmentView({ assignments, unassigned, es }: { assignments: Assignme
 }
 
 export function Workbench() {
-  const lang = useShellLang(); const es = lang === 'es'; const [search] = useSearchParams();
-  const requested = search.get('case'); const [chosen, setChosen] = useState(requested === 'blocked-drift' ? 'blocked-drift' : 'open-drift');
+  const lang = useShellLang(); const es = lang === 'es'; const [search, setSearch] = useSearchParams();
+  const caseId = search.get('case') === 'blocked-drift' ? 'blocked-drift' : 'open-drift';
   const [method, setMethod] = useState<'greedy' | 'auction' | 'recourse'>('greedy');
-  const caseId = requested === 'blocked-drift' && chosen === 'open-drift' ? 'blocked-drift' : chosen;
   const [closed, setClosed] = useState<string[] | null>(null);
   const baseClosed = caseId === 'blocked-drift' ? ['e1'] : [];
   const closedEdges = closed ?? baseClosed;
@@ -65,7 +64,7 @@ export function Workbench() {
   const result = useMemo(() => method === 'recourse' ? { assignments: recourseWorst.assignments, unassigned: recourseWorst.unassigned_task_ids.map((id) => ({ id })) } : plan(data, method), [data, method, recourseWorst]);
   return <CaseWorkbench
     caseId={caseId}
-    cases={{ cases: caseOptions, selectedId: caseId, onSelect: (id) => { setChosen(id); setClosed(null); }, deepLink: true, layout: 'select', ariaLabel: es ? 'Escenario de misión' : 'Mission scenario' }}
+    cases={{ cases: caseOptions, selectedId: caseId, onSelect: (id) => { const next = new URLSearchParams(search); next.set('case', id); setSearch(next); setClosed(null); }, deepLink: true, layout: 'select', ariaLabel: es ? 'Escenario de misión' : 'Mission scenario' }}
     source="synthetic"
     controls={{ closed_edges: [...closedEdges].sort(), method }}
     railLabel={{ en: 'Scenario controls', es: 'Controles del escenario' }}
