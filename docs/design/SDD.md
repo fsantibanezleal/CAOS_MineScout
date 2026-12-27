@@ -12,6 +12,8 @@ The executive view frames this operational problem for mine safety, planning, an
 
 ## Research basis
 
+The charging aware comparison is documented at https://doi.org/10.1038/s41598-026-65759-z and the device requirements at https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-sim/latest/building-and-importing-robots-in-isaac-sim/01-getting-around-isaac-sim.html. These sources inform scope and hardware constraints.
+
 Nordström et al. document post-blast inspection for unstable ground and lingering gases, including a field demonstration at depth ([doi:10.1002/rob.22500](https://doi.org/10.1002/rob.22500)). Dahlquist et al. report auction task allocation and field deployment of three aerial agents underground ([study](https://arxiv.org/abs/2501.10262)). MSHA reports mining fatality counts across sectors ([FY2024 data](https://www.msha.gov/sites/default/files/Data_Reports/Charts/FY2024-MSHA-ataGlance-1-31-2025.pdf)); these counts do not establish robot-addressable risk. NVIDIA documents simulation, synthetic-data and model roles, including ([Isaac Sim 6.2 workstation requirements](https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-sim/latest/building-and-importing-robots-in-isaac-sim/01-getting-around-isaac-sim.html)) and ([Cosmos Transfer's structured visual transformations](https://developer.nvidia.com/blog/scale-synthetic-data-and-physical-ai-reasoning-with-nvidia-cosmos-world-foundation-models)); vendor material informs tool roles and device limits, not efficacy. See [research/problem-and-evidence.md](../research/problem-and-evidence.md).
 
 UNVERIFIED: no operator has validated MineScout's model, inputs, outputs, or safety boundary.
@@ -43,8 +45,8 @@ The implemented offline CPU planner provides priority-greedy and sequential auct
 
 | id | tier | method | acceptance criterion | gate |
 |---|---|---|---|---|
-| M1 | classical | priority-greedy allocation with risk-weighted Dijkstra | exact tiny-graph routes, feasibility invariants, deterministic output | `tests/unit/test_planner.py` |
-| M2 | sota | sequential auction assignment with risk-aware route costs, adapted to the declared graph and resource constraints | deterministic feasible bids, paired-scenario coverage/time/energy comparison against M1 and an exact tiny-instance oracle | `tests/unit/test_planner.py::test_adversarial_auction_never_exceeds_reserve_and_is_deterministic` |
+| M-1 | classical | priority-greedy allocation with risk-weighted Dijkstra | exact tiny-graph routes, feasibility invariants, deterministic output | `tests/unit/test_planner.py` |
+| M-2 | sota | sequential auction assignment with risk-aware route costs, adapted to the declared graph and resource constraints | deterministic feasible bids, paired-scenario coverage/time/energy comparison against M1 and an exact tiny-instance oracle | `tests/unit/test_planner.py::test_adversarial_auction_never_exceeds_reserve_and_is_deterministic` |
 | BS-1 | beyond | budgeted common-commitment allocation with exact scenario-specific recourse on a finite closure/battery uncertainty set | maximize worst-case covered task priority, then minimize worst-case time and energy while preserving feasibility for every scenario | `tests/unit/test_recourse.py::test_adversarial_budget_expands_the_finite_set_and_closures_are_not_traversed` |
 
 ## Beyond the state of the art

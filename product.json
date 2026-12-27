@@ -3,7 +3,7 @@
   "slug": "minescout",
   "tagline": {
     "en": "Rehearse underground inspection missions under uncertainty",
-    "es": "Ensaya misiones de inspección subterránea bajo incertidumbre"
+    "es": "Ensaya misiones de inspecciÃ³n subterrÃ¡nea bajo incertidumbre"
   },
   "repo": "https://github.com/fsantibanezleal/CAOS_MineScout",
   "visibility": "public",
@@ -12,7 +12,10 @@
   "year": 2026,
   "method_entrypoints": [
     "pipeline.minescout.planner.plan_method",
-    "pipeline.minescout.recourse.plan_recourse"
+    "pipeline.minescout.recourse.plan_recourse",
+    "pipeline.minescout.planner.plan",
+    "pipeline.minescout.planner.auction_plan",
+    "pipeline.minescout.evaluation.evaluate"
   ],
   "manuscripts": [],
   "showcase": {
