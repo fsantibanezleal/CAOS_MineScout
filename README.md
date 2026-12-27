@@ -9,9 +9,9 @@ Source repository: [CAOS_MineScout](https://github.com/fsantibanezleal/CAOS_Mine
 | Area | Folder | Status | What it holds |
 |---|---|---|---|
 | Web | [`frontend/`](frontend/) | active | Bilingual web interface and interactive mission workbench. |
-| API | [`app/`](app/) | optional | Read-only service for indexed synthetic exports. The browser computes locally. |
+| API | [`app/`](app/) | active | Read-only service for indexed synthetic exports. The browser computes locally. |
 | Core pipelines | [`data-pipeline/`](data-pipeline/) | active | CPU mission validation, planning and artifact generation. |
-| Packages | [Python dependencies](requirements-dev.txt) | active | The CPU planner uses the standard library. Validation and notebooks have separate dependencies. |
+| Packages | [jsonschema](https://pypi.org/project/jsonschema/) | active | The CPU planner uses the standard library. Validation and notebooks have separate dependencies. |
 | Notebooks | [`notebooks/`](notebooks/) | active | Eight mirrored English and Spanish lessons cover the tool and its evidence boundaries. |
 | Data | [`data/`](data/) | active | Synthetic tunnel requests and reproducible results. |
 | Contracts | [`docs/contracts/`](docs/contracts/) | active | Versioned mission, result, replay and API contracts. |
