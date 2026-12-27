@@ -1,14 +1,14 @@
 import { useMemo, useState } from 'react';
 import { CaseWorkbench, formatNumber, PlotCard, Readout, Stage, useShellLang, useWorkbenchState } from '@fasl-work/caos-app-shell';
 import { useSearchParams } from 'react-router';
-import recourseFixture from '../../../data/examples/recourse-request.json';
 import worldFixture from '../../../docs/contracts/examples/world-request.json';
-import { plan, type Assignment, type Input } from '../engine/planner';
-import { planRecourse, type RecourseRequest } from '../engine/recourse';
+import { plan, type Assignment } from '../engine/planner';
+import { planRecourse } from '../engine/recourse';
 import { simulate, type WorldRequest } from '../engine/world';
+import { isMissionId, missions, requestFor } from './cases';
+import { MissionGraph } from './MissionGraph';
 import './minescout.css';
 
-const initial = (recourseFixture as RecourseRequest).mission as Input;
 const worldRequest = worldFixture as WorldRequest;
 const worldResult = simulate(worldRequest);
 
@@ -30,26 +30,6 @@ function WorldView({ step, es }: { step: number; es: boolean }) {
     </div>
   </PlotCard>;
 }
-const caseOptions = [
-  { id: 'open-drift', name: 'Open drift / Galería abierta', category: 'Synthetic / Sintético', kind: 'synthetic' as const },
-  { id: 'blocked-drift', name: 'First segment closed / Primer tramo cerrado', category: 'Synthetic / Sintético', kind: 'synthetic' as const },
-  { id: 'low-battery', name: 'Limited battery / Batería limitada', category: 'Synthetic / Sintético', kind: 'synthetic' as const },
-  { id: 'short-window', name: 'Short mission window / Ventana breve', category: 'Synthetic / Sintético', kind: 'synthetic' as const },
-];
-
-function RouteView({ closedEdges, es }: { closedEdges: string[]; es: boolean }) {
-  const key = useWorkbenchState()?.stateKey;
-  return <PlotCard fill title={{ en: 'Synthetic drift network', es: 'Red sintética de galerías' }} lane="live" provenance="synthetic" dataKey={key}>
-    <Stage label={{ en: 'Three-node synthetic drift graph', es: 'Grafo sintético de galerías con tres nodos' }}>{({ width, height }) => <svg width={width} height={height} viewBox="0 0 640 300" role="img" aria-label={es ? 'Grafo lineal sintético con dos tramos' : 'Synthetic linear graph with two edges'}>
-      <path d="M46 150H320" stroke={closedEdges.includes('e1') ? 'var(--color-danger)' : 'var(--color-accent)'} strokeWidth="18" strokeDasharray={closedEdges.includes('e1') ? '12 10' : undefined} />
-      <path d="M320 150H594" stroke={closedEdges.includes('e2') ? 'var(--color-danger)' : 'var(--color-accent)'} strokeWidth="18" strokeDasharray={closedEdges.includes('e2') ? '12 10' : undefined} />
-      {[['entry',46],['junction',320],['face',594]].map(([name,x]) => <g key={name}><circle cx={Number(x)} cy="150" r="44" fill="var(--color-surface)" stroke="var(--color-accent)" strokeWidth="7"/><text x={Number(x)} y="156" textAnchor="middle" fill="var(--color-fg)" fontSize="16">{name}</text></g>)}
-      <text x="183" y="52" textAnchor="middle" fill="var(--color-fg-subtle)" fontSize="18">e1 · 35 m</text><text x="457" y="52" textAnchor="middle" fill="var(--color-fg-subtle)" fontSize="18">e2 · 20 m</text>
-      <text x="320" y="278" textAnchor="middle" fill="var(--color-fg-subtle)" fontSize="17">{closedEdges.length ? (es ? 'Tramo cerrado: conectividad recalculada' : 'Closed edge: connectivity recalculated') : (es ? 'Todos los tramos del fixture están abiertos' : 'All fixture edges are open')}</text>
-    </svg>}</Stage>
-  </PlotCard>;
-}
-
 function AssignmentView({ assignments, unassigned, es }: { assignments: Assignment[]; unassigned: { id: string }[]; es: boolean }) {
   const key = useWorkbenchState()?.stateKey;
   const count = assignments.reduce((sum, row) => sum + row.task_ids.length, 0);
@@ -74,27 +54,30 @@ function AssignmentView({ assignments, unassigned, es }: { assignments: Assignme
 
 export function Workbench() {
   const lang = useShellLang(); const es = lang === 'es'; const [search, setSearch] = useSearchParams();
-  const caseId = caseOptions.some((option) => option.id === search.get('case')) ? search.get('case')! : 'open-drift';
+  const caseId = isMissionId(search.get('case')) ? search.get('case') as keyof typeof missions : 'linear-access';
   const [method, setMethod] = useState<'greedy' | 'auction' | 'recourse'>('greedy');
   const [worldStep, setWorldStep] = useState(0);
+  const [scenarioId, setScenarioId] = useState('worst');
   const [closed, setClosed] = useState<string[] | null>(null);
-  const baseClosed = caseId === 'blocked-drift' ? ['e1'] : [];
+  const request = requestFor(caseId);
+  const baseClosed = request.mission.edges.filter(edge => edge.closed).map(edge => edge.id);
   const closedEdges = closed ?? baseClosed;
-  const data = useMemo(() => ({ ...initial,
-    time_limit_s: caseId === 'short-window' ? 65 : initial.time_limit_s,
-    robots: initial.robots.map((robot) => ({ ...robot, battery_wh: caseId === 'low-battery' ? 95 : robot.battery_wh })),
-    edges: initial.edges.map((edge) => ({ ...edge, closed: closedEdges.includes(edge.id) }))
-  }), [caseId, closedEdges.join('|')]);
-  const recourseRequest = useMemo(() => {
-    const request = recourseFixture as RecourseRequest;
-    return { ...request, mission: data, uncertain_edge_ids: request.uncertain_edge_ids.filter((id) => !closedEdges.includes(id)) };
-  }, [data, closedEdges.join('|')]);
+  const data = useMemo(() => ({ ...request.mission,
+    edges: request.mission.edges.map(edge => ({ ...edge, closed: closedEdges.includes(edge.id) }))
+  }), [request, closedEdges.join('|')]);
+  const recourseRequest = useMemo(() => ({
+    ...request, mission: data, uncertain_edge_ids: request.uncertain_edge_ids.filter(id => !closedEdges.includes(id))
+  }), [request, data, closedEdges.join('|')]);
   const recourse = useMemo(() => planRecourse(recourseRequest), [recourseRequest]);
   const recourseWorst = recourse.scenario_results.reduce((worst, row) => row.covered_priority < worst.covered_priority || (row.covered_priority === worst.covered_priority && row.total_time_s > worst.total_time_s) ? row : worst, recourse.scenario_results[0]);
-  const result = useMemo(() => method === 'recourse' ? { assignments: recourseWorst.assignments, unassigned: recourseWorst.unassigned_task_ids.map((id) => ({ id })) } : plan(data, method), [data, method, recourseWorst]);
+  const selectedScenario = recourse.scenario_results.find(row => row.scenario_id === scenarioId) ?? recourseWorst;
+  const result = useMemo(() => method === 'recourse' ? { assignments: selectedScenario.assignments, unassigned: selectedScenario.unassigned_task_ids.map((id) => ({ id })) } : plan(data, method), [data, method, selectedScenario]);
+  const displayedMission = method === 'recourse' ? { ...data, edges: data.edges.map(edge => ({
+    ...edge, closed: edge.closed || selectedScenario.closed_edge_ids.includes(edge.id)
+  })) } : data;
   return <CaseWorkbench
     caseId={caseId}
-    cases={{ cases: caseOptions, selectedId: caseId, onSelect: (id) => { const next = new URLSearchParams(search); next.set('case', id); setSearch(next); setClosed(null); }, deepLink: true, layout: 'select', ariaLabel: es ? 'Escenario de misión' : 'Mission scenario' }}
+    cases={{ cases: Object.entries(missions).map(([id, item]) => ({ id, name: item[lang], category: es ? 'Sintético' : 'Synthetic', kind: 'synthetic' as const })), selectedId: caseId, onSelect: (id) => { const next = new URLSearchParams(search); next.set('case', id); setSearch(next); setClosed(null); }, deepLink: true, layout: 'select', ariaLabel: es ? 'Escenario de misión' : 'Mission scenario' }}
     source="synthetic"
     controls={{ closed_edges: [...closedEdges].sort(), method, world_step: worldStep }}
     railLabel={{ en: 'Scenario controls', es: 'Controles del escenario' }}
@@ -102,11 +85,14 @@ export function Workbench() {
     noteFit
     focus
     groups={[
-      { id: 'route', label: { en: 'Drift graph and routes', es: 'Galería y rutas' }, lane: 'live', provenance: 'synthetic', content: <RouteView closedEdges={closedEdges} es={es}/> },
+      { id: 'route', label: { en: 'Drift graph and routes', es: 'Galería y rutas' }, lane: 'live', provenance: 'synthetic', content: <MissionGraph mission={displayedMission} assignments={result.assignments} es={es}/> },
       { id: 'assignment', label: { en: 'Task assignment', es: 'Asignación de tareas' }, lane: 'live', provenance: 'synthetic', content: <AssignmentView assignments={result.assignments} unassigned={result.unassigned} es={es}/> },
       { id: 'world', label: { en: 'World replay', es: 'Reproducción del mundo' }, lane: 'live', provenance: 'synthetic', content: <WorldView step={worldStep} es={es}/> },
     ]}
     rail={<>
+      <a download={`${caseId}-request.json`} href={`data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(recourseRequest, null, 2))}`}>
+        {es ? 'Descargar solicitud actual' : 'Download current request'}
+      </a>
       <fieldset data-control="world-replay"><legend>{es ? 'Secuencia de eventos del ejemplo' : 'Example event sequence'}</legend>
         <input type="range" min={0} max={worldResult.history.length} value={worldStep}
           aria-label={es ? 'Paso de reproducción' : 'Replay step'} onChange={(e) => setWorldStep(Number(e.target.value))}/>
@@ -115,7 +101,16 @@ export function Workbench() {
       </fieldset>
       <p>{es ? `Límite de misión: ${data.time_limit_s} s. Batería por robot: ${data.robots.map((r) => `${r.id}: ${r.battery_wh} Wh`).join(', ')}.` : `Mission limit: ${data.time_limit_s} s. Battery by robot: ${data.robots.map((r) => `${r.id}: ${r.battery_wh} Wh`).join(', ')}.`}</p>
       <fieldset data-control="method-selection"><legend>{es ? 'Método de asignación' : 'Assignment method'}</legend><button type="button" aria-pressed={method === 'greedy'} onClick={() => setMethod('greedy')}>{es ? 'Prioridad voraz' : 'Priority greedy'}</button><button type="button" aria-pressed={method === 'auction'} onClick={() => setMethod('auction')}>{es ? 'Subasta secuencial' : 'Sequential auction'}</button><button type="button" aria-pressed={method === 'recourse'} onClick={() => setMethod('recourse')}>{es ? 'Recourse robusto' : 'Budgeted recourse'}</button><p>{method === 'recourse' ? (es ? `Compromiso común en ${recourse.uncertainty_scenarios} escenarios sintéticos; prioridad cubierta de peor caso: ${formatNumber(recourse.worst_case.covered_priority, lang, { decimals: 0 })}.` : `Common commitment across ${recourse.uncertainty_scenarios} synthetic scenarios; worst-case covered priority: ${formatNumber(recourse.worst_case.covered_priority, lang, { decimals: 0 })}.`) : (es ? 'La subasta es una adaptación en grafo para investigación. No implementa la pila desplegada de robots.' : 'The auction is a graph research adaptation. It does not implement the deployed robot stack.')}</p></fieldset>
-      <fieldset data-control="closure-toggles"><legend>{es ? 'Ensayo de cierre' : 'Closure rehearsal'}</legend>{initial.edges.map((edge) => <button key={edge.id} type="button" aria-pressed={closedEdges.includes(edge.id)} className="edge-toggle" onClick={() => setClosed((old) => { const current = old ?? baseClosed; return current.includes(edge.id) ? current.filter((id) => id !== edge.id) : [...current, edge.id]; })}>{edge.from} ↔ {edge.to} · {formatNumber(edge.length_m, lang, { decimals: 0 })} m · {closedEdges.includes(edge.id) ? (es ? 'cerrado' : 'closed') : (es ? 'abierto' : 'open')}</button>)}</fieldset>
+      <fieldset data-control="closure-toggles"><legend>{es ? 'Ensayo de cierre' : 'Closure rehearsal'}</legend>{request.mission.edges.map((edge) => <button key={edge.id} type="button" aria-pressed={closedEdges.includes(edge.id)} className="edge-toggle" onClick={() => setClosed((old) => { const current = old ?? baseClosed; return current.includes(edge.id) ? current.filter((id) => id !== edge.id) : [...current, edge.id]; })}>{edge.from} ↔ {edge.to} · {formatNumber(edge.length_m, lang, { decimals: 0 })} m · {closedEdges.includes(edge.id) ? (es ? 'cerrado' : 'closed') : (es ? 'abierto' : 'open')}</button>)}</fieldset>
+      {method === 'recourse' && <fieldset><legend>{es ? 'Escenario de incertidumbre' : 'Uncertainty scenario'}</legend>
+        <select value={recourse.scenario_results.some(row => row.scenario_id === scenarioId) ? scenarioId : 'worst'}
+          onChange={event => setScenarioId(event.target.value)}>
+          <option value="worst">{es ? 'Peor caso' : 'Worst case'}</option>
+          {recourse.scenario_results.map(row => <option key={row.scenario_id} value={row.scenario_id}>{row.scenario_id}</option>)}
+        </select>
+        <p>{es ? 'Escala de batería' : 'Battery scale'}: {selectedScenario.battery_scale}</p>
+      </fieldset>}
+      <p>{es ? 'Tareas sin asignar' : 'Unassigned tasks'}: {result.unassigned.map(task => task.id).join(', ') || (es ? 'ninguna' : 'none')}</p>
       <p>{es ? 'Las tareas se ordenan por prioridad y se asignan mientras ruta, batería simplificada y tiempo lo permiten.' : 'Tasks are ordered by priority and assigned while route, simplified battery and time limits permit.'}</p>
     </>}
     context={{ label: { en: 'Scope and assumptions', es: 'Alcance y supuestos' }, content: <div><p>{es ? 'Este es un ejemplo de investigación con datos sintéticos. No mide gases, estabilidad del terreno ni rendimiento de vuelo.' : 'This is a research example with synthetic data. It does not measure gases, ground stability or flight performance.'}</p><p>{es ? 'La salida no certifica condiciones seguras ni autoriza el reingreso. Esas decisiones corresponden al personal autorizado de la faena.' : 'The output does not certify safe conditions or authorize re-entry. Those decisions belong to authorized mine personnel.'}</p></div>}}

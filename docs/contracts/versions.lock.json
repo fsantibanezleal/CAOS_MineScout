@@ -1,4 +1,9 @@
 {
+  "minescout-paired-evaluation": {
+    "version": "1.0.0",
+    "schema": "docs/contracts/schemas/minescout-paired-evaluation.schema.json",
+    "sha256": "a0e08e510f35415b06dc61de244a4151255142205c4278e8dc68c9fd14ac0e0b"
+  },
   "minescout-bake-index": {
     "version": "1.0.0",
     "schema": "docs/contracts/schemas/minescout-bake-index.schema.json",

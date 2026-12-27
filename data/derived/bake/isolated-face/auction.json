@@ -1,0 +1,29 @@
+{
+  "algorithm": "sequential-auction-risk-aware/v1",
+  "assignments": [
+    {
+      "edge_ids": [],
+      "elapsed_s": 0.0,
+      "estimated_energy_wh": 0.0,
+      "robot_id": "uav-1",
+      "task_ids": []
+    },
+    {
+      "edge_ids": [],
+      "elapsed_s": 35.0,
+      "estimated_energy_wh": 0.0,
+      "robot_id": "uav-2",
+      "task_ids": [
+        "junction-check"
+      ]
+    }
+  ],
+  "input_sha256": "627c01844603de19fb8bbb5d070e6fd36cd87578c75a020026f3e57bc061c7c1",
+  "safety_clearance": null,
+  "schema": "minescout.result/v1",
+  "seed": 0,
+  "synthetic_only": true,
+  "unassigned_task_ids": [
+    "face-check"
+  ]
+}

@@ -15,11 +15,8 @@ def encode(document: object) -> bytes:
     return (json.dumps(document, sort_keys=True, indent=2, allow_nan=False) + "\n").encode("utf-8")
 
 
-def bake(output: Path) -> dict:
-    """Export a deterministic case set to a new or empty output directory."""
-    output = output.resolve()
-    if output.exists() and any(output.iterdir()):
-        raise ValueError("output directory must be empty")
+def documents() -> dict[str, bytes]:
+    """Return the complete deterministic export, including its digest index."""
     cases = development_cases()
     documents: dict[str, bytes] = {}
     for name, request in cases.items():
@@ -33,9 +30,18 @@ def bake(output: Path) -> dict:
     manifest = {"schema": "minescout.bake-index/v1", "synthetic_only": True,
                 "files": {name: hashlib.sha256(data).hexdigest() for name, data in sorted(documents.items())}}
     documents["index.json"] = encode(manifest)
+    return documents
+
+
+def bake(output: Path) -> dict:
+    """Export a deterministic case set to a new or empty output directory."""
+    output = output.resolve()
+    if output.exists() and any(output.iterdir()):
+        raise ValueError("output directory must be empty")
+    files = documents()
     output.mkdir(parents=True, exist_ok=True)
-    for name, data in documents.items():
+    for name, data in files.items():
         path = output / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
-    return manifest
+    return json.loads(files["index.json"])
