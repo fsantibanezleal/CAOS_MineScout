@@ -7,7 +7,7 @@ import { P, useT } from '../content/bi';
 export function Benchmark() {
   const t = useT();
   return <DocPage title={{ en: 'Benchmark', es: 'Evaluación' }}
-    lede={t('The committed study compares three planners on the same twenty four synthetic missions. Inspect paired results, uncertainty and sensitivity before interpreting the measurements. No field performance, safety or superiority claim follows from these experiments.', 'El estudio versionado compara tres planificadores en las mismas veinticuatro misiones sintéticas. Revisa resultados pareados, incertidumbre y sensibilidad antes de interpretar las mediciones. Estos experimentos no demuestran rendimiento en terreno, seguridad ni superioridad.')}
+    lede={t('The committed study compares three planners on the same twenty four synthetic missions. Inspect paired results, uncertainty and sensitivity before interpreting the measurements. No field performance, safety or superiority claim follows from these experiments on authored scenarios.', 'El estudio versionado compara tres planificadores en las mismas veinticuatro misiones sintéticas. Revisa resultados pareados, incertidumbre y sensibilidad antes de interpretar las mediciones. Estos experimentos sintéticos no demuestran rendimiento operacional en terreno, seguridad minera ni superioridad general de los métodos.')}
     floorWaivers={[
       { floor: 'results', reason: { en: 'No real held-out dataset exists. The synthetic results below are software experiments only.', es: 'No existe un conjunto real retenido. Los resultados sintéticos siguientes son solo experimentos de software.' } },
       { floor: 'comparison', reason: { en: 'No learned or classical method has been evaluated on shared real mine data.', es: 'No se han evaluado métodos aprendidos o clásicos sobre datos mineros reales compartidos.' } },
@@ -44,6 +44,14 @@ export function Benchmark() {
     </DocSection>
     <DocSection title={{ en: 'Evidence provenance', es: 'Procedencia de evidencia' }} area="provenance" noRefsReason={{ en: 'The repository contains the study protocol, results and reproduction scripts.', es: 'El repositorio contiene el protocolo, resultados y scripts de reproducción.' }}>
       <P en="The registered protocol and synthetic study are versioned with the source. A historical restricted search and its negative evidence are retained separately. The corrected search considers task orders under the same simplified route model. No surveyed mine geometry or robot telemetry is included." es="El protocolo registrado y el estudio sintético están versionados con el código. Una búsqueda restringida histórica y su evidencia negativa se conservan por separado. La búsqueda corregida considera órdenes de tareas bajo el mismo modelo simplificado. No se incluyen geometría minera medida ni telemetría de robots."/>
+      <table><caption>{t('Evidence sources', 'Fuentes de evidencia')}</caption>
+        <thead><tr><th>{t('Artifact', 'Artefacto')}</th><th>{t('Scope', 'Alcance')}</th></tr></thead>
+        <tbody>
+          <tr><td>synthetic-study-v2.json</td><td>{t('Paired synthetic comparisons', 'Comparaciones sintéticas pareadas')}</td></tr>
+          <tr><td>synthetic-sensitivity.json</td><td>{t('Reused missions across event budgets', 'Misiones reutilizadas con distintos presupuestos')}</td></tr>
+          <tr><td>cpu-benchmark.json</td><td>{t('Local synthetic CPU timing', 'Tiempos CPU locales con datos sintéticos')}</td></tr>
+        </tbody>
+      </table>
     </DocSection>
     <DocSection title={{ en: 'Interpretation limits', es: 'Límites de interpretación' }} area="caveat" refs={['post-blast-uav']}>
       <Callout variant="honest" title={t('No field validation', 'Sin validación en terreno')}><P en="Published UAV work demonstrates post-blast inspection in a specific setting. It does not validate this planner. Synthetic experiments cannot establish operational benefit or safe conditions. Mine personnel retain all safety and re-entry authority." es="Estudios de UAV demuestran inspección posterior a tronadura en un contexto específico. No validan este planificador. Los experimentos sintéticos no establecen beneficio operacional ni condiciones seguras. El personal minero conserva la autoridad de seguridad y reingreso."/></Callout>
