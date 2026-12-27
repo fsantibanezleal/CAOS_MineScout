@@ -34,7 +34,7 @@ try {
   let base = process.argv[2] ? process.argv[2].replace(/\/+$/, '') : null;
   if (!base) {
     const { servePages } = await import('@fasl-work/caos-app-shell/serve');
-    server = await servePages(join(here, '..', 'dist'), process.env.VITE_BASE || '/', 0);
+    server = await servePages(process.env.CAOS_BUILD_DIR || join(here, '..', 'dist'), process.env.VITE_BASE || '/', 0);
     base = server.url.replace(/\/+$/, '');
   }
   const basePath = new URL(base).pathname.replace(/\/+$/, '');
