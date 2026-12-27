@@ -41,6 +41,7 @@ jobs:
         run: |
           python scripts/check_deploy_place.py
           test "$(tr -d '[:space:]' < deploy/TARGET)" = pages
+          python scripts/check_manuscripts.py --release --zenodo
       - name: Download the exact tested CI artifact
         uses: actions/download-artifact@v4
         with:

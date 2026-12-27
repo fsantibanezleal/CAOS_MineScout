@@ -20,14 +20,14 @@
   "manuscripts": [
     {
       "kind": "technical-report",
-      "concept_doi": null,
+      "concept_doi": "10.5281/zenodo.25692438",
       "title": "Synthetic Mine Inspection Planning with Bounded Recourse",
       "version": "0.01.000",
       "covers": ["BS-1"]
     },
     {
       "kind": "manuscript",
-      "concept_doi": null,
+      "concept_doi": "10.5281/zenodo.25692441",
       "title": "Budgeted Common Commitments for Synthetic Inspection Allocation",
       "version": "v0.01",
       "covers": ["BS-1"]
