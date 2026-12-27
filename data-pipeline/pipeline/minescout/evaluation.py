@@ -28,14 +28,18 @@ def oracle(mission: dict) -> float:
     @lru_cache(maxsize=None)
     def distance(start, goal):
         costs, previous = {start: 0.0}, {}
+        settled = set()
         queue = [(0.0, start)]
         while queue:
             cost, node = heapq.heappop(queue)
-            if cost != costs[node]:
+            if cost != costs[node] or node in settled:
                 continue
+            settled.add(node)
             if node == goal:
                 break
             for dest, weight, metres, edge_id in sorted(graph[node]):
+                if dest in settled:
+                    continue
                 candidate = cost + weight
                 if candidate < costs.get(dest, math.inf) or (candidate == costs.get(dest, math.inf) and edge_id < previous.get(dest, ("", "~", 0))[1]):
                     costs[dest] = candidate

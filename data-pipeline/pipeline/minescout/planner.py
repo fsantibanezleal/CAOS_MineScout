@@ -70,13 +70,17 @@ def _path(graph: dict[str, list[tuple[str, str, float, float]]], start: str, goa
     q = [(0.0, start)]
     best = {start: 0.0}
     prev: dict[str, tuple[str, str]] = {}
+    settled: set[str] = set()
     while q:
         d, u = heapq.heappop(q)
-        if d != best.get(u):
+        if d != best.get(u) or u in settled:
             continue
+        settled.add(u)
         if u == goal:
             break
         for v, eid, length, risk in sorted(graph.get(u, [])):
+            if v in settled:
+                continue
             cost = length * (1.0 + risk)
             nd = d + cost
             if nd < best.get(v, math.inf) or (nd == best.get(v, math.inf) and eid < prev.get(v, ("", "~"))[1]):
