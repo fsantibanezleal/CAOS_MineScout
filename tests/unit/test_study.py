@@ -10,14 +10,14 @@ from pipeline.minescout.study import generate, interval, run  # noqa: E402
 
 
 def test_study_reproduces_frozen_evidence():
-    evidence = json.loads((ROOT / "docs/evidence/synthetic-study.json").read_text(encoding="utf-8"))
+    evidence = json.loads((ROOT / "docs/evidence/synthetic-study-v2.json").read_text(encoding="utf-8"))
     assert run() == evidence
     assert len(evidence["missions"]) == 24
     assert evidence["superiority_claim"] is None
 
 
 def test_study_refuses_source_drift(tmp_path):
-    protocol = json.loads((ROOT / "docs/research/study-protocol.json").read_text(encoding="utf-8"))
+    protocol = json.loads((ROOT / "docs/research/study-protocol-v2.json").read_text(encoding="utf-8"))
     first = next(iter(protocol["source_sha256"]))
     protocol["source_sha256"][first] = "0" * 64
     changed = tmp_path / "protocol.json"

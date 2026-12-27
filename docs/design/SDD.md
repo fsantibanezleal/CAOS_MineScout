@@ -14,7 +14,7 @@ The executive view frames this operational problem for mine safety, planning, an
 
 The charging aware comparison is documented at https://doi.org/10.1038/s41598-026-65759-z and the device requirements at https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-sim/latest/building-and-importing-robots-in-isaac-sim/01-getting-around-isaac-sim.html. These sources inform scope and hardware constraints.
 
-Nordström et al. document post-blast inspection for unstable ground and lingering gases, including a field demonstration at depth ([doi:10.1002/rob.22500](https://doi.org/10.1002/rob.22500)). Dahlquist et al. report auction task allocation and field deployment of three aerial agents underground ([study](https://arxiv.org/abs/2501.10262)). MSHA reports mining fatality counts across sectors ([FY2024 data](https://www.msha.gov/sites/default/files/Data_Reports/Charts/FY2024-MSHA-ataGlance-1-31-2025.pdf)); these counts do not establish robot-addressable risk. NVIDIA documents simulation, synthetic-data and model roles, including ([Isaac Sim 6.2 workstation requirements](https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-sim/latest/building-and-importing-robots-in-isaac-sim/01-getting-around-isaac-sim.html)) and ([Cosmos Transfer's structured visual transformations](https://developer.nvidia.com/blog/scale-synthetic-data-and-physical-ai-reasoning-with-nvidia-cosmos-world-foundation-models)); vendor material informs tool roles and device limits, not efficacy. See [research/problem-and-evidence.md](../research/problem-and-evidence.md).
+NordstrÃ¶m et al. document post-blast inspection for unstable ground and lingering gases, including a field demonstration at depth ([doi:10.1002/rob.22500](https://doi.org/10.1002/rob.22500)). Dahlquist et al. report auction task allocation and field deployment of three aerial agents underground ([study](https://arxiv.org/abs/2501.10262)). MSHA reports mining fatality counts across sectors ([FY2024 data](https://www.msha.gov/sites/default/files/Data_Reports/Charts/FY2024-MSHA-ataGlance-1-31-2025.pdf)); these counts do not establish robot-addressable risk. NVIDIA documents simulation, synthetic-data and model roles, including ([Isaac Sim 6.2 workstation requirements](https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-sim/latest/building-and-importing-robots-in-isaac-sim/01-getting-around-isaac-sim.html)) and ([Cosmos Transfer's structured visual transformations](https://developer.nvidia.com/blog/scale-synthetic-data-and-physical-ai-reasoning-with-nvidia-cosmos-world-foundation-models)); vendor material informs tool roles and device limits, not efficacy. See [research/problem-and-evidence.md](../research/problem-and-evidence.md).
 
 UNVERIFIED: no operator has validated MineScout's model, inputs, outputs, or safety boundary.
 
@@ -64,7 +64,7 @@ Python 3.12 standard library provides the CPU planner. The browser uses React an
 
 | stage | memory | disk | time | where it runs |
 |---|---|---|---|---|
-| bake | target <512 MiB RSS; not yet measured | target <10 MiB artifacts; not yet measured | 2 s target at cap; not yet measured | local CPU |
+| bake | target <512 MiB RSS; see measured-resources.md | target <10 MiB artifacts | see measured-resources.md for planner timing; bake timing remains unmeasured | local CPU |
 | tests | bounded fixtures; measured by runner | temporary only | suite duration recorded | local/CI CPU |
 | build | Node memory; not yet measured | dependency install + static output | build duration recorded | CI CPU |
 | deploy | static hosting | static artifact | hosted workflow duration | GitHub Pages |
@@ -85,11 +85,11 @@ The implemented offline CPU planner provides priority-greedy and sequential auct
 
 ## Beyond the state of the art
 
-BS-1 is an implemented research hypothesis, not an established novelty or superiority claim. For tiny inputs, it enumerates a finite uncertainty set with a declared event budget, chooses one common protected task/robot commitment feasible in every scenario, and solves the remaining assignment exactly after each scenario is observed. The current bound is six tasks, three robots, eight uncertain edges, four battery scales, and 128 generated scenarios. The objective is lexicographic: maximize worst-case covered priority, minimize worst-case summed robot time, then energy, with stable identifier ties. Falsify a claimed advantage if an exact matched recourse oracle or priority-greedy policy dominates coverage, duration, energy, or feasibility under a preregistered equal scenario and compute budget. This prototype's finite set is authored and synthetic; no general uncertainty distribution, safety probability, mine risk score, superiority, or field benefit is claimed.
+BS-1 is an implemented research hypothesis, not an established novelty or superiority claim. For tiny inputs, it enumerates a finite uncertainty set with a declared event budget, chooses one common protected task/robot commitment feasible in every scenario, and solves the remaining assignment exactly after each scenario is observed. The protected task is the first task of its assigned robot. Each leg follows the deterministic risk-weighted shortest path. The solver enumerates all task orders and subsets per robot and combines disjoint subsets; tasks may remain unassigned. Exactness is restricted to these leg paths and independent robot resources. The current bound is six tasks, three robots, eight uncertain edges, four battery scales, and 128 generated scenarios. The objective is lexicographic: maximize worst-case covered priority, minimize worst-case summed robot time, then energy, with stable identifier ties. Falsify a claimed advantage if an exact matched recourse oracle or priority-greedy policy dominates coverage, duration, energy, or feasibility under a preregistered equal scenario and compute budget. This prototype's finite set is authored and synthetic; no general uncertainty distribution, safety probability, mine risk score, superiority, or field benefit is claimed.
 
 ## Cases
 
-Synthetic case categories: connectivity/closure, battery reserve, task priority, multi-robot competition, communication partition, and infeasibility. Fixtures must never be described as mine replicas. The initial executable fixture covers a linear drift only.
+Synthetic case categories: connectivity/closure, battery reserve, task priority, multi-robot competition, communication partition, and infeasibility. Fixtures must never be described as mine replicas. Six authored synthetic missions cover these planning conditions.
 
 ## Oracles
 
@@ -101,7 +101,7 @@ Known shortest paths, independent exhaustive assignment on tiny graphs, direct e
 
 ## Deploy driver
 
-Target is GitHub Pages. Deployment remains blocked until inherited examples are removed, the public-boundary and template-residue checks pass, and CI plus browser acceptance succeeds. Custom DNS has not been verified.
+Target is GitHub Pages. Deployment remains blocked until inherited examples are removed, the public-boundary and template-residue checks pass, and CI plus browser acceptance succeeds. Custom DNS and the live release require deployment verification.
 
 ## Risks and kill criteria
 

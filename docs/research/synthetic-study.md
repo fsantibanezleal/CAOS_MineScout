@@ -1,13 +1,15 @@
-# Prospective synthetic paired study
+# Synthetic paired studies
 
-The [protocol](study-protocol.json) fixes 24 generated missions, seeds 948200 through 948223, the paired primary metric and bootstrap settings. Each mission has four nodes, two robots and three tasks. The generator draws edge lengths, hazard indices, robot resources and task properties from declared discrete distributions. Two edges and a battery scale define a finite uncertainty set. The study compares the minimum covered priority across that set for each method. Scenarios within one mission are dependent, so the interval resamples whole missions.
+## Current all-order search
 
-The original protocol was committed before execution. The [original protocol](study-protocol-original.json) and [initial evidence](../evidence/synthetic-study-initial.json) remain available. After inspecting the first results, an administrative amendment normalized source hashes across Git line endings. The methods, seeds, metric and sampling rules were unchanged. The [portable evidence](../evidence/synthetic-study.json) has identical mission results and comparisons. This rerun supplies no new independent observations.
+The [second protocol](study-protocol-v2.json) was committed before its results were computed. It fixes 24 new generated missions, seeds 949400 through 949423, the paired primary metric, and bootstrap settings. Each mission has four nodes, two robots and three tasks. The generator draws edge lengths, hazard indices, robot resources and task properties from declared discrete distributions. Two uncertain edges and a battery scale define a finite uncertainty set. The comparison uses the minimum covered priority across the set for each method. The resampling unit is the whole mission because its scenarios are dependent.
 
-## Results and limits
+The [current evidence](../evidence/synthetic-study-v2.json) records three wins, 21 ties and no losses against greedy. The paired mean is 0.2083 priority units with a percentile bootstrap interval of 0 to 0.5. Against auction it records one win, 23 ties and no losses, with a mean of 0.125 and interval of 0 to 0.375. Both intervals include zero. These results do not establish superiority, novelty, field performance or operational safety. Time and energy may decrease because fewer tasks are assigned.
 
-Relative to greedy, recourse improved worst-scenario covered priority on 4 missions and tied on 20. The mean paired difference was 0.375 priority units with a percentile bootstrap interval of 0.083 to 0.750. Relative to auction, it improved on 3 missions and tied on 21. The mean was 0.292 with an interval of 0 to 0.625. Neither comparison had a loss in this particular sample. Full scenario metrics and the perfect-information oracle are retained for each mission.
+Run `python data-pipeline/run_study.py` to reproduce the current evidence. The runner refuses source drift. A changed method requires a new protocol and separate evidence.
 
-The generator and seed range are public. These results are synthetic and do not establish field performance, novelty or general superiority. The oracle permits scenario-specific decisions with perfect information and is an upper bound under the same route model. Time and energy can decrease simply because fewer tasks are assigned. A separate independently sourced study and review are needed for operational claims.
+## Historical restricted search
 
-Run `python data-pipeline/run_study.py` to reproduce the portable evidence. The command refuses changes to the frozen policy and study sources. A changed study requires a new protocol and a separate evidence record.
+The [first protocol](study-protocol.json), [original protocol](study-protocol-original.json), [initial evidence](../evidence/synthetic-study-initial.json) and [portable evidence](../evidence/synthetic-study.json) remain preserved. The first implementation searched assignments in a fixed priority order and could fail when a task was unreachable. Its results do not validate the corrected all-order search. To reproduce the historical run, use the source at commit ca72e1f and its corresponding protocol. The later line-ending amendment changed no policies, seeds or metrics.
+
+The perfect-information oracle considers all task orders under the same route cost model. Both studies use authored synthetic distributions and public seeds. Independent field evidence and operational review remain absent.
