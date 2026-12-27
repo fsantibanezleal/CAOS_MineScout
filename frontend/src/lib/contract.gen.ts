@@ -7,7 +7,6 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Liveness. */
         get: operations["health"];
         put?: never;
         post?: never;
@@ -17,15 +16,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/healthz": {
+    "/api/bake": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        /** Liveness (alias of /health). */
-        get: operations["healthz"];
+        get: operations["bakeIndex"];
         put?: never;
         post?: never;
         delete?: never;
@@ -34,72 +32,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/cases": {
+    "/api/missions/{mission}/{kind}": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        /** The case index (catalog row case-index). */
-        get: operations["listCases"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/cases/{case_id}/manifest": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** One case manifest (catalog row case-manifest). */
-        get: operations["getManifest"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/artifacts/{rel_path}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * An artifact a manifest names (catalog row trace), by its path under data/derived.
-         * @description rel_path may contain slashes (for example EX02_epidemic/trace.json); only a path an indexed manifest names is served; anything else is not found, and an artifact that cannot be read is unavailable.
-         */
-        get: operations["getArtifact"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/readiness": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * What is real in this build (catalog row readiness).
-         * @description The committed readiness document, with the api row set to status real, state available and provenance real, because the API answering is the evidence.
-         */
-        get: operations["getReadiness"];
+        get: operations["missionDocument"];
         put?: never;
         post?: never;
         delete?: never;
@@ -112,238 +52,207 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
-        /**
-         * ParamsRecord
-         * @description Contract 1 (ingestion), catalog row params-record 1.0.0: one operating point as accepted by data-pipeline/pipeline/io/contract.py validate_rows. The raw source is a table (CSV) with the columns case_id, beta, gamma, N, I0 and an optional days; values arrive as text and are parsed, never coerced: a row that fails a rule below is rejected with a reason, and a row with R0 = beta / gamma above 20 is accepted and flagged. Cross-field rule the schema cannot state: I0 <= N. EXAMPLE domain: an SIR epidemic; a product replaces the fields.
-         */
-        ParamsRecord: {
-            /** @description The case identifier. */
-            case_id: string;
-            /** @description Effective contact rate, 1/day. */
-            beta: number;
-            /** @description Recovery rate, 1/day. */
-            gamma: number;
-            /** @description Population, individuals. */
-            N: number;
-            /** @description Initial infected, individuals; at most N. */
-            I0: number;
-            /** @description Horizon in days; 160 when the source leaves it empty. */
-            days: number;
-        };
-        /**
-         * CaseIndex
-         * @description Contract 2 (artifact), catalog row case-index 2.0.0: the flat inventory of every baked case, written by data-pipeline/pipeline/core/manifest.py build_index to data/derived/manifests/index.json. Rules the schema cannot state, checked by the producer and consumer tests: n_cases equals the number of entries, default_case is one of their case_id values, and the entries are sorted by case_id.
-         */
-        CaseIndex: {
+        /** MineScout deterministic synthetic export index */
+        BakeIndex: {
             /** @constant */
-            schema: "example.index/v2";
-            /** @description The product version that baked the index; older than VERSION means the bake is stale. */
-            engine_version: components["schemas"]["version"];
-            n_cases: number;
-            default_case: string;
-            cases: {
-                case_id: string;
-                title: components["schemas"]["text"];
-                category: components["schemas"]["text"];
-                manifest_path: string;
-            }[];
-        };
-        /**
-         * CaseManifest
-         * @description Contract 2 (artifact), catalog row case-manifest 4.0.0: the authoritative record of one baked case, written by data-pipeline/pipeline/core/manifest.py build_case_manifest to data/derived/manifests/<case>.json. A pure function of (params, seed): no wall-clock time. Rules the schema cannot state, checked by scripts/check_artifacts.py: artifact.bytes equals the size of the file at artifact.path, and lane equals gate.lane.
-         */
-        CaseManifest: {
+            schema: "minescout.bake-index/v1";
             /** @constant */
-            schema: "example.manifest/v4";
-            case_id: string;
-            title: components["schemas"]["text"];
-            category: components["schemas"]["text"];
-            /** @enum {unknown} */
-            real_or_synthetic: "real" | "synthetic";
-            expected_band: components["schemas"]["text"];
-            engine: {
-                package: string;
-                version: components["schemas"]["version"];
-                model: string;
-            };
-            params: {
-                beta: number;
-                gamma: number;
-                N: number;
-                I0: number;
-                days: number;
-            };
-            seed: number;
-            artifact: {
-                /** @description Relative to data/derived; no leading slash, no '..', no backslash. */
-                path: string;
-                /** @constant */
-                format: "json";
-                /** @constant */
-                trace_schema: "example.trace/v1";
-                bytes: number;
-            };
-            /** @enum {unknown} */
-            lane: "live" | "precompute";
-            gate: {
-                /** @enum {unknown} */
-                lane: "live" | "precompute";
-                pure_python: boolean;
-                wheels: string[];
-                trace_bytes: number;
-                run_ms_budget: number;
-                trace_bytes_budget: number;
-                reasons: string[];
-            };
-            /** @description The rows contract 1 accepted with a flag. */
-            flags: {
+            synthetic_only: true;
+            files: {
                 [key: string]: string;
+            };
+        };
+        /** MineScout synthetic mission input */
+        MissionInput: {
+            /** @constant */
+            schema: "minescout.input/v2";
+            time_limit_s: number;
+            nodes: components["schemas"]["node"][];
+            edges: components["schemas"]["edge"][];
+            robots: components["schemas"]["robot"][];
+            tasks: components["schemas"]["task"][];
+        };
+        /** MineScout synthetic mission result */
+        MissionResult: {
+            /** @constant */
+            schema: "minescout.result/v1";
+            algorithm: string;
+            input_sha256: string;
+            seed: number;
+            assignments: {
+                robot_id: string;
+                task_ids: string[];
+                edge_ids: string[];
+                estimated_energy_wh: number;
+                elapsed_s: number;
             }[];
-            /** @description Evaluation metrics of this bake (the surrogate model slot's held-out error, among others). */
-            metrics: {
-                [key: string]: number;
-            };
-            /** @description Per model slot (catalog row id), what produced this bake's metrics: the released bundle (real) or the slot's baseline. */
-            models: {
-                [key: string]: "real" | "baseline";
-            };
-            /** @description The checked expectation of the case: [low, high] per result metric. */
-            expect: {
-                [key: string]: [
-                    number,
-                    number
-                ];
-            };
-        };
-        /**
-         * Trace
-         * @description Contract 2 (artifact), catalog row trace 1.0.0: the compact replay artifact of one case, written by data-pipeline/pipeline/core/trace.py to data/derived/<case>/trace.json. The trajectory is decimated to at most 200 points; t, S, I and R have the same length (a rule the schema cannot state; the producer test checks it).
-         */
-        Trace: {
+            unassigned_task_ids: string[];
             /** @constant */
-            schema: "example.trace/v1";
-            case_id: string;
-            /** @description Time, days. */
-            t: components["schemas"]["series"];
-            /** @description Susceptible, individuals. */
-            S: components["schemas"]["series"];
-            /** @description Infected, individuals. */
-            I: components["schemas"]["series"];
-            /** @description Recovered, individuals. */
-            R: components["schemas"]["series"];
-            summary: {
-                /** @description Largest infected count, individuals. */
-                peak_I: number;
-                /** @description Time of the peak, days. */
-                t_peak: number;
-                /** @description Share of the population ever infected. */
-                attack_rate: number;
+            synthetic_only: true;
+            safety_clearance: null;
+        };
+        /** MineScout finite uncertainty recourse request */
+        RecourseRequest: {
+            /** @constant */
+            schema: "minescout.recourse-request/v1";
+            mission: components["schemas"]["mission"];
+            uncertain_edge_ids: string[];
+            battery_scales: number[];
+            uncertainty_budget: number;
+        };
+        /** MineScout budgeted recourse result */
+        RecourseResult: {
+            /** @constant */
+            schema: "minescout.recourse-result/v1";
+            /** @constant */
+            algorithm: "budgeted-common-commitment-exact-recourse/v1";
+            request_sha256: string;
+            uncertainty_budget: number;
+            uncertainty_scenarios: number;
+            protected_commitment: null | {
+                task_id: string;
+                robot_id: string;
             };
-        };
-        /**
-         * SurrogateModel
-         * @description Model slot, catalog row surrogate-model 1.0.0: the released surrogate bundle models/surrogate.json written by data-pipeline/pipeline/stages/train.py and read by stages/evaluate.py. Slot input: r0 = beta / gamma (dimensionless, > 0). Slot output: the peak infected fraction peak_I / N, in [0, 1] (the predictor clamps). When no valid bundle exists the baseline data-pipeline/pipeline/model/baseline.py answers: 1 - (1 + ln r0) / r0 for r0 > 1, else 0 (the SIR peak with S0 = 1 and I0 near 0). EXAMPLE: a real product's bundle is its exported model (ONNX, say) plus a card like this one.
-         */
-        SurrogateModel: {
+            worst_case: {
+                covered_priority: number;
+                uncovered_priority: number;
+                total_time_s: number;
+                total_energy_wh: number;
+            };
+            scenario_results: {
+                scenario_id: string;
+                closed_edge_ids: string[];
+                battery_scale: number;
+                assignments: {
+                    robot_id: string;
+                    task_ids: string[];
+                    edge_ids: string[];
+                    estimated_energy_wh: number;
+                    elapsed_s: number;
+                }[];
+                unassigned_task_ids: string[];
+                covered_priority: number;
+                total_time_s: number;
+                total_energy_wh: number;
+            }[];
             /** @constant */
-            kind: "linear-lstsq";
-            /**
-             * @description The design-matrix columns, in order.
-             * @constant
-             */
-            basis: [
-                "1",
-                "r0",
-                "ln(r0)",
-                "1/r0"
-            ];
-            /** @description One coefficient per basis column. */
-            coeffs: number[];
+            synthetic_only: true;
+            safety_clearance: null;
         };
-        /**
-         * Readiness
-         * @description Catalog row readiness 1.0.0 (ADR-0080 decision 4): what is real in this build, per catalog row except readiness itself, written by data-pipeline/pipeline/core/readiness.py to data/derived/readiness.json from docs/contracts/catalog.md and the repository state, and read by the frontend and the dormant API. Deterministic: the product version and the catalog's SHA-256 identify it, no wall-clock time. The states and what each surface does with them: docs/contracts/catalog.md, section Missing-data states.
-         */
-        Readiness: {
+        /** MineScout ordered synthetic world request */
+        WorldRequest: {
             /** @constant */
-            schema: "example.readiness/v1";
-            product_version: components["schemas"]["version"];
-            /** @description SHA-256 of docs/contracts/catalog.md (its UTF-8 bytes with CRLF normalised to LF) the document was computed from. */
-            catalog_sha256: string;
-            contracts: components["schemas"]["entry"][];
+            schema: "minescout.world-request/v1";
+            mission: components["schemas"]["MissionInput"];
+            actions: ({
+                /** @constant */
+                kind: "observe_closure";
+                edge_id: string;
+                closed: boolean;
+            } | {
+                /** @constant */
+                kind: "move";
+                robot_id: string;
+                edge_id: string;
+            } | {
+                /** @constant */
+                kind: "inspect";
+                robot_id: string;
+                task_id: string;
+            })[];
+        };
+        /** MineScout ordered synthetic world result */
+        WorldResult: {
+            /** @constant */
+            schema: "minescout.world-result/v1";
+            /** @constant */
+            synthetic_only: true;
+            safety_clearance: null;
+            robots: components["schemas"]["robots"];
+            completed_task_ids: components["schemas"]["ids"];
+            history: {
+                event_index: number;
+                robots: components["schemas"]["robots"];
+                completed_task_ids: components["schemas"]["ids"];
+                closed_edge_ids: components["schemas"]["ids"];
+            }[];
+        };
+        /** Paired synthetic mission evaluation */
+        PairedEvaluation: {
+            /** @constant */
+            schema: "minescout.paired-evaluation/v1";
+            /** @constant */
+            synthetic_only: true;
+            /** @constant */
+            oracle_scope: "perfect-information, all task orders, same route cost model";
+            superiority_claim: null;
+            scenarios: {
+                scenario_id: string;
+                oracle_covered_priority: number;
+                methods: {
+                    greedy: components["schemas"]["metrics"];
+                    auction: components["schemas"]["metrics"];
+                    recourse: components["schemas"]["metrics"];
+                };
+            }[];
         };
         Health: {
             /** @constant */
             status: "ok";
         };
-        NotFoundBody: {
+        Error: {
             detail: string;
         };
-        UnavailableBody: {
-            detail: {
-                /** @constant */
-                state: "missing";
-                reason: {
-                    en: string;
-                    es: string;
-                };
+        id: string;
+        node: {
+            id: components["schemas"]["id"];
+        };
+        edge: {
+            id: components["schemas"]["id"];
+            from: components["schemas"]["id"];
+            to: components["schemas"]["id"];
+            length_m: number;
+            hazard_index: number;
+            closed?: boolean;
+        };
+        robot: {
+            id: components["schemas"]["id"];
+            node: components["schemas"]["id"];
+            speed_mps: number;
+            battery_wh: number;
+            reserve_fraction: number;
+            wh_per_m: number;
+        };
+        task: {
+            id: components["schemas"]["id"];
+            node: components["schemas"]["id"];
+            priority: number;
+            duration_s: number;
+        };
+        mission: {
+            /** @constant */
+            schema: "minescout.input/v2";
+            time_limit_s: number;
+            nodes: components["schemas"]["node"][];
+            edges: components["schemas"]["edge"][];
+            robots: components["schemas"]["robot"][];
+            tasks: components["schemas"]["task"][];
+        };
+        ids: string[];
+        robots: {
+            [key: string]: {
+                node: string;
+                elapsed_s: number;
+                energy_wh: number;
             };
         };
-        /** @description Every reader-facing string is bilingual at the source. */
-        text: {
-            en: string;
-            es: string;
-        };
-        /** @description The product version format X.XX.XXX. */
-        version: string;
-        series: number[];
-        entry: {
-            /** @description The catalog row id. */
-            id: string;
-            /** @description The catalog row's contract version (semver). */
-            version: string;
-            /**
-             * @description The catalog's design status: real once the real producer serves the row, active while its provider does.
-             * @enum {unknown}
-             */
-            status: "real" | "active";
-            /**
-             * @description What actually served the row in this build; null when nothing did (state missing).
-             * @enum {unknown}
-             */
-            provenance: "real" | "stub" | "simulator" | "fixture" | "baseline" | null;
-            state: components["schemas"]["state"];
-            /** @description Why the state is not available; null only when it is. */
-            reason: components["schemas"]["text"] | null;
-            /** @description For partial: what is absent (file paths, rejected record ids). Empty otherwise. */
-            missing: string[];
-        } & (unknown & unknown & unknown & unknown & unknown & unknown);
-        /**
-         * @description available: the real producer answered. partial: some of it exists (missing lists the rest). stale: an older bake answered (reason says how old). provider: the row's provider answered (provenance says which kind). training: a model slot answered with the released model or the baseline while a newer model trains, or with the baseline while no released model exists. missing: nothing answered.
-         * @enum {unknown}
-         */
-        state: "available" | "partial" | "stale" | "provider" | "training" | "missing";
-    };
-    responses: {
-        /** @description No such case or artifact. */
-        NotFound: {
-            headers: {
-                [name: string]: unknown;
-            };
-            content: {
-                "application/json": components["schemas"]["NotFoundBody"];
-            };
-        };
-        /** @description The document does not exist in this build yet (state missing, with the reason). */
-        Unavailable: {
-            headers: {
-                [name: string]: unknown;
-            };
-            content: {
-                "application/json": components["schemas"]["UnavailableBody"];
-            };
+        metrics: {
+            covered_priority: number;
+            total_time_s: number;
+            total_energy_wh: number;
         };
     };
+    responses: never;
     parameters: never;
     requestBodies: never;
     headers: never;
@@ -360,7 +269,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description The process answers. */
+            /** @description Synthetic export */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -371,7 +280,7 @@ export interface operations {
             };
         };
     };
-    healthz: {
+    bakeIndex: {
         parameters: {
             query?: never;
             header?: never;
@@ -380,105 +289,65 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description The process answers. */
+            /** @description Synthetic export */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Health"];
+                    "application/json": components["schemas"]["BakeIndex"];
                 };
             };
-        };
-    };
-    listCases: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description The committed index. */
-            200: {
+            /** @description Synthetic export */
+            503: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["CaseIndex"];
+                    "application/json": components["schemas"]["Error"];
                 };
             };
-            503: components["responses"]["Unavailable"];
         };
     };
-    getManifest: {
+    missionDocument: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                case_id: string;
+                mission: string;
+                kind: string;
             };
             cookie?: never;
         };
         requestBody?: never;
         responses: {
-            /** @description The committed manifest. */
+            /** @description Synthetic export */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["CaseManifest"];
+                    "application/json": components["schemas"]["RecourseRequest"] | components["schemas"]["MissionResult"] | components["schemas"]["RecourseResult"] | components["schemas"]["PairedEvaluation"];
                 };
             };
-            404: components["responses"]["NotFound"];
-            503: components["responses"]["Unavailable"];
-        };
-    };
-    getArtifact: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                rel_path: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description The committed artifact. */
-            200: {
+            /** @description Synthetic export */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Trace"];
+                    "application/json": components["schemas"]["Error"];
                 };
             };
-            404: components["responses"]["NotFound"];
-            503: components["responses"]["Unavailable"];
-        };
-    };
-    getReadiness: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description The readiness document. */
-            200: {
+            /** @description Synthetic export */
+            503: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Readiness"];
+                    "application/json": components["schemas"]["Error"];
                 };
             };
-            503: components["responses"]["Unavailable"];
         };
     };
 }
