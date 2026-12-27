@@ -1,0 +1,71 @@
+\section{Proposed method}\label{sec:method}
+The procedure enumerates candidate common commitments and evaluates each against the declared scenario family. The empty commitment is included. A nonempty candidate is rejected if the designated robot cannot perform its first task in any one scenario. For a surviving candidate, the scenario solver considers the remaining tasks and returns the best allocation under the coverage, time and energy ordering. The outer procedure scores the candidate using the worst coverage and separate maxima of time and energy across scenarios.
+
+The scenario construction is
+\begin{equation} \mathcal{S}_\Gamma=\{(F,\alpha):F\subseteq U,\ \alpha\in A\cup\{1\},\ |F|+\mathbf{1}_{\alpha<1}\leq\Gamma\}. \end{equation}
+Here $A$ contains distinct scales strictly below one. A scale of one is nominal and consumes no event. The implementation refuses more than eight uncertain edges, four scales or 128 generated scenarios. It also limits the mission to six tasks and three robots. These bounds are computational controls. They do not establish that a finite family covers every plausible access or battery condition.
+
+For a fixed scenario, let $\pi_r$ be an ordered list of distinct tasks for robot $r$. A list is feasible when every leg exists and its accumulated time and energy satisfy
+\begin{equation} t_r(\pi_r,\xi)\leq T, \end{equation}
+\begin{equation} b_r(\pi_r,\xi)\leq\alpha B_r(1-q_r). \end{equation}
+When a protected pair is present, the corresponding list begins with the protected task. Other robots cannot include that task. A robot can otherwise receive an empty list. The solver enumerates feasible ordered subsets and retains the least time route for each subset, using energy and stable identifiers to break ties. The retained route contains the edge identifiers needed for replay.
+
+For a collection of lists, let $S_r$ denote the tasks in the list. The allocation must satisfy
+\begin{equation} S_r\cap S_{r'}=\varnothing\quad(r\ne r'), \end{equation}
+\begin{equation} C(\{\pi_r\})=\sum_{j\in\cup_r S_r}p_j. \end{equation}
+The union need not include every task. Requiring a complete assignment would turn a valid partial mission into a search failure when a task is unreachable. The combination procedure therefore includes all feasible subsets. It processes robots in a stable order and keeps the best allocation for each union of assigned tasks after each robot.
+
+For candidate $z$ and scenario $\xi$, write $C_{z\xi}$ for the selected coverage, $T_{z\xi}$ for summed robot time and $E_{z\xi}$ for summed energy. The outer score is
+\begin{equation} C_*(z)=\min_{\xi\in\mathcal{S}_\Gamma} C_{z\xi}, \end{equation}
+\begin{equation} T^*(z)=\max_{\xi\in\mathcal{S}_\Gamma} T_{z\xi}, \end{equation}
+\begin{equation} E^*(z)=\max_{\xi\in\mathcal{S}_\Gamma} E_{z\xi}. \end{equation}
+The candidate is selected by lexicographically minimizing
+\begin{equation} (-C_*(z),T^*(z),E^*(z),\operatorname{id}(z)). \end{equation}
+The time and energy maxima can occur in different scenarios. The identifier component gives a deterministic order for otherwise equal candidates. The empty candidate is scored alongside the protected pairs. It represents a decision to defer all task assignment until the scenario is observed.
+
+The procedure can be implemented without a general optimization solver. For each candidate and scenario, construct the active graph and cache the selected path between locations as needed. Enumerate the feasible routes for each robot. When a route is extended, update its time and energy and stop extending it if a limit is exceeded. A route that has already exceeded a limit cannot recover because all increments are nonnegative and the model has no charging. The search can therefore prune that branch without losing a feasible completion.
+
+The subset combination is a second search. Starting with the empty union and no robot routes, consider each route option for the next robot. Reject overlaps with the existing union. For each resulting union retain the allocation with the best time and energy ordering. After all robots have been processed, compare the unions by priority and then resources. This procedure stores the task identities and route records, so a selected score can be traced to concrete assignments. It does not silently replace an unassigned task with a completed one.
+
+\begin{algorithm}[ht]\caption{Bounded common commitment search with feasible ordered routes and disjoint subset combination}\label{alg:method}
+\begin{algorithmic}[1]
+\State Generate the finite scenario set and candidate commitments
+\For{each candidate}
+  \For{each scenario}
+    \State Enumerate feasible ordered routes for each robot
+    \State Combine disjoint subsets and retain the best allocation
+  \EndFor
+  \State Reject the candidate if any required first task is infeasible
+  \State Otherwise record minimum coverage and maximum resource totals
+\EndFor
+\State Return the candidate with the best lexicographic score
+\end{algorithmic}\end{algorithm}
+Algorithm~\ref{alg:method} separates candidate feasibility from the choice of a scenario allocation. The returned record includes each scenario's result. A consumer can inspect the closure set and battery scale, then reconstruct the robot route from the edge sequence. A null commitment is a valid outcome, not evidence of failure. An invalid request is refused before the search rather than represented as a successful empty result.
+
+The procedure optimizes a restricted family. For each leg it uses the selected weighted shortest path. A different path could consume less physical energy even if its weight is larger. The solver does not enumerate that alternative. A candidate fixes the first task for one robot but does not fix the complete sequence for that robot. It also does not model concurrent passage conflicts. These restrictions are part of the mathematical definition of the method.
+
+The number of ordered subsets for one robot can grow factorially with the number of tasks. If there are $n$ tasks, the number of length $k$ sequences without repetition is
+\begin{equation} N_k=\frac{n!}{(n-k)!}. \end{equation}
+Summing this quantity over all possible lengths gives an upper bound before feasibility pruning. The disjoint subset combination can retain at most $2^n$ union states after processing a robot. A direct combination with all subset options can require order $4^n$ pair checks per robot. These are bounds on the combinatorial components. Graph search and serialization add costs that depend on the graph and the number of returned records.
+
+The outer candidate count is at most one plus the product of tasks and robots. Multiplying the search work by the scenario count and candidate count explains why the implementation enforces small limits. The actual work depends on connectivity, resource limits and the protected task. The method is intended for inspectable small instances. The measured timing of the greedy and auction implementations does not establish a latency guarantee for this exhaustive procedure.
+
+The implementation has both a CPU and a browser form. Both calculate routes using the same symbolic assumptions and expose the selected commitment and scenario outcomes. A parity test compares concrete records. This is useful for detecting divergent implementations, but it does not replace an independent correctness argument. The following section describes the conditions under which the subset decomposition is sufficient.
+
+The distinction between a task commitment and a route commitment is important. Suppose a robot must inspect a location first. Two scenarios can leave different paths open to that location. The task commitment permits the selected edge sequence to differ. A route commitment would require the same edge sequence in both scenarios and would generally be more restrictive. The present method does not claim to provide a path that can be executed without observing the active graph.
+
+The empty commitment is particularly useful for interpreting the result. If it wins, no common first task is required by the selected score. The scenario solver then has the most freedom within the declared route model. A nonempty commitment can tie the empty candidate on coverage and resource totals. The final identifier ordering determines the selected record in such a tie. An observed nonempty commitment should therefore be inspected alongside its score before assigning operational meaning to it.
+
+For each robot, route enumeration begins at the robot's starting node with zero elapsed time and zero consumed energy. An extension chooses an unvisited task, retrieves the selected path and calculates the resource increments. An absent path terminates that extension. A feasible extension stores the task and edge identifiers and continues with the updated state. When a protected task is required, only that task can be the first extension of its robot. Other robots are forbidden to extend to that task.
+
+For a given subset, the retained route is compared using elapsed time, energy and the stable identifier sequence. This compression is justified only because the final score uses additive robot totals and no other robot depends on the internal route. If a shared edge had a capacity or a charger had a schedule, two routes with the same task subset could have different effects on the remaining robots. In that case the state would need to include resource occupancy and the present compression would be insufficient.
+
+The combination stage does not require the robots to finish together. It sums their elapsed times for the secondary score. This sum measures aggregate modeled effort. A makespan objective would instead use the largest individual elapsed time. Changing to makespan could change the preferred allocation even with identical coverage. The reported experiment uses the sum and does not claim to minimize the completion time of the entire team.
+
+The outer score uses separate worst case resource values. It is possible that one scenario produces the largest time and another produces the largest energy. The tuple is a conservative summary of the selected scenario solutions. It is not a physical trajectory or a joint event. In particular the implementation first selects the best allocation for each scenario under the local ordering and then scores the candidate. It does not search alternative policies that deliberately sacrifice surplus scenario coverage to improve a global resource bound.
+
+The route enumeration can be understood through a small hypothetical example. Consider one robot with two reachable tasks and a third task behind a bridge. If the bridge closes, the third task cannot be visited. The scenario solver still examines orders containing the two reachable tasks. It compares their summed priority and resource use with the alternatives that visit only one. If a protected task is behind the bridge, the corresponding commitment is rejected because it cannot be the first task in every scenario.
+
+Now consider two robots that can both reach a task near their starting locations. One robot has enough energy for a remote task only if it does not first visit the nearby task. A local choice can consume that robot's scarce resource. The ordered subset search also considers assigning the nearby task to the other robot. This example illustrates a mechanism for a coverage difference without claiming that every observed difference has this cause. The recorded scenario assignments are needed to establish the cause for a particular mission.
+
+The search retains only one route per robot and subset after comparing the complete route totals. It must still examine different orders while constructing that route because the path to the next task depends on the current node. Discarding a partial route solely because it covers the same subset can be incorrect when the endpoints differ. The implementation enumerates ordered subsets before retaining the final representative, avoiding that particular pruning error.

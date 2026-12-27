@@ -1,4 +1,6 @@
 import importlib.util
+import random
+from collections import defaultdict
 from pathlib import Path
 
 import pytest
@@ -7,6 +9,29 @@ MODULE = Path(__file__).parents[2] / "data-pipeline/pipeline/minescout/planner.p
 spec = importlib.util.spec_from_file_location("planner", MODULE)
 planner = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(planner)
+
+
+def test_cached_routes_match_reference_on_ties_closures_and_disconnected_nodes():
+    rng = random.Random(713)
+    graph = defaultdict(list)
+    nodes = [str(i) for i in range(15)]
+    lengths = {}
+    for index in range(45):
+        a, b = rng.sample(nodes[:13], 2)
+        edge, length, risk = f"e{index:02}", rng.randint(0, 4), rng.choice([0, .5, 1])
+        lengths[edge] = length
+        graph[a].append((b, edge, length, risk))
+        graph[b].append((a, edge, length, risk))
+    routes = planner._route_index(graph)
+    for start in nodes:
+        for goal in nodes:
+            reference = planner._path(graph, start, goal)
+            if reference is None:
+                assert routes(start, goal) is None
+            else:
+                edges, weighted = reference
+                assert routes(start, goal, edges=True) == edges
+                assert routes(start, goal) == (sum(lengths[e] for e in edges), weighted)
 
 
 def scenario():
@@ -31,6 +56,22 @@ def test_closed_edge_refuses_unreachable_task():
     s = scenario()
     s["edges"][1]["closed"] = True
     assert planner.plan(s)["unassigned_task_ids"] == ["t1"]
+
+
+def test_zero_length_cycles_do_not_create_a_cyclic_route():
+    s = scenario()
+    s["nodes"].append({"id": "z"})
+    s["edges"] = [
+        {"id": "z1", "from": "a", "to": "b", "length_m": 0, "hazard_index": 0},
+        {"id": "a1", "from": "b", "to": "c", "length_m": 0, "hazard_index": 0},
+        {"id": "a0", "from": "c", "to": "a", "length_m": 0, "hazard_index": 0},
+        {"id": "last", "from": "c", "to": "z", "length_m": 1, "hazard_index": 0},
+    ]
+    s["tasks"][0]["node"] = "z"
+    result = planner.plan(s)
+    assert not result["unassigned_task_ids"]
+    assert result["assignments"][0]["estimated_energy_wh"] == 1
+    assert len(result["assignments"][0]["edge_ids"]) <= 3
 
 
 def test_reserve_and_bad_endpoint_are_enforced():

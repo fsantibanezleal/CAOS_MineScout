@@ -1,0 +1,5 @@
+{
+  "kind": "manuscript",
+  "title_support": ["tab:comparisons", "fig:difference-greedy"],
+  "claims": {"BS-1": "sec:method"}
+}

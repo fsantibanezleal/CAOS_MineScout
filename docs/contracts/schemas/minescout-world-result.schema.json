@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MineScout ordered synthetic world result",
+  "type": "object",
+  "required": ["schema", "synthetic_only", "safety_clearance", "robots", "completed_task_ids", "history"],
+  "properties": {
+    "schema": {"const": "minescout.world-result/v1"},
+    "synthetic_only": {"const": true},
+    "safety_clearance": {"type": "null"},
+    "robots": {"$ref": "#/$defs/robots"},
+    "completed_task_ids": {"$ref": "#/$defs/ids"},
+    "history": {"type": "array", "maxItems": 5000, "items": {
+      "type": "object", "required": ["event_index", "robots", "completed_task_ids", "closed_edge_ids"],
+      "properties": {"event_index": {"type": "integer", "minimum": 0}, "robots": {"$ref": "#/$defs/robots"}, "completed_task_ids": {"$ref": "#/$defs/ids"}, "closed_edge_ids": {"$ref": "#/$defs/ids"}},
+      "additionalProperties": false
+    }}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "ids": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+    "robots": {"type": "object", "additionalProperties": {
+      "type": "object", "required": ["node", "elapsed_s", "energy_wh"],
+      "properties": {"node": {"type": "string", "minLength": 1}, "elapsed_s": {"type": "number", "minimum": 0}, "energy_wh": {"type": "number", "minimum": 0}},
+      "additionalProperties": false
+    }}
+  }
+}

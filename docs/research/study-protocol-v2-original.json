@@ -1,0 +1,17 @@
+{
+  "schema": "minescout.synthetic-study-protocol/v2",
+  "first_seed": 949400,
+  "missions": 24,
+  "bootstrap_seed": 18431,
+  "bootstrap_draws": 5000,
+  "primary": "paired mission-level difference in worst-scenario covered priority, recourse minus each baseline",
+  "sampling_unit": "synthetic mission; scenarios within a mission are dependent",
+  "scope": "Prospective synthetic study of all-order exact recourse; no field validation or sealed independent holdout",
+  "source_sha256": {
+    "data-pipeline/pipeline/minescout/planner.py": "a0b9a7eed5404ef2e48c9d2a27530b289bf34612107c6ad1a3a200e9c4898d1c",
+    "data-pipeline/pipeline/minescout/recourse.py": "0a79196935458bf0a552875fffe2acdec6581fa8ab019da659726d4e102f9c0a",
+    "data-pipeline/pipeline/minescout/evaluation.py": "3ab0c8dd0a6f5a02c57af822cc6821cea5ffb7fcb783a25e2d60e50968b424ed",
+    "data-pipeline/pipeline/minescout/study.py": "27d0a1cf8a22bfe1e4b88d28fa4d60bb70ab5fc0388df71a7f93292233d835a9"
+  },
+  "amendment": "New prospective protocol after correcting the restricted-order and missing-skip search. Earlier results remain historical at commit ca72e1f and in the v1 evidence files."
+}

@@ -1,0 +1,260 @@
+{
+  "algorithm": "budgeted-common-commitment-exact-recourse/v2",
+  "protected_commitment": {
+    "robot_id": "uav-1",
+    "task_id": "entry-check"
+  },
+  "request_sha256": "21406fdc02577de9381a32a1ba623c09f37663f61126117cf285dec8781cc137",
+  "safety_clearance": null,
+  "scenario_results": [
+    {
+      "assignments": [
+        {
+          "edge_ids": [],
+          "elapsed_s": 40.0,
+          "estimated_energy_wh": 0.0,
+          "robot_id": "uav-1",
+          "task_ids": [
+            "entry-check"
+          ]
+        },
+        {
+          "edge_ids": [
+            "e2"
+          ],
+          "elapsed_s": 180.0,
+          "estimated_energy_wh": 56.0,
+          "robot_id": "uav-2",
+          "task_ids": [
+            "junction-check",
+            "face-check",
+            "face-repeat"
+          ]
+        }
+      ],
+      "battery_scale": 1.0,
+      "closed_edge_ids": [],
+      "covered_priority": 14.0,
+      "scenario_id": "base",
+      "total_energy_wh": 56.0,
+      "total_time_s": 220.0,
+      "unassigned_task_ids": []
+    },
+    {
+      "assignments": [
+        {
+          "edge_ids": [],
+          "elapsed_s": 40.0,
+          "estimated_energy_wh": 0.0,
+          "robot_id": "uav-1",
+          "task_ids": [
+            "entry-check"
+          ]
+        },
+        {
+          "edge_ids": [
+            "e2"
+          ],
+          "elapsed_s": 180.0,
+          "estimated_energy_wh": 56.0,
+          "robot_id": "uav-2",
+          "task_ids": [
+            "junction-check",
+            "face-check",
+            "face-repeat"
+          ]
+        }
+      ],
+      "battery_scale": 1.0,
+      "closed_edge_ids": [
+        "e1"
+      ],
+      "covered_priority": 14.0,
+      "scenario_id": "closed-e1",
+      "total_energy_wh": 56.0,
+      "total_time_s": 220.0,
+      "unassigned_task_ids": []
+    },
+    {
+      "assignments": [
+        {
+          "edge_ids": [],
+          "elapsed_s": 40.0,
+          "estimated_energy_wh": 0.0,
+          "robot_id": "uav-1",
+          "task_ids": [
+            "entry-check"
+          ]
+        },
+        {
+          "edge_ids": [],
+          "elapsed_s": 35.0,
+          "estimated_energy_wh": 0.0,
+          "robot_id": "uav-2",
+          "task_ids": [
+            "junction-check"
+          ]
+        }
+      ],
+      "battery_scale": 1.0,
+      "closed_edge_ids": [
+        "e2"
+      ],
+      "covered_priority": 5.0,
+      "scenario_id": "closed-e2",
+      "total_energy_wh": 0.0,
+      "total_time_s": 75.0,
+      "unassigned_task_ids": [
+        "face-check",
+        "face-repeat"
+      ]
+    },
+    {
+      "assignments": [
+        {
+          "edge_ids": [],
+          "elapsed_s": 40.0,
+          "estimated_energy_wh": 0.0,
+          "robot_id": "uav-1",
+          "task_ids": [
+            "entry-check"
+          ]
+        },
+        {
+          "edge_ids": [],
+          "elapsed_s": 35.0,
+          "estimated_energy_wh": 0.0,
+          "robot_id": "uav-2",
+          "task_ids": [
+            "junction-check"
+          ]
+        }
+      ],
+      "battery_scale": 1.0,
+      "closed_edge_ids": [
+        "e1",
+        "e2"
+      ],
+      "covered_priority": 5.0,
+      "scenario_id": "closed-e1-e2",
+      "total_energy_wh": 0.0,
+      "total_time_s": 75.0,
+      "unassigned_task_ids": [
+        "face-check",
+        "face-repeat"
+      ]
+    },
+    {
+      "assignments": [
+        {
+          "edge_ids": [],
+          "elapsed_s": 40.0,
+          "estimated_energy_wh": 0.0,
+          "robot_id": "uav-1",
+          "task_ids": [
+            "entry-check"
+          ]
+        },
+        {
+          "edge_ids": [
+            "e2"
+          ],
+          "elapsed_s": 180.0,
+          "estimated_energy_wh": 56.0,
+          "robot_id": "uav-2",
+          "task_ids": [
+            "junction-check",
+            "face-check",
+            "face-repeat"
+          ]
+        }
+      ],
+      "battery_scale": 0.8,
+      "closed_edge_ids": [],
+      "covered_priority": 14.0,
+      "scenario_id": "battery-0.8",
+      "total_energy_wh": 56.0,
+      "total_time_s": 220.0,
+      "unassigned_task_ids": []
+    },
+    {
+      "assignments": [
+        {
+          "edge_ids": [],
+          "elapsed_s": 40.0,
+          "estimated_energy_wh": 0.0,
+          "robot_id": "uav-1",
+          "task_ids": [
+            "entry-check"
+          ]
+        },
+        {
+          "edge_ids": [
+            "e2"
+          ],
+          "elapsed_s": 180.0,
+          "estimated_energy_wh": 56.0,
+          "robot_id": "uav-2",
+          "task_ids": [
+            "junction-check",
+            "face-check",
+            "face-repeat"
+          ]
+        }
+      ],
+      "battery_scale": 0.8,
+      "closed_edge_ids": [
+        "e1"
+      ],
+      "covered_priority": 14.0,
+      "scenario_id": "mixed-e1-battery-0.8",
+      "total_energy_wh": 56.0,
+      "total_time_s": 220.0,
+      "unassigned_task_ids": []
+    },
+    {
+      "assignments": [
+        {
+          "edge_ids": [],
+          "elapsed_s": 40.0,
+          "estimated_energy_wh": 0.0,
+          "robot_id": "uav-1",
+          "task_ids": [
+            "entry-check"
+          ]
+        },
+        {
+          "edge_ids": [],
+          "elapsed_s": 35.0,
+          "estimated_energy_wh": 0.0,
+          "robot_id": "uav-2",
+          "task_ids": [
+            "junction-check"
+          ]
+        }
+      ],
+      "battery_scale": 0.8,
+      "closed_edge_ids": [
+        "e2"
+      ],
+      "covered_priority": 5.0,
+      "scenario_id": "mixed-e2-battery-0.8",
+      "total_energy_wh": 0.0,
+      "total_time_s": 75.0,
+      "unassigned_task_ids": [
+        "face-check",
+        "face-repeat"
+      ]
+    }
+  ],
+  "schema": "minescout.recourse-result/v2",
+  "synthetic_only": true,
+  "uncertainty_budget": 2,
+  "uncertainty_scenarios": 7,
+  "worst_case": {
+    "covered_priority": 5.0,
+    "total_energy_wh": 56.0,
+    "total_time_s": 220.0,
+    "uncovered_priority": 9.0
+  }
+}

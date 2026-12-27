@@ -39,4 +39,4 @@ def test_unfilled_blueprints_are_refused_as_authored_manuscripts(tmp_path):
     for slug in ("technical-report", "research-paper"):
         assert any(f"manuscripts/{slug}:" in f and "words" in f and "floor" in f for f in findings), findings
         assert any(f"manuscripts/{slug}/coverage.json: title_support is empty" in f for f in findings), findings
-    assert not (ROOT / "manuscripts/technical-report").exists()
+    assert (root / "manuscripts/technical-report/main.tex").is_file()

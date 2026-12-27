@@ -51,5 +51,5 @@ export function Story() {
   const steps: StoryStep[] = data.map((item, i) => { const title = es ? item.es : item.en;
     return { id: item.id, number: i + 1, verb: { en: item.en[0], es: item.es[0] }, headline: { en: item.en[1], es: item.es[1] }, summary: { en: item.en[1], es: item.es[1] }, href: `/story/${item.id}`, accent: (i + 1) as 1 | 2 | 3 | 4,
       stage: <StoryEvidence step={item.id} title={title} />, panel: <StoryPanel step={item.id} title={title} /> }; });
-  return <LinkedViewProvider><StoryFrame className="minescout-story" steps={steps} activeId={steps.some((x) => x.id === step) ? step : 'context'} onStepChange={(next) => navigate(`/story/${next}${location.search}`)} onExit={() => navigate(exit)} /></LinkedViewProvider>;
+  return <LinkedViewProvider><StoryFrame steps={steps} activeId={steps.some((x) => x.id === step) ? step : 'context'} onStepChange={(next) => navigate(`/story/${next}${location.search}`)} onExit={() => navigate(exit)} /></LinkedViewProvider>;
 }

@@ -16,8 +16,10 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from pathlib import Path
 
 ROUTES = ("", "introduction", "app", "methodology", "implementation", "experiments", "benchmark")
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def get(url: str) -> tuple[int, str, bytes]:
@@ -57,7 +59,9 @@ def main() -> int:
         return 1
 
     errs: list[str] = []
-    for route in ROUTES:
+    product = json.loads((ROOT / "product.json").read_text(encoding="utf-8"))
+    story = product["showcase"]["story_routes"]
+    for route in (*ROUTES, *(path.lstrip("/") for path in story)):
         forms = [route] if route == "" else [route, route + "/"]
         for form in forms:
             status, ctype, _ = get(base + form)
@@ -66,7 +70,7 @@ def main() -> int:
     status, _, _ = get(base + "__caos_live_missing__.json")
     if status != 404:
         errs.append(f"a missing file answered {status}, not 404")
-    status, ctype, _ = get(base + "data/manifests/index.json")
+    status, ctype, _ = get(base + "data/bake/index.json")
     if status != 200 or "json" not in ctype:
         errs.append(f"the artifact index answered {status} {ctype}")
     for e in errs:

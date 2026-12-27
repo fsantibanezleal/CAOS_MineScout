@@ -5,9 +5,7 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "predev": "node scripts/copy-data.mjs",
     "dev": "vite",
-    "prebuild": "node scripts/copy-data.mjs",
     "contracts:types": "node scripts/gen-contract-types.mjs",
     "contracts:check": "node scripts/gen-contract-types.mjs --check",
     "build": "node scripts/gen-contract-types.mjs --check && tsc --noEmit && vite build && node scripts/materialize-routes.mjs",

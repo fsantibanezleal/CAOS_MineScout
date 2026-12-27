@@ -1,0 +1,99 @@
+\begin{table}[ht]\centering
+\caption{Design and sampling units for the prospective synthetic study of bounded inspection allocation across generated missions.}\label{tab:protocol}
+\begin{tabular}{ll}
+\toprule
+Quantity & Value \\
+\midrule
+Missions & 24 \\
+First seed & 949400 \\
+Last seed & 949423 \\
+Robots per mission & 2 \\
+Tasks per mission & 3 \\
+Bootstrap draws & 5000 \\
+Sampling unit & Mission \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]\centering
+\caption{Paired worst coverage differences and percentile intervals across complete synthetic missions for both baseline policies.}\label{tab:comparisons}
+\begin{tabular}{llll}
+\toprule
+Baseline & Mean & 95\% interval & W/T/L \\
+\midrule
+auction & 0.125 & 0.000 to 0.375 & 1/23/0 \\
+greedy & 0.208 & 0.000 to 0.500 & 3/21/0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]\centering
+\caption{Mean base scenario priority, summed robot time and energy across the twenty four synthetic missions.}\label{tab:base}
+\begin{tabular}{llll}
+\toprule
+Policy & Priority & Time (s) & Energy (Wh) \\
+\midrule
+greedy & 7.96 & 129.47 & 128.58 \\
+auction & 7.67 & 114.81 & 93.33 \\
+recourse & 7.71 & 115.72 & 89.50 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]\centering
+\caption{Mean base scenario coverage gap to the perfect information oracle on the same synthetic mission graphs.}\label{tab:oracle}
+\begin{tabular}{lll}
+\toprule
+Policy & Mean gap & Maximum gap \\
+\midrule
+greedy & 0.000 & 0.000 \\
+auction & 0.292 & 5.000 \\
+recourse & 0.250 & 5.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]\centering
+\caption{Maximum observed planning times and peak worker memory for the measured greedy and auction CPU workloads.}\label{tab:cpu}
+\begin{tabular}{llll}
+\toprule
+Nodes & Policy & Time (s) & RSS (MiB) \\
+\midrule
+20 & greedy & 0.001 & 23.4 \\
+20 & auction & 0.001 & 23.3 \\
+100 & greedy & 0.020 & 25.2 \\
+100 & auction & 0.073 & 25.6 \\
+500 & greedy & 0.290 & 41.8 \\
+500 & auction & 0.797 & 43.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]\centering
+\caption{Exploratory event budget sensitivity on reused synthetic missions with mean worst coverage and scenario counts.}\label{tab:sensitivity}
+\begin{tabular}{lll}
+\toprule
+Budget & Mean coverage & Scenarios \\
+\midrule
+0 & 7.958 & 1.00 \\
+1 & 6.958 & 4.00 \\
+2 & 5.875 & 7.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]\centering
+\caption{Dimensions of the six authored synthetic cases distributed with the MineScout static workbench and export.}\label{tab:cases}
+\begin{tabular}{lllll}
+\toprule
+Case & Nodes & Edges & Robots & Tasks \\
+\midrule
+alternate access & 3 & 3 & 2 & 2 \\
+battery limited & 3 & 2 & 2 & 2 \\
+isolated face & 3 & 2 & 2 & 2 \\
+linear access & 3 & 2 & 2 & 2 \\
+priority contention & 3 & 2 & 2 & 4 \\
+time limited & 3 & 2 & 2 & 2 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -153,7 +153,7 @@ if (redirects.length) {
 const targetPath = join(root, 'deploy', 'TARGET');
 const deploy = existsSync(targetPath) ? readFileSync(targetPath, 'utf8').trim() : '';
 const args = gateArguments({
-  doc: product, deploy, extra, dist: join(here, '..', 'dist'), base: process.env.VITE_BASE, out: join(here, '..', 'gate-output'), SHOWCASE_ROUTES,
+  doc: product, deploy, extra, dist: process.env.CAOS_BUILD_DIR || join(here, '..', 'dist'), base: process.env.VITE_BASE, out: process.env.CAOS_GATE_DIR || join(here, '..', 'gate-output'), SHOWCASE_ROUTES,
 });
 const at = args.lastIndexOf('--routes');
 console.log(`gate: routes ${args[at + 1]}`);

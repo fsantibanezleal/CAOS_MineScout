@@ -42,8 +42,8 @@ jobs:
         run: |
           pip install pyyaml==6.0.2
           python -c "import sys, yaml, pathlib; [yaml.safe_load(p.read_text()) for p in pathlib.Path('.github/workflows').glob('*.yml')]; print('workflows: OK')"
-      - name: CONTRACT 2, manifests and artifacts consistent
-        run: python scripts/check_artifacts.py
+      - name: Synthetic exports match their producers
+        run: python scripts/check_minescout_bake.py
       - name: VERSION is the single source (T4)
         run: python scripts/check_version_coherence.py
       - name: The SDD, every requirement with a real gate (ADR-0075)
@@ -89,26 +89,8 @@ jobs:
             echo "::error::main is a release: every catalog row must be real"; exit 1; fi
           [ "$code" -eq 0 ] || [ "$code" -eq 2 ]
 
-  product-plants:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: frontend/package-lock.json
-      - name: Install the existing guard prerequisites
-        run: cd frontend && npm ci
-      - name: Install the existing schema validator
-        run: pip install jsonschema==4.26.0
       - name: Every product guard rejects a planted defect
         run: pip install pytest==9.1.1 && python -m pytest tests/adversarial -q
-
 
   web:
     runs-on: ubuntu-latest
@@ -131,6 +113,14 @@ jobs:
         run: cd frontend && npm test
       - name: Web baseline (tokens, classes, numbers, images, animation loops)
         run: python scripts/check_web_baseline.py
+      - name: Preserve the tested main build for deployment
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: minescout-site
+          path: frontend/dist
+          if-no-files-found: error
+          retention-days: 3
 
   guards:
     runs-on: ubuntu-latest

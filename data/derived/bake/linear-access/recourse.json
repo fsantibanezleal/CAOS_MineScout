@@ -1,0 +1,239 @@
+{
+  "algorithm": "budgeted-common-commitment-exact-recourse/v2",
+  "protected_commitment": {
+    "robot_id": "uav-2",
+    "task_id": "junction-check"
+  },
+  "request_sha256": "c56f2251fd117a42e201bab84f7327b01749086409da73671db02f2d630eb357",
+  "safety_clearance": null,
+  "scenario_results": [
+    {
+      "assignments": [
+        {
+          "edge_ids": [],
+          "elapsed_s": 0.0,
+          "estimated_energy_wh": 0.0,
+          "robot_id": "uav-1",
+          "task_ids": []
+        },
+        {
+          "edge_ids": [
+            "e2"
+          ],
+          "elapsed_s": 115.0,
+          "estimated_energy_wh": 56.0,
+          "robot_id": "uav-2",
+          "task_ids": [
+            "junction-check",
+            "face-check"
+          ]
+        }
+      ],
+      "battery_scale": 1.0,
+      "closed_edge_ids": [],
+      "covered_priority": 8.0,
+      "scenario_id": "base",
+      "total_energy_wh": 56.0,
+      "total_time_s": 115.0,
+      "unassigned_task_ids": []
+    },
+    {
+      "assignments": [
+        {
+          "edge_ids": [],
+          "elapsed_s": 0.0,
+          "estimated_energy_wh": 0.0,
+          "robot_id": "uav-1",
+          "task_ids": []
+        },
+        {
+          "edge_ids": [
+            "e2"
+          ],
+          "elapsed_s": 115.0,
+          "estimated_energy_wh": 56.0,
+          "robot_id": "uav-2",
+          "task_ids": [
+            "junction-check",
+            "face-check"
+          ]
+        }
+      ],
+      "battery_scale": 1.0,
+      "closed_edge_ids": [
+        "e1"
+      ],
+      "covered_priority": 8.0,
+      "scenario_id": "closed-e1",
+      "total_energy_wh": 56.0,
+      "total_time_s": 115.0,
+      "unassigned_task_ids": []
+    },
+    {
+      "assignments": [
+        {
+          "edge_ids": [],
+          "elapsed_s": 0.0,
+          "estimated_energy_wh": 0.0,
+          "robot_id": "uav-1",
+          "task_ids": []
+        },
+        {
+          "edge_ids": [],
+          "elapsed_s": 35.0,
+          "estimated_energy_wh": 0.0,
+          "robot_id": "uav-2",
+          "task_ids": [
+            "junction-check"
+          ]
+        }
+      ],
+      "battery_scale": 1.0,
+      "closed_edge_ids": [
+        "e2"
+      ],
+      "covered_priority": 3.0,
+      "scenario_id": "closed-e2",
+      "total_energy_wh": 0.0,
+      "total_time_s": 35.0,
+      "unassigned_task_ids": [
+        "face-check"
+      ]
+    },
+    {
+      "assignments": [
+        {
+          "edge_ids": [],
+          "elapsed_s": 0.0,
+          "estimated_energy_wh": 0.0,
+          "robot_id": "uav-1",
+          "task_ids": []
+        },
+        {
+          "edge_ids": [],
+          "elapsed_s": 35.0,
+          "estimated_energy_wh": 0.0,
+          "robot_id": "uav-2",
+          "task_ids": [
+            "junction-check"
+          ]
+        }
+      ],
+      "battery_scale": 1.0,
+      "closed_edge_ids": [
+        "e1",
+        "e2"
+      ],
+      "covered_priority": 3.0,
+      "scenario_id": "closed-e1-e2",
+      "total_energy_wh": 0.0,
+      "total_time_s": 35.0,
+      "unassigned_task_ids": [
+        "face-check"
+      ]
+    },
+    {
+      "assignments": [
+        {
+          "edge_ids": [],
+          "elapsed_s": 0.0,
+          "estimated_energy_wh": 0.0,
+          "robot_id": "uav-1",
+          "task_ids": []
+        },
+        {
+          "edge_ids": [
+            "e2"
+          ],
+          "elapsed_s": 115.0,
+          "estimated_energy_wh": 56.0,
+          "robot_id": "uav-2",
+          "task_ids": [
+            "junction-check",
+            "face-check"
+          ]
+        }
+      ],
+      "battery_scale": 0.8,
+      "closed_edge_ids": [],
+      "covered_priority": 8.0,
+      "scenario_id": "battery-0.8",
+      "total_energy_wh": 56.0,
+      "total_time_s": 115.0,
+      "unassigned_task_ids": []
+    },
+    {
+      "assignments": [
+        {
+          "edge_ids": [],
+          "elapsed_s": 0.0,
+          "estimated_energy_wh": 0.0,
+          "robot_id": "uav-1",
+          "task_ids": []
+        },
+        {
+          "edge_ids": [
+            "e2"
+          ],
+          "elapsed_s": 115.0,
+          "estimated_energy_wh": 56.0,
+          "robot_id": "uav-2",
+          "task_ids": [
+            "junction-check",
+            "face-check"
+          ]
+        }
+      ],
+      "battery_scale": 0.8,
+      "closed_edge_ids": [
+        "e1"
+      ],
+      "covered_priority": 8.0,
+      "scenario_id": "mixed-e1-battery-0.8",
+      "total_energy_wh": 56.0,
+      "total_time_s": 115.0,
+      "unassigned_task_ids": []
+    },
+    {
+      "assignments": [
+        {
+          "edge_ids": [],
+          "elapsed_s": 0.0,
+          "estimated_energy_wh": 0.0,
+          "robot_id": "uav-1",
+          "task_ids": []
+        },
+        {
+          "edge_ids": [],
+          "elapsed_s": 35.0,
+          "estimated_energy_wh": 0.0,
+          "robot_id": "uav-2",
+          "task_ids": [
+            "junction-check"
+          ]
+        }
+      ],
+      "battery_scale": 0.8,
+      "closed_edge_ids": [
+        "e2"
+      ],
+      "covered_priority": 3.0,
+      "scenario_id": "mixed-e2-battery-0.8",
+      "total_energy_wh": 0.0,
+      "total_time_s": 35.0,
+      "unassigned_task_ids": [
+        "face-check"
+      ]
+    }
+  ],
+  "schema": "minescout.recourse-result/v2",
+  "synthetic_only": true,
+  "uncertainty_budget": 2,
+  "uncertainty_scenarios": 7,
+  "worst_case": {
+    "covered_priority": 3.0,
+    "total_energy_wh": 56.0,
+    "total_time_s": 115.0,
+    "uncovered_priority": 5.0
+  }
+}

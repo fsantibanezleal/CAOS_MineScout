@@ -40,6 +40,9 @@ def edit(repo: Path, rel: str, old: str, new: str, *, count: int = 1) -> None:
     """Replace ``old`` by ``new`` in a file of the copy; fails when ``old`` is absent (a plant that plants nothing)."""
     path = repo / rel
     text = path.read_bytes().decode("utf-8")
+    if old not in text and "\r\n" in text:
+        old = old.replace("\n", "\r\n")
+        new = new.replace("\n", "\r\n")
     assert old in text, f"{rel} does not contain {old!r}: the plant would change nothing"
     path.write_bytes(text.replace(old, new, count).encode("utf-8"))
 
