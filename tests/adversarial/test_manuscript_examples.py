@@ -1,4 +1,4 @@
-"""Immutable real-source controls complement the deliberately synthetic parser tests."""
+"""Historical source controls retain original hashes and verify public redactions separately."""
 import hashlib
 import json
 from pathlib import Path
@@ -24,8 +24,9 @@ def test_real_published_native_examples_are_complete_and_exact(tmp_path):
         path = root / expected.get("storage", name)
         assert path.resolve().is_relative_to(root.resolve())
         raw = path.read_bytes()
-        assert len(raw) == expected["bytes"], name
-        assert hashlib.sha256(raw).hexdigest() == expected["sha256"], name
+        local = manifest.get("public_snapshot_redactions", {}).get(name, expected)
+        assert len(raw) == local["bytes"], name
+        assert hashlib.sha256(raw).hexdigest() == local["sha256"], name
         target = restored / name
         assert target.resolve().is_relative_to(restored.resolve())
         target.parent.mkdir(parents=True, exist_ok=True)

@@ -9,13 +9,14 @@ Source repository: [CAOS_MineScout](https://github.com/fsantibanezleal/CAOS_Mine
 | Area | Folder | Status | What it holds |
 |---|---|---|---|
 | Web | [`frontend/`](frontend/) | active | Bilingual web interface and interactive mission workbench. |
-| API | [`app/`](app/) | dormant: the current prototype runs its planners locally | Unused read-only service scaffold from the application base. |
+| API | [`app/`](app/) | optional | Read-only service for indexed synthetic exports. The browser computes locally. |
 | Core pipelines | [`data-pipeline/`](data-pipeline/) | active | CPU mission validation, planning and artifact generation. |
-| Packages | [NumPy](https://pypi.org/project/numpy/) | dormant: only the inherited generic pipeline still declares it | Dependency cleanup remains part of replacing the template pipeline. |
-| Notebooks | [`notebooks/`](notebooks/) | dormant: inherited sample lessons need replacement | Notebook folders and the quality-check tooling. |
-| Data | [`data/`](data/) | active | Synthetic tunnel requests and results; inherited demo artifacts still need removal. |
-| Contracts | [`docs/contracts/`](docs/contracts/) | active | Versioned mission schemas alongside inherited rows awaiting cleanup. |
-| Documentation | [`docs/`](docs/) | active | Mission design and research alongside base documents still being replaced. |
+| Packages | [Python dependencies](requirements-dev.txt) | active | The CPU planner uses the standard library. Validation and notebooks have separate dependencies. |
+| Notebooks | [`notebooks/`](notebooks/) | active | Eight mirrored English and Spanish lessons cover the tool and its evidence boundaries. |
+| Data | [`data/`](data/) | active | Synthetic tunnel requests and reproducible results. |
+| Contracts | [`docs/contracts/`](docs/contracts/) | active | Versioned mission, result, replay and API contracts. |
+| Documentation | [`docs/`](docs/) | active | Mission design, research protocols and evidence. |
+| Manuscripts | [`manuscripts/`](manuscripts/) | draft | LaTeX report and study with reserved identifiers awaiting independent review and publication. |
 | Tests and gates | [`tests/`](tests/) and [`scripts/`](scripts/) | active | Unit, schema, replay, frontend and product quality checks. |
 | Deploy | [`deploy/`](deploy/) | active | GitHub Pages deployment configuration; no release is live. |
 
@@ -24,9 +25,9 @@ Source repository: [CAOS_MineScout](https://github.com/fsantibanezleal/CAOS_Mine
 Python 3.11 or later is required. Install the development dependencies with `python -m pip install -r requirements-dev.txt`.
 
 ```powershell
-python data-pipeline/run_minescout.py data/examples/linear-drift.json data/derived/minescout-result.json --method greedy
-python data-pipeline/run_minescout.py data/examples/linear-drift.json data/derived/minescout-auction-result.json --method auction
-python data-pipeline/run_recourse.py data/examples/recourse-request.json data/derived/recourse-result.json
+python data-pipeline/run_minescout.py data/examples/linear-drift.json <output-directory>/greedy.json --method greedy
+python data-pipeline/run_minescout.py data/examples/linear-drift.json <output-directory>/auction.json --method auction
+python data-pipeline/run_recourse.py data/examples/recourse-request.json <output-directory>/recourse.json
 ```
 
 The recourse method enumerates a small declared synthetic uncertainty set. It is intended for method inspection, not operational dispatch.

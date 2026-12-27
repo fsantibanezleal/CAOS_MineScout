@@ -17,4 +17,4 @@ Report cold process startup, parse, plan, validation and export separately. Work
 
 ## Gate mapping
 
-`tests/unit/test_planner.py`, `tests/unit/test_recourse.py`; `tests/contracts/test_input_contract.py`, `tests/contracts/test_result_contract.py`; `tests/integration/test_replay_bundle.py`, `tests/integration/test_recourse_replay.py`; frontend `src/engine/planner.test.ts` and `src/engine/recourse.test.ts`; `scripts/check_public_boundary.py`; the repository release guards and frontend tests. The notebook and manuscript quality gates remain binding release requirements and are not satisfied by planner tests.
+`tests/unit/test_planner.py`, `tests/unit/test_recourse.py`; `tests/contracts/test_input_contract.py`, `tests/contracts/test_result_contract.py`; `tests/integration/test_replay_bundle.py`, `tests/integration/test_recourse_replay.py`; frontend `src/engine/planner.test.ts` and `src/engine/world.test.ts`; `scripts/check_public_boundary.py`; the repository release guards and frontend tests. Notebook execution and independent manuscript review remain separate release requirements.

@@ -16,8 +16,10 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from pathlib import Path
 
 ROUTES = ("", "introduction", "app", "methodology", "implementation", "experiments", "benchmark")
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def get(url: str) -> tuple[int, str, bytes]:
@@ -57,7 +59,9 @@ def main() -> int:
         return 1
 
     errs: list[str] = []
-    for route in ROUTES:
+    product = json.loads((ROOT / "product.json").read_text(encoding="utf-8"))
+    story = product["showcase"]["story_routes"]
+    for route in (*ROUTES, *(path.lstrip("/") for path in story)):
         forms = [route] if route == "" else [route, route + "/"]
         for form in forms:
             status, ctype, _ = get(base + form)

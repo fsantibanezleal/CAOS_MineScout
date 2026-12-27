@@ -101,7 +101,7 @@ Known shortest paths, independent exhaustive assignment on tiny graphs, direct e
 
 ## Deploy driver
 
-Target is GitHub Pages. Deployment remains blocked until inherited examples are removed, the public-boundary and template-residue checks pass, and CI plus browser acceptance succeeds. Custom DNS and the live release require deployment verification.
+The target is GitHub Pages. CI produces the site artifact once and deployment consumes that exact successful main-commit artifact. Release requires published manuscript records, browser acceptance and a live build identity check. The custom domain and HTTPS remain unverified until deployment.
 
 ## Risks and kill criteria
 
@@ -112,11 +112,11 @@ Synthetic geometry and scalar energy simplify real flight; hazard weights are no
 | ADR | disposition |
 |---|---|
 | 0057 | static replay product archetype adopted |
-| 0069 | scientific method vertical requirements remain open |
+| 0069 | synthetic methods and reproducible exports implemented; field evidence remains absent |
 | ADR-0070 | focus applies to the MineScout workbench | `frontend/src/App.test.tsx::the App route opens Focus mode` |
 | 0074 | no training or heavy work in CI |
 | 0075 / 0080 | design-first, dimensioned contracts adopted |
-| 0082 | catalog and story are designed; implementation/acceptance remain open |
+| 0082 | catalog and story implemented; rendered acceptance remains open |
 
 ## Visualization catalog
 
