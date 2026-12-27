@@ -1,0 +1,559 @@
+{
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.10",
+  "cold_process_startup_s": 0.12836099999549333,
+  "synthetic_only": true,
+  "workloads": [
+    {
+      "size": [
+        20,
+        40,
+        2,
+        10
+      ],
+      "method": "greedy",
+      "seed": 713,
+      "warmup": {
+        "parse_s": 3.2099997042678297e-05,
+        "validate_s": 5.1399998483248055e-05,
+        "plan_including_validation_s": 0.0006506000063382089,
+        "export_s": 1.9799990695901215e-05,
+        "output_bytes": 823
+      },
+      "samples": [
+        {
+          "parse_s": 5.780000356025994e-05,
+          "validate_s": 8.099999104160815e-05,
+          "plan_including_validation_s": 0.0005557000113185495,
+          "export_s": 3.429999924264848e-05,
+          "output_bytes": 823
+        },
+        {
+          "parse_s": 4.7599998652003706e-05,
+          "validate_s": 6.629999552387744e-05,
+          "plan_including_validation_s": 0.0005296000017551705,
+          "export_s": 1.68999977177009e-05,
+          "output_bytes": 823
+        },
+        {
+          "parse_s": 4.639998951461166e-05,
+          "validate_s": 6.560000474564731e-05,
+          "plan_including_validation_s": 0.0005225000058999285,
+          "export_s": 1.679999695625156e-05,
+          "output_bytes": 823
+        },
+        {
+          "parse_s": 4.650000482797623e-05,
+          "validate_s": 6.580000626854599e-05,
+          "plan_including_validation_s": 0.0005202999891480431,
+          "export_s": 1.6000005416572094e-05,
+          "output_bytes": 823
+        },
+        {
+          "parse_s": 0.00010450000991113484,
+          "validate_s": 6.549998943228275e-05,
+          "plan_including_validation_s": 0.000519900000654161,
+          "export_s": 1.6300007700920105e-05,
+          "output_bytes": 823
+        },
+        {
+          "parse_s": 4.560001252684742e-05,
+          "validate_s": 6.469999789260328e-05,
+          "plan_including_validation_s": 0.0005243999912636355,
+          "export_s": 1.5700003132224083e-05,
+          "output_bytes": 823
+        },
+        {
+          "parse_s": 4.4899992644786835e-05,
+          "validate_s": 6.390000635292381e-05,
+          "plan_including_validation_s": 0.0005215999990468845,
+          "export_s": 1.6599995433352888e-05,
+          "output_bytes": 823
+        },
+        {
+          "parse_s": 4.539999645203352e-05,
+          "validate_s": 6.520000169984996e-05,
+          "plan_including_validation_s": 0.000531300000147894,
+          "export_s": 1.5300000086426735e-05,
+          "output_bytes": 823
+        },
+        {
+          "parse_s": 4.4500004150904715e-05,
+          "validate_s": 6.459999713115394e-05,
+          "plan_including_validation_s": 0.0005213999975239858,
+          "export_s": 1.6400008462369442e-05,
+          "output_bytes": 823
+        },
+        {
+          "parse_s": 4.529999569058418e-05,
+          "validate_s": 6.510000093840063e-05,
+          "plan_including_validation_s": 0.0005184000037843361,
+          "export_s": 1.5400000847876072e-05,
+          "output_bytes": 823
+        }
+      ],
+      "peak_rss_bytes": 24498176,
+      "worker_wall_s": 0.14264689999981783
+    },
+    {
+      "size": [
+        20,
+        40,
+        2,
+        10
+      ],
+      "method": "auction",
+      "seed": 713,
+      "warmup": {
+        "parse_s": 5.539999983739108e-05,
+        "validate_s": 8.800000068731606e-05,
+        "plan_including_validation_s": 0.0007610000029671937,
+        "export_s": 1.9099999917671084e-05,
+        "output_bytes": 745
+      },
+      "samples": [
+        {
+          "parse_s": 6.800000846851617e-05,
+          "validate_s": 7.12000037310645e-05,
+          "plan_including_validation_s": 0.0006371999916154891,
+          "export_s": 1.8799997633323073e-05,
+          "output_bytes": 745
+        },
+        {
+          "parse_s": 4.7200010158121586e-05,
+          "validate_s": 6.78999931551516e-05,
+          "plan_including_validation_s": 0.0006197000038810074,
+          "export_s": 1.7400001524947584e-05,
+          "output_bytes": 745
+        },
+        {
+          "parse_s": 4.6999994083307683e-05,
+          "validate_s": 6.670001312159002e-05,
+          "plan_including_validation_s": 0.0006277999927988276,
+          "export_s": 1.7300000763498247e-05,
+          "output_bytes": 745
+        },
+        {
+          "parse_s": 4.739999712910503e-05,
+          "validate_s": 6.640001083724201e-05,
+          "plan_including_validation_s": 0.0006144999933894724,
+          "export_s": 1.649999467190355e-05,
+          "output_bytes": 745
+        },
+        {
+          "parse_s": 4.719999560620636e-05,
+          "validate_s": 6.679999933112413e-05,
+          "plan_including_validation_s": 0.0006135000003268942,
+          "export_s": 1.6699996194802225e-05,
+          "output_bytes": 745
+        },
+        {
+          "parse_s": 4.6999994083307683e-05,
+          "validate_s": 6.510000093840063e-05,
+          "plan_including_validation_s": 0.0006235000037122518,
+          "export_s": 1.6399993910454214e-05,
+          "output_bytes": 745
+        },
+        {
+          "parse_s": 4.610000178217888e-05,
+          "validate_s": 6.540000322274864e-05,
+          "plan_including_validation_s": 0.0006087000074330717,
+          "export_s": 1.5999990864656866e-05,
+          "output_bytes": 745
+        },
+        {
+          "parse_s": 4.5999986468814313e-05,
+          "validate_s": 6.600000779144466e-05,
+          "plan_including_validation_s": 0.0006086999928811565,
+          "export_s": 2.3300002794712782e-05,
+          "output_bytes": 745
+        },
+        {
+          "parse_s": 4.600000102072954e-05,
+          "validate_s": 6.520000169984996e-05,
+          "plan_including_validation_s": 0.0006094999989727512,
+          "export_s": 1.580000389367342e-05,
+          "output_bytes": 745
+        },
+        {
+          "parse_s": 4.600000102072954e-05,
+          "validate_s": 6.550000398419797e-05,
+          "plan_including_validation_s": 0.0006026000046404079,
+          "export_s": 1.550000160932541e-05,
+          "output_bytes": 745
+        }
+      ],
+      "peak_rss_bytes": 24449024,
+      "worker_wall_s": 0.1393547000043327
+    },
+    {
+      "size": [
+        100,
+        400,
+        10,
+        100
+      ],
+      "method": "greedy",
+      "seed": 713,
+      "warmup": {
+        "parse_s": 0.00036189999082125723,
+        "validate_s": 0.0005330000130925328,
+        "plan_including_validation_s": 0.018858299998100847,
+        "export_s": 5.4899996030144393e-05,
+        "output_bytes": 4984
+      },
+      "samples": [
+        {
+          "parse_s": 0.0005288999964250252,
+          "validate_s": 0.000526399991940707,
+          "plan_including_validation_s": 0.01890740000817459,
+          "export_s": 7.449999975506216e-05,
+          "output_bytes": 4984
+        },
+        {
+          "parse_s": 0.0003749000024981797,
+          "validate_s": 0.000531600002432242,
+          "plan_including_validation_s": 0.018560800002887845,
+          "export_s": 5.360000068321824e-05,
+          "output_bytes": 4984
+        },
+        {
+          "parse_s": 0.00038019999919924885,
+          "validate_s": 0.0005308999971020967,
+          "plan_including_validation_s": 0.01879709999775514,
+          "export_s": 6.160000339150429e-05,
+          "output_bytes": 4984
+        },
+        {
+          "parse_s": 0.0004208000027574599,
+          "validate_s": 0.0005763000081060454,
+          "plan_including_validation_s": 0.01873699999123346,
+          "export_s": 5.4799995268695056e-05,
+          "output_bytes": 4984
+        },
+        {
+          "parse_s": 0.0003991999983554706,
+          "validate_s": 0.0005363999953260645,
+          "plan_including_validation_s": 0.017898899997817352,
+          "export_s": 7.130000449251384e-05,
+          "output_bytes": 4984
+        },
+        {
+          "parse_s": 0.0003819999983534217,
+          "validate_s": 0.000519900000654161,
+          "plan_including_validation_s": 0.01924680000229273,
+          "export_s": 6.520000169984996e-05,
+          "output_bytes": 4984
+        },
+        {
+          "parse_s": 0.0004290000069886446,
+          "validate_s": 0.00056820000463631,
+          "plan_including_validation_s": 0.02043489999778103,
+          "export_s": 7.239999831654131e-05,
+          "output_bytes": 4984
+        },
+        {
+          "parse_s": 0.0004104000108782202,
+          "validate_s": 0.0009231000003637746,
+          "plan_including_validation_s": 0.02025349999894388,
+          "export_s": 6.310000026132911e-05,
+          "output_bytes": 4984
+        },
+        {
+          "parse_s": 0.0004565999988699332,
+          "validate_s": 0.0005791000003227964,
+          "plan_including_validation_s": 0.019350899994606152,
+          "export_s": 6.44000101601705e-05,
+          "output_bytes": 4984
+        },
+        {
+          "parse_s": 0.00043500000901985914,
+          "validate_s": 0.0005270999972708523,
+          "plan_including_validation_s": 0.019115100003546104,
+          "export_s": 5.839999357704073e-05,
+          "output_bytes": 4984
+        }
+      ],
+      "peak_rss_bytes": 26439680,
+      "worker_wall_s": 0.35308489999442827
+    },
+    {
+      "size": [
+        100,
+        400,
+        10,
+        100
+      ],
+      "method": "auction",
+      "seed": 713,
+      "warmup": {
+        "parse_s": 0.0003524000057950616,
+        "validate_s": 0.0005356000037863851,
+        "plan_including_validation_s": 0.07157200000074226,
+        "export_s": 5.2099989261478186e-05,
+        "output_bytes": 3160
+      },
+      "samples": [
+        {
+          "parse_s": 0.0003951999970013276,
+          "validate_s": 0.0005692999984603375,
+          "plan_including_validation_s": 0.0724744000035571,
+          "export_s": 5.459999374579638e-05,
+          "output_bytes": 3160
+        },
+        {
+          "parse_s": 0.00039370000013150275,
+          "validate_s": 0.000560200001928024,
+          "plan_including_validation_s": 0.07067169999936596,
+          "export_s": 5.400000372901559e-05,
+          "output_bytes": 3160
+        },
+        {
+          "parse_s": 0.00038860000495333225,
+          "validate_s": 0.0005475000070873648,
+          "plan_including_validation_s": 0.07041679999383632,
+          "export_s": 4.850000550504774e-05,
+          "output_bytes": 3160
+        },
+        {
+          "parse_s": 0.0004074000025866553,
+          "validate_s": 0.0005300000048009679,
+          "plan_including_validation_s": 0.07022399999550544,
+          "export_s": 5.360000068321824e-05,
+          "output_bytes": 3160
+        },
+        {
+          "parse_s": 0.00042749999556690454,
+          "validate_s": 0.0005784999957541004,
+          "plan_including_validation_s": 0.07046630000695586,
+          "export_s": 5.879999662283808e-05,
+          "output_bytes": 3160
+        },
+        {
+          "parse_s": 0.0005624999903375283,
+          "validate_s": 0.0007480000058421865,
+          "plan_including_validation_s": 0.07293680000293534,
+          "export_s": 5.2100003813393414e-05,
+          "output_bytes": 3160
+        },
+        {
+          "parse_s": 0.0004192000051261857,
+          "validate_s": 0.000538099993718788,
+          "plan_including_validation_s": 0.07061850000172853,
+          "export_s": 7.580000965390354e-05,
+          "output_bytes": 3160
+        },
+        {
+          "parse_s": 0.0004900000058114529,
+          "validate_s": 0.0005482999986270443,
+          "plan_including_validation_s": 0.07141119999869261,
+          "export_s": 6.769999163225293e-05,
+          "output_bytes": 3160
+        },
+        {
+          "parse_s": 0.000421199991251342,
+          "validate_s": 0.0005567000043811277,
+          "plan_including_validation_s": 0.06972099999256898,
+          "export_s": 4.8000001697801054e-05,
+          "output_bytes": 3160
+        },
+        {
+          "parse_s": 0.00039650000690016896,
+          "validate_s": 0.0005403999966802076,
+          "plan_including_validation_s": 0.07201469999563415,
+          "export_s": 5.610000516753644e-05,
+          "output_bytes": 3160
+        }
+      ],
+      "peak_rss_bytes": 26824704,
+      "worker_wall_s": 0.9376649000041652
+    },
+    {
+      "size": [
+        500,
+        2000,
+        20,
+        200
+      ],
+      "method": "greedy",
+      "seed": 713,
+      "warmup": {
+        "parse_s": 0.0015722999960416928,
+        "validate_s": 0.0023898999934317544,
+        "plan_including_validation_s": 0.21829370000341441,
+        "export_s": 0.00015750000602565706,
+        "output_bytes": 14417
+      },
+      "samples": [
+        {
+          "parse_s": 0.0016711999924154952,
+          "validate_s": 0.002322900007129647,
+          "plan_including_validation_s": 0.2251862999983132,
+          "export_s": 0.00016539999342057854,
+          "output_bytes": 14417
+        },
+        {
+          "parse_s": 0.0017216999985976145,
+          "validate_s": 0.0024299000069731846,
+          "plan_including_validation_s": 0.2618099999963306,
+          "export_s": 0.0001998000079765916,
+          "output_bytes": 14417
+        },
+        {
+          "parse_s": 0.002065500011667609,
+          "validate_s": 0.0027464000013424084,
+          "plan_including_validation_s": 0.28675379999913275,
+          "export_s": 0.00019419999443925917,
+          "output_bytes": 14417
+        },
+        {
+          "parse_s": 0.002421700002742,
+          "validate_s": 0.0026917999930446967,
+          "plan_including_validation_s": 0.28970389999449253,
+          "export_s": 0.00017130000924225897,
+          "output_bytes": 14417
+        },
+        {
+          "parse_s": 0.002071900002192706,
+          "validate_s": 0.0026060999953188,
+          "plan_including_validation_s": 0.24508639999839943,
+          "export_s": 0.00017830000433605164,
+          "output_bytes": 14417
+        },
+        {
+          "parse_s": 0.0018558000010671094,
+          "validate_s": 0.002446300000883639,
+          "plan_including_validation_s": 0.24364849999255966,
+          "export_s": 0.00015780000831000507,
+          "output_bytes": 14417
+        },
+        {
+          "parse_s": 0.0019247000018367544,
+          "validate_s": 0.0026430999860167503,
+          "plan_including_validation_s": 0.25506150000728667,
+          "export_s": 0.00043759999971371144,
+          "output_bytes": 14417
+        },
+        {
+          "parse_s": 0.001949500001501292,
+          "validate_s": 0.002515200001653284,
+          "plan_including_validation_s": 0.24518659999012016,
+          "export_s": 0.00020470000163186342,
+          "output_bytes": 14417
+        },
+        {
+          "parse_s": 0.0020287999941501766,
+          "validate_s": 0.002838300002622418,
+          "plan_including_validation_s": 0.24427860000287183,
+          "export_s": 0.00017300000763498247,
+          "output_bytes": 14417
+        },
+        {
+          "parse_s": 0.0019355999975232407,
+          "validate_s": 0.0024462000001221895,
+          "plan_including_validation_s": 0.26960839999082964,
+          "export_s": 0.00019130000146105886,
+          "output_bytes": 14417
+        }
+      ],
+      "peak_rss_bytes": 43880448,
+      "worker_wall_s": 2.980135200006771
+    },
+    {
+      "size": [
+        500,
+        2000,
+        20,
+        200
+      ],
+      "method": "auction",
+      "seed": 713,
+      "warmup": {
+        "parse_s": 0.0016476000018883497,
+        "validate_s": 0.00245349999750033,
+        "plan_including_validation_s": 0.7098244999942835,
+        "export_s": 0.00010980000661220402,
+        "output_bytes": 7379
+      },
+      "samples": [
+        {
+          "parse_s": 0.0016582999960519373,
+          "validate_s": 0.0026341000047978014,
+          "plan_including_validation_s": 0.7972696999931941,
+          "export_s": 0.00014960000407882035,
+          "output_bytes": 7379
+        },
+        {
+          "parse_s": 0.002447500010021031,
+          "validate_s": 0.0037139999913051724,
+          "plan_including_validation_s": 0.7472219000046607,
+          "export_s": 0.0001109000004362315,
+          "output_bytes": 7379
+        },
+        {
+          "parse_s": 0.0018684999959077686,
+          "validate_s": 0.002290399992489256,
+          "plan_including_validation_s": 0.6733620000013616,
+          "export_s": 0.00013190000026952475,
+          "output_bytes": 7379
+        },
+        {
+          "parse_s": 0.0018109999946318567,
+          "validate_s": 0.0022570000000996515,
+          "plan_including_validation_s": 0.7304244999977527,
+          "export_s": 0.00010740000288933516,
+          "output_bytes": 7379
+        },
+        {
+          "parse_s": 0.0017432000022381544,
+          "validate_s": 0.0022616000060224906,
+          "plan_including_validation_s": 0.6147973000042839,
+          "export_s": 0.00010979999206028879,
+          "output_bytes": 7379
+        },
+        {
+          "parse_s": 0.0017272999975830317,
+          "validate_s": 0.0023090999893611297,
+          "plan_including_validation_s": 0.6147907000122359,
+          "export_s": 0.00011189999349880964,
+          "output_bytes": 7379
+        },
+        {
+          "parse_s": 0.0018914999964181334,
+          "validate_s": 0.0022732000070391223,
+          "plan_including_validation_s": 0.7449416000017663,
+          "export_s": 0.00012379999679978937,
+          "output_bytes": 7379
+        },
+        {
+          "parse_s": 0.001768000001902692,
+          "validate_s": 0.0022813999967183918,
+          "plan_including_validation_s": 0.7184028000046965,
+          "export_s": 0.00010429999383632094,
+          "output_bytes": 7379
+        },
+        {
+          "parse_s": 0.0016933000006247312,
+          "validate_s": 0.002275599996210076,
+          "plan_including_validation_s": 0.682119999997667,
+          "export_s": 0.00011480000102892518,
+          "output_bytes": 7379
+        },
+        {
+          "parse_s": 0.0017107000021496788,
+          "validate_s": 0.0026363000069977716,
+          "plan_including_validation_s": 0.7125617999990936,
+          "export_s": 0.00011690000246744603,
+          "output_bytes": 7379
+        }
+      ],
+      "peak_rss_bytes": 45404160,
+      "worker_wall_s": 7.956371199994464
+    }
+  ],
+  "cpu": "Intel Core i9-14900HX",
+  "source_sha256": {
+    "data-pipeline/benchmark_minescout.py": "48b8c8593523cfe6ff0ddd16b0d9d40b5642d983038d03ccfb935680465f1a97",
+    "data-pipeline/pipeline/minescout/planner.py": "a0b9a7eed5404ef2e48c9d2a27530b289bf34612107c6ad1a3a200e9c4898d1c"
+  }
+}

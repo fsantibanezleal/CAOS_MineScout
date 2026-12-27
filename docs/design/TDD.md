@@ -13,7 +13,7 @@ Status: CPU planner and bounded synthetic recourse gates are implemented; the fu
 
 ## Evaluation scale and performance
 
-Report cold process startup, parse, plan, validation, export separately. Workloads: 20/100/500 nodes, 40/400/2,000 edges, 2/10/20 robots, 10/100/200 tasks; fixed seeds. Acceptance target is provisional: 500-node/2,000-edge scenario under 2 s wall clock and <512 MiB process RSS on the documented local CPU, 10 repetitions after one warmup; this campaign has not been run, so no performance acceptance is claimed. The exact recourse solver is deliberately limited to 6 tasks, 3 robots, 8 uncertain edges, 4 battery scales, and 128 scenarios. No GPU speedup. Include failures/timeouts.
+Report cold process startup, parse, plan, validation and export separately. Workloads: 20/100/500 nodes, 40/400/2,000 edges, 2/10/20 robots, 10/100/200 tasks; fixed seeds. The [CPU campaign](../evidence/cpu-benchmark.json) records ten repetitions after one warmup per method and size on an Intel Core i9-14900HX. At the cap the maximum measured planning time, including validation, was 0.290 s for greedy and 0.798 s for auction. Peak worker RSS was 41.8 and 43.3 MiB respectively. Both met the provisional 2 s and 512 MiB targets on these authored connected graphs. This is not a worst-case bound or a measurement of field missions. Run `python data-pipeline/benchmark_minescout.py` to reproduce the campaign. The exact recourse solver is limited to 6 tasks, 3 robots, 8 uncertain edges, 4 battery scales and 128 scenarios. No GPU speedup. A failed worker aborts the campaign.
 
 ## Gate mapping
 
