@@ -30,7 +30,8 @@ def build(slug: str, output: Path) -> Path:
     run(latex)
     run(latex)
     log = (target / "main.log").read_text(encoding="utf-8", errors="replace")
-    if any(marker in log for marker in ("Overfull", "undefined references", "undefined citations", "Citation ", "Reference ")):
+    if any(marker in log for marker in ("Overfull", "undefined references", "undefined citations", "Citation ", "Reference ",
+                                        "destination with the same", "duplicate ignored")):
         raise RuntimeError(f"{slug}: unresolved references or overfull output; inspect {target / 'main.log'}")
     return target / "main.pdf"
 
