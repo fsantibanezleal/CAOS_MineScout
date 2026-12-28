@@ -115,7 +115,7 @@ def main():
         for field, typ, limits in rows:
             lines.append(f"{breakable(field)} & {breakable(typ)} & {breakable(limits)} " + r"\\")
         lines.extend([r"\bottomrule\end{longtable}\endgroup", ""])
-    (ROOT / "manuscripts/technical-report/contract-tables.tex").write_text("\n".join(lines) + "\n", encoding="utf8")
+    (ROOT / "manuscripts/technical-report/contract-tables.tex").write_text("\n".join(lines).rstrip() + "\n", encoding="utf8")
     study = json.loads((ROOT / "docs/evidence/commitment-ablation.json").read_text(encoding="utf8"))
     s = study["summary"]
     rows = [("Eligible missions", s["eligible"]), ("Infeasible missions", s["infeasible"]),
