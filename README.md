@@ -1,6 +1,6 @@
 # MineScout
 
-MineScout is a research prototype for rehearsing underground post-blast aerial inspection missions on synthetic tunnel graphs. It compares a deterministic priority-greedy planner, a sequential auction, and a bounded finite-uncertainty recourse planner. It does not assess mine safety, validate an inspection plan, or control a robot.
+MineScout compares finite-scenario inspection planning and matched commitment evidence. It is a research prototype for rehearsing underground post-blast aerial inspection missions on synthetic tunnel graphs. It compares a deterministic priority-greedy planner, a sequential auction, and a bounded finite-uncertainty recourse planner. It does not assess mine safety, validate an inspection plan, or control a robot.
 
 Source repository: [CAOS_MineScout](https://github.com/fsantibanezleal/CAOS_MineScout). The public web app has not been deployed.
 

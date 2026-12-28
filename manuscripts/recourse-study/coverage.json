@@ -1,5 +1,11 @@
 {
   "kind": "manuscript",
-  "title_support": ["tab:comparisons", "fig:difference-greedy"],
-  "claims": {"BS-1": "sec:method"}
+  "title_support": [
+    "tab:comparisons",
+    "fig:difference-greedy",
+    "tab:commitment-ablation"
+  ],
+  "claims": {
+    "BS-1": "sec:method"
+  }
 }

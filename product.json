@@ -21,14 +21,14 @@
     {
       "kind": "technical-report",
       "concept_doi": "10.5281/zenodo.25692438",
-      "title": "Synthetic Mine Inspection Planning with Bounded Recourse",
+      "title": "Finite-Scenario Planning for Synthetic Underground Inspections",
       "version": "0.01.000",
       "covers": ["BS-1"]
     },
     {
       "kind": "manuscript",
       "concept_doi": "10.5281/zenodo.25692441",
-      "title": "Budgeted Common Commitments for Synthetic Inspection Allocation",
+      "title": "Matched Synthetic Inspection Tests Show No Coverage Gain from Forced Commitments",
       "version": "v0.01",
       "covers": ["BS-1"]
     }

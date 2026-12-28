@@ -64,10 +64,17 @@ def fields(node, root, path="", seen=()):
                     resolved = resolved[part.replace("~1", "/").replace("~0", "~")]
             else:
                 resolved = external(ref)
-        typ = resolved.get("type", "object" if "properties" in resolved else "variant")
+        constant = resolved.get("const")
+        inferred = ("boolean" if isinstance(constant, bool) else
+                    "string" if isinstance(constant, str) else
+                    "number" if isinstance(constant, (float, int)) else
+                    "null" if "const" in resolved else
+                    "object" if "properties" in resolved else "variant")
+        typ = resolved.get("type", inferred)
         limits = ["required" if key in node.get("required", []) else "optional"]
         for k in ("minimum", "exclusiveMinimum", "maximum", "exclusiveMaximum",
-                  "minItems", "maxItems", "minLength", "maxLength", "pattern", "const", "enum"):
+                  "minItems", "maxItems", "minLength", "maxLength", "minProperties",
+                  "maxProperties", "pattern", "const", "enum"):
             if k in resolved:
                 limits.append(f"{k}={resolved[k]}")
         full = f"{path}.{key}" if path else key
@@ -76,7 +83,11 @@ def fields(node, root, path="", seen=()):
     if node.get("type") == "array" and isinstance(node.get("items"), dict):
         yield from fields(node["items"], root, path + "[]", seen)
     if isinstance(node.get("additionalProperties"), dict):
-        yield from fields(node["additionalProperties"], root, path + ".{key}", seen)
+        sub = node["additionalProperties"]
+        if "type" in sub:
+            limits = [f"{k}={sub[k]}" for k in ("pattern", "minimum", "maximum") if k in sub]
+            yield path + ".{key}", sub["type"], "; ".join(limits) or "map value"
+        yield from fields(sub, root, path + ".{key}", seen)
 
 
 def main():
