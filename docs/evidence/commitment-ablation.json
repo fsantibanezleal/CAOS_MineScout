@@ -1,0 +1,437 @@
+{
+  "missions": [
+    {
+      "best_nonempty": {
+        "covered_priority": 7.0,
+        "total_energy_wh": 62.0,
+        "total_time_s": 119.0
+      },
+      "best_nonempty_pair": [
+        "t2",
+        "r0"
+      ],
+      "empty": {
+        "covered_priority": 7.0,
+        "total_energy_wh": 106.0,
+        "total_time_s": 187.0
+      },
+      "feasible_nonempty": 3,
+      "seed": 959400
+    },
+    {
+      "best_nonempty": {
+        "covered_priority": 11.0,
+        "total_energy_wh": 36.0,
+        "total_time_s": 141.0
+      },
+      "best_nonempty_pair": [
+        "t0",
+        "r0"
+      ],
+      "empty": {
+        "covered_priority": 11.0,
+        "total_energy_wh": 36.0,
+        "total_time_s": 141.0
+      },
+      "feasible_nonempty": 6,
+      "seed": 959401
+    },
+    {
+      "best_nonempty": {
+        "covered_priority": 6.0,
+        "total_energy_wh": 124.0,
+        "total_time_s": 155.5
+      },
+      "best_nonempty_pair": [
+        "t2",
+        "r0"
+      ],
+      "empty": {
+        "covered_priority": 6.0,
+        "total_energy_wh": 124.0,
+        "total_time_s": 155.5
+      },
+      "feasible_nonempty": 3,
+      "seed": 959402
+    },
+    {
+      "best_nonempty": null,
+      "best_nonempty_pair": null,
+      "empty": {
+        "covered_priority": 0,
+        "total_energy_wh": 128.0,
+        "total_time_s": 123.0
+      },
+      "feasible_nonempty": 0,
+      "seed": 959403
+    },
+    {
+      "best_nonempty": {
+        "covered_priority": 5.0,
+        "total_energy_wh": 202.0,
+        "total_time_s": 177.0
+      },
+      "best_nonempty_pair": [
+        "t0",
+        "r1"
+      ],
+      "empty": {
+        "covered_priority": 5.0,
+        "total_energy_wh": 202.0,
+        "total_time_s": 177.0
+      },
+      "feasible_nonempty": 3,
+      "seed": 959404
+    },
+    {
+      "best_nonempty": {
+        "covered_priority": 12.0,
+        "total_energy_wh": 36.0,
+        "total_time_s": 144.0
+      },
+      "best_nonempty_pair": [
+        "t0",
+        "r0"
+      ],
+      "empty": {
+        "covered_priority": 12.0,
+        "total_energy_wh": 36.0,
+        "total_time_s": 144.0
+      },
+      "feasible_nonempty": 6,
+      "seed": 959405
+    },
+    {
+      "best_nonempty": {
+        "covered_priority": 7.0,
+        "total_energy_wh": 144.0,
+        "total_time_s": 176.66666666666666
+      },
+      "best_nonempty_pair": [
+        "t0",
+        "r0"
+      ],
+      "empty": {
+        "covered_priority": 7.0,
+        "total_energy_wh": 144.0,
+        "total_time_s": 176.66666666666666
+      },
+      "feasible_nonempty": 2,
+      "seed": 959406
+    },
+    {
+      "best_nonempty": {
+        "covered_priority": 7.0,
+        "total_energy_wh": 0.0,
+        "total_time_s": 102.0
+      },
+      "best_nonempty_pair": [
+        "t0",
+        "r1"
+      ],
+      "empty": {
+        "covered_priority": 7.0,
+        "total_energy_wh": 0.0,
+        "total_time_s": 102.0
+      },
+      "feasible_nonempty": 3,
+      "seed": 959407
+    },
+    {
+      "best_nonempty": {
+        "covered_priority": 13.0,
+        "total_energy_wh": 30.0,
+        "total_time_s": 122.66666666666666
+      },
+      "best_nonempty_pair": [
+        "t0",
+        "r1"
+      ],
+      "empty": {
+        "covered_priority": 13.0,
+        "total_energy_wh": 30.0,
+        "total_time_s": 122.66666666666666
+      },
+      "feasible_nonempty": 6,
+      "seed": 959408
+    },
+    {
+      "best_nonempty": {
+        "covered_priority": 9.0,
+        "total_energy_wh": 155.0,
+        "total_time_s": 202.5
+      },
+      "best_nonempty_pair": [
+        "t0",
+        "r0"
+      ],
+      "empty": {
+        "covered_priority": 9.0,
+        "total_energy_wh": 155.0,
+        "total_time_s": 202.5
+      },
+      "feasible_nonempty": 6,
+      "seed": 959409
+    },
+    {
+      "best_nonempty": {
+        "covered_priority": 12.0,
+        "total_energy_wh": 60.0,
+        "total_time_s": 155.0
+      },
+      "best_nonempty_pair": [
+        "t0",
+        "r1"
+      ],
+      "empty": {
+        "covered_priority": 12.0,
+        "total_energy_wh": 60.0,
+        "total_time_s": 155.0
+      },
+      "feasible_nonempty": 6,
+      "seed": 959410
+    },
+    {
+      "best_nonempty": {
+        "covered_priority": 10.0,
+        "total_energy_wh": 335.0,
+        "total_time_s": 262.0
+      },
+      "best_nonempty_pair": [
+        "t0",
+        "r1"
+      ],
+      "empty": {
+        "covered_priority": 10.0,
+        "total_energy_wh": 335.0,
+        "total_time_s": 262.0
+      },
+      "feasible_nonempty": 4,
+      "seed": 959411
+    },
+    {
+      "best_nonempty": null,
+      "best_nonempty_pair": null,
+      "empty": {
+        "covered_priority": 0,
+        "total_energy_wh": 120.0,
+        "total_time_s": 70.0
+      },
+      "feasible_nonempty": 0,
+      "seed": 959412
+    },
+    {
+      "best_nonempty": {
+        "covered_priority": 9.0,
+        "total_energy_wh": 128.0,
+        "total_time_s": 142.66666666666666
+      },
+      "best_nonempty_pair": [
+        "t0",
+        "r1"
+      ],
+      "empty": {
+        "covered_priority": 9.0,
+        "total_energy_wh": 128.0,
+        "total_time_s": 142.66666666666666
+      },
+      "feasible_nonempty": 4,
+      "seed": 959413
+    },
+    {
+      "best_nonempty": {
+        "covered_priority": 6.0,
+        "total_energy_wh": 88.0,
+        "total_time_s": 126.33333333333333
+      },
+      "best_nonempty_pair": [
+        "t1",
+        "r0"
+      ],
+      "empty": {
+        "covered_priority": 6.0,
+        "total_energy_wh": 88.0,
+        "total_time_s": 126.33333333333333
+      },
+      "feasible_nonempty": 4,
+      "seed": 959414
+    },
+    {
+      "best_nonempty": {
+        "covered_priority": 12.0,
+        "total_energy_wh": 86.0,
+        "total_time_s": 110.5
+      },
+      "best_nonempty_pair": [
+        "t0",
+        "r0"
+      ],
+      "empty": {
+        "covered_priority": 12.0,
+        "total_energy_wh": 86.0,
+        "total_time_s": 110.5
+      },
+      "feasible_nonempty": 4,
+      "seed": 959415
+    },
+    {
+      "best_nonempty": {
+        "covered_priority": 6.0,
+        "total_energy_wh": 130.0,
+        "total_time_s": 144.0
+      },
+      "best_nonempty_pair": [
+        "t0",
+        "r1"
+      ],
+      "empty": {
+        "covered_priority": 6.0,
+        "total_energy_wh": 170.0,
+        "total_time_s": 147.0
+      },
+      "feasible_nonempty": 4,
+      "seed": 959416
+    },
+    {
+      "best_nonempty": {
+        "covered_priority": 4.0,
+        "total_energy_wh": 118.0,
+        "total_time_s": 193.0
+      },
+      "best_nonempty_pair": [
+        "t0",
+        "r1"
+      ],
+      "empty": {
+        "covered_priority": 4.0,
+        "total_energy_wh": 118.0,
+        "total_time_s": 193.0
+      },
+      "feasible_nonempty": 3,
+      "seed": 959417
+    },
+    {
+      "best_nonempty": {
+        "covered_priority": 11.0,
+        "total_energy_wh": 44.0,
+        "total_time_s": 98.66666666666666
+      },
+      "best_nonempty_pair": [
+        "t0",
+        "r1"
+      ],
+      "empty": {
+        "covered_priority": 11.0,
+        "total_energy_wh": 44.0,
+        "total_time_s": 98.66666666666666
+      },
+      "feasible_nonempty": 6,
+      "seed": 959418
+    },
+    {
+      "best_nonempty": {
+        "covered_priority": 5.0,
+        "total_energy_wh": 130.0,
+        "total_time_s": 128.0
+      },
+      "best_nonempty_pair": [
+        "t0",
+        "r1"
+      ],
+      "empty": {
+        "covered_priority": 5.0,
+        "total_energy_wh": 212.0,
+        "total_time_s": 179.0
+      },
+      "feasible_nonempty": 2,
+      "seed": 959419
+    },
+    {
+      "best_nonempty": {
+        "covered_priority": 9.0,
+        "total_energy_wh": 99.0,
+        "total_time_s": 144.0
+      },
+      "best_nonempty_pair": [
+        "t0",
+        "r1"
+      ],
+      "empty": {
+        "covered_priority": 9.0,
+        "total_energy_wh": 99.0,
+        "total_time_s": 144.0
+      },
+      "feasible_nonempty": 6,
+      "seed": 959420
+    },
+    {
+      "best_nonempty": {
+        "covered_priority": 6.0,
+        "total_energy_wh": 216.0,
+        "total_time_s": 157.0
+      },
+      "best_nonempty_pair": [
+        "t1",
+        "r1"
+      ],
+      "empty": {
+        "covered_priority": 6.0,
+        "total_energy_wh": 216.0,
+        "total_time_s": 157.0
+      },
+      "feasible_nonempty": 4,
+      "seed": 959421
+    },
+    {
+      "best_nonempty": {
+        "covered_priority": 8.0,
+        "total_energy_wh": 60.0,
+        "total_time_s": 111.0
+      },
+      "best_nonempty_pair": [
+        "t0",
+        "r1"
+      ],
+      "empty": {
+        "covered_priority": 8.0,
+        "total_energy_wh": 120.0,
+        "total_time_s": 126.0
+      },
+      "feasible_nonempty": 4,
+      "seed": 959422
+    },
+    {
+      "best_nonempty": {
+        "covered_priority": 11.0,
+        "total_energy_wh": 92.0,
+        "total_time_s": 130.0
+      },
+      "best_nonempty_pair": [
+        "t0",
+        "r1"
+      ],
+      "empty": {
+        "covered_priority": 11.0,
+        "total_energy_wh": 92.0,
+        "total_time_s": 130.0
+      },
+      "feasible_nonempty": 6,
+      "seed": 959423
+    }
+  ],
+  "protocol_sha256": "3ec54865e02d0b539468f3d326f0083f04af35e126c789d41ada06572db49ce1",
+  "schema": "minescout.commitment-ablation/v1",
+  "summary": {
+    "bootstrap_95_percentile": [
+      0.0,
+      0.0
+    ],
+    "eligible": 22,
+    "infeasible": 2,
+    "losses": 0,
+    "paired_mean": 0.0,
+    "ties": 22,
+    "wins": 0
+  },
+  "synthetic_only": true
+}
