@@ -2,7 +2,9 @@
 
 MineScout compares finite-scenario inspection planning and matched commitment evidence. It is a research prototype for rehearsing underground post-blast aerial inspection missions on synthetic tunnel graphs. It compares a deterministic priority-greedy planner, a sequential auction, and a bounded finite-uncertainty recourse planner. It does not assess mine safety, validate an inspection plan, or control a robot.
 
-Source repository: [CAOS_MineScout](https://github.com/fsantibanezleal/CAOS_MineScout). The public web app has not been deployed.
+Source repository: [CAOS_MineScout](https://github.com/fsantibanezleal/CAOS_MineScout). Web release target: [MineScout](https://minescout.fasl-work.com/).
+
+Manuscript records: [technical report](https://doi.org/10.5281/zenodo.25692438) and [matched study](https://doi.org/10.5281/zenodo.25692441).
 
 ## Areas
 
@@ -16,7 +18,7 @@ Source repository: [CAOS_MineScout](https://github.com/fsantibanezleal/CAOS_Mine
 | Data | [`data/`](data/) | active | Synthetic tunnel requests and reproducible results. |
 | Contracts | [`docs/contracts/`](docs/contracts/) | active | Versioned mission, result, replay and API contracts. |
 | Documentation | [`docs/`](docs/) | active | Mission design, research protocols and evidence. |
-| Manuscripts | [`manuscripts/`](manuscripts/) | draft | LaTeX report and study with reserved identifiers awaiting independent review and publication. |
+| Manuscripts | [`manuscripts/`](manuscripts/) | draft | LaTeX report and study. Publication records are linked below. |
 | Tests and gates | [`tests/`](tests/) and [`scripts/`](scripts/) | active | Unit, schema, replay, frontend and product quality checks. |
 | Deploy | [`deploy/`](deploy/) | active | GitHub Pages deployment configuration; no release is live. |
 
