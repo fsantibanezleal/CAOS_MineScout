@@ -1,19 +1,13 @@
-# The staged precompute pipeline
+# Synthetic export pipeline
 
-`data-pipeline/pipeline/pipeline.py` orchestrates the **named stages** (frozen names/signatures, rework bodies):
+The CPU engine validates mission references and resource bounds before planning. The greedy policy processes tasks
+in priority order. The auction compares feasible marginal bids. The bounded recourse solver evaluates a common
+commitment over the declared uncertainty set.
 
-| Stage | Module | Does |
-|---|---|---|
-| preprocess | `stages/preprocess.py` | read raw → apply **CONTRACT 1** (validate + outlier policy) |
-| feature_extraction | `stages/feature_extraction.py` | validated params → feature rows |
-| train | `stages/train.py` | fit the model → `models/` (OFFLINE; skippable; EXAMPLE = numpy lstsq surrogate) |
-| infer | `stages/infer.py` | run the engine → trace (EXAMPLE = SIR) |
-| evaluate | `stages/evaluate.py` | held-out, leakage-safe metrics (R²/RMSE) |
-| export | `stages/export.py` | **CONTRACT 2**, compact artifact + manifest |
+The paired evaluator compares all policies on the same realized scenarios and computes a perfect-information oracle.
+The exporter writes requests, both baseline results, recourse results and paired evaluations for six authored missions.
+The digest index identifies the exact bytes of each document.
 
-Run: `python data-pipeline/run.py [all|<case_id>] [--seed N]` (or `scripts/precompute.{sh,ps1}`). It writes
-`data/derived/<case>/trace.json` + `data/derived/manifests/<case>.json` + `index.json`.
-
-To instantiate a real product: keep the stage names, replace the bodies, `infer`/`train` call the
-research-chosen SOTA engine (pinned in `data-pipeline/requirements.txt`, documented in
-[../frameworks/](../frameworks/)). No hand-rolled toy substitute for an engine the research prescribed.
+Run `python data-pipeline/bake_minescout.py --output <empty-directory>` to export. Run
+`python scripts/check_minescout_bake.py` to verify the committed tree. The website build emits these verified
+documents as static assets. The optional API reads only indexed documents.

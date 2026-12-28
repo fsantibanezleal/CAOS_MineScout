@@ -1,1 +1,3 @@
 .template-system-selection { margin: .25rem 0; color: var(--color-fg-subtle); font-size: .8rem; font-variant-numeric: tabular-nums; }
+.site-header a[aria-label="Personal site"], .site-header a[aria-label="Portfolio"],
+.site-header a[aria-label="Sitio personal"], .site-header a[aria-label="Portafolio"] { display: none; }

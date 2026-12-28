@@ -24,11 +24,16 @@ const Story = lazy(() => import('./pages/Story').then((module) => ({ default: mo
 const config: ShellConfig = {
   product: { name: product.name },
   routes: STANDARD_ROUTES,
-  links: { github: product.repo },
+  links: { github: product.repo, personal: '', portfolio: '' },
   version: __APP_VERSION__,
   build: __BUILD_ID__,
   license: { en: `${product.license} licence`, es: `Licencia ${product.license}` },
   visibility: product.visibility === 'private' ? 'private' : 'public',
+  footer: {
+    attribution: false,
+    provenance: { en: 'Authored synthetic mission graphs', es: 'Grafos sintéticos de misión' },
+    disclaimer: { en: 'Research rehearsal only. No mine safety clearance.', es: 'Solo ensayo de investigación. Sin autorización de seguridad minera.' },
+  },
   contain: true,
   immersiveRoutes: ['/story'],
   architecture,

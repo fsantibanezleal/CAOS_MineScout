@@ -6,7 +6,8 @@
 // - the shell's pre-paint script and the product name are written into index.html at build time.
 import react from '@vitejs/plugin-react';
 import { execSync } from 'node:child_process';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { defineConfig } from 'vitest/config';
 import { THEME_BOOT_SCRIPT } from '@fasl-work/caos-app-shell/keys';
 
@@ -26,6 +27,7 @@ const SHA = commit();
 
 export default defineConfig({
   base: process.env.VITE_BASE || '/',
+  cacheDir: process.env.CAOS_VITE_CACHE_DIR || undefined,
   plugins: [
     react(),
     {
@@ -39,10 +41,19 @@ export default defineConfig({
     {
       name: 'caos-build-json',
       apply: 'build',
-      // writeBundle, not closeBundle: closeBundle also runs when the build fails, and writing into a dist that was never
-      // created replaced the build's own error with an ENOENT on build.json
-      writeBundle() {
-        writeFileSync(new URL('frontend/dist/build.json', root), `${JSON.stringify({ version: VERSION, sha: SHA, built: new Date().toISOString() }, null, 2)}\n`);
+      // Emit the build identity and the verified, downloadable synthetic export.
+      generateBundle() {
+        this.emitFile({ type: 'asset', fileName: 'build.json',
+          source: JSON.stringify({ version: VERSION, sha: SHA, built: new Date().toISOString() }, null, 2) + '\n' });
+        const directory = new URL('data/derived/bake/', root);
+        const index = JSON.parse(readFileSync(new URL('index.json', directory), 'utf8')) as { files: Record<string, string> };
+        for (const [name, digest] of Object.entries(index.files)) {
+          if (!/^[a-z0-9-]+\/[a-z]+\.json$/.test(name)) throw new Error(`Invalid bake path: ${name}`);
+          const bytes = readFileSync(new URL(name, directory));
+          if (createHash('sha256').update(bytes).digest('hex') !== digest) throw new Error(`Bake digest mismatch: ${name}`);
+          this.emitFile({ type: 'asset', fileName: `data/bake/${name}`, source: bytes });
+        }
+        this.emitFile({ type: 'asset', fileName: 'data/bake/index.json', source: readFileSync(new URL('index.json', directory)) });
       },
     },
   ],
@@ -52,6 +63,8 @@ export default defineConfig({
   },
   resolve: { dedupe: ['react', 'react-dom', 'react-router'] },
   build: {
+    outDir: process.env.CAOS_BUILD_DIR || 'dist',
+    emptyOutDir: !process.env.CAOS_BUILD_DIR,
     rolldownOptions: {
       output: {
         codeSplitting: {

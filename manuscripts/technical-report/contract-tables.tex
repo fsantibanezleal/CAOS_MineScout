@@ -1,0 +1,425 @@
+\subsubsection*{minescout-paired-evaluation version 1.0.0}
+Table~\ref{tab:fields-minescout-paired-evaluation} lists the declared fields and structural constraints for this interface. Nested paths describe records within the enclosing document. Schema constraints supplement the producer's semantic checks and do not establish physical validity.
+The producer is \nolinkurl{data-pipeline/pipeline/minescout/evaluation.py}. The producer check is \nolinkurl{tests/contracts/test_baked_documents.py::test_baked_documents_conform_to_their_contracts} and the consumer check is \nolinkurl{tests/contracts/test_baked_documents.py::test_baked_documents_conform_to_their_contracts}. Missing data behavior is missing: paired comparison is unavailable until the synthetic bake is generated.
+\begingroup\setlength{\tabcolsep}{3pt}\begin{longtable}{p{0.39\textwidth}p{0.17\textwidth}p{0.37\textwidth}}
+\caption{Field names, types, units and declared constraints for the minescout-paired-evaluation interface in the versioned schema.}\label{tab:fields-minescout-paired-evaluation}\\
+\toprule Field path & Type and unit & Presence and limits \\ \midrule\endfirsthead
+\toprule Field path & Type and unit & Presence and limits \\ \midrule\endhead
+schema & string & required; const=minescout.\allowbreak{}paired-evaluation/\allowbreak{}v1 \\
+synthetic\_\allowbreak{}only & boolean & required; const=True \\
+oracle\_\allowbreak{}scope & string & required; const=perfect-information, all task orders, same route cost model \\
+superiority\_\allowbreak{}claim & null & required \\
+scenarios & array & required; minItems=1; maxItems=128 \\
+scenarios[\allowbreak{}]\allowbreak{}.\allowbreak{}scenario\_\allowbreak{}id & string & required; minLength=1 \\
+scenarios[\allowbreak{}]\allowbreak{}.\allowbreak{}oracle\_\allowbreak{}covered\_\allowbreak{}priority & number & required; minimum=0 \\
+scenarios[\allowbreak{}]\allowbreak{}.\allowbreak{}methods & object & required \\
+scenarios[\allowbreak{}]\allowbreak{}.\allowbreak{}methods.\allowbreak{}greedy & object & required \\
+scenarios[\allowbreak{}]\allowbreak{}.\allowbreak{}methods.\allowbreak{}greedy.\allowbreak{}covered\_\allowbreak{}priority & number (priority units) & required; minimum=0 \\
+scenarios[\allowbreak{}]\allowbreak{}.\allowbreak{}methods.\allowbreak{}greedy.\allowbreak{}total\_\allowbreak{}time\_\allowbreak{}s & number (s) & required; minimum=0 \\
+scenarios[\allowbreak{}]\allowbreak{}.\allowbreak{}methods.\allowbreak{}greedy.\allowbreak{}total\_\allowbreak{}energy\_\allowbreak{}wh & number (Wh) & required; minimum=0 \\
+scenarios[\allowbreak{}]\allowbreak{}.\allowbreak{}methods.\allowbreak{}auction & object & required \\
+scenarios[\allowbreak{}]\allowbreak{}.\allowbreak{}methods.\allowbreak{}auction.\allowbreak{}covered\_\allowbreak{}priority & number (priority units) & required; minimum=0 \\
+scenarios[\allowbreak{}]\allowbreak{}.\allowbreak{}methods.\allowbreak{}auction.\allowbreak{}total\_\allowbreak{}time\_\allowbreak{}s & number (s) & required; minimum=0 \\
+scenarios[\allowbreak{}]\allowbreak{}.\allowbreak{}methods.\allowbreak{}auction.\allowbreak{}total\_\allowbreak{}energy\_\allowbreak{}wh & number (Wh) & required; minimum=0 \\
+scenarios[\allowbreak{}]\allowbreak{}.\allowbreak{}methods.\allowbreak{}recourse & object & required \\
+scenarios[\allowbreak{}]\allowbreak{}.\allowbreak{}methods.\allowbreak{}recourse.\allowbreak{}covered\_\allowbreak{}priority & number (priority units) & required; minimum=0 \\
+scenarios[\allowbreak{}]\allowbreak{}.\allowbreak{}methods.\allowbreak{}recourse.\allowbreak{}total\_\allowbreak{}time\_\allowbreak{}s & number (s) & required; minimum=0 \\
+scenarios[\allowbreak{}]\allowbreak{}.\allowbreak{}methods.\allowbreak{}recourse.\allowbreak{}total\_\allowbreak{}energy\_\allowbreak{}wh & number (Wh) & required; minimum=0 \\
+\bottomrule\end{longtable}\endgroup
+
+\subsubsection*{minescout-bake-index version 1.0.0}
+Table~\ref{tab:fields-minescout-bake-index} lists the declared fields and structural constraints for this interface. Nested paths describe records within the enclosing document. Schema constraints supplement the producer's semantic checks and do not establish physical validity.
+The producer is \nolinkurl{data-pipeline/pipeline/minescout/bake.py}. The producer check is \nolinkurl{tests/unit/test_bake.py::test_bake_is_reproducible_and_refuses_overwrite} and the consumer check is \nolinkurl{tests/unit/test_bake.py::test_bake_is_reproducible_and_refuses_overwrite}. Missing data behavior is missing: export must be generated in an empty output directory.
+\begingroup\setlength{\tabcolsep}{3pt}\begin{longtable}{p{0.39\textwidth}p{0.17\textwidth}p{0.37\textwidth}}
+\caption{Field names, types, units and declared constraints for the minescout-bake-index interface in the versioned schema.}\label{tab:fields-minescout-bake-index}\\
+\toprule Field path & Type and unit & Presence and limits \\ \midrule\endfirsthead
+\toprule Field path & Type and unit & Presence and limits \\ \midrule\endhead
+schema & string & required; const=minescout.\allowbreak{}bake-index/\allowbreak{}v1 \\
+synthetic\_\allowbreak{}only & boolean & required; const=True \\
+files & object & required; minProperties=1 \\
+files.\allowbreak{}\{key\} & string & pattern=\textasciicircum{}[\allowbreak{}a-f0-9]\allowbreak{}\{64\}\$ \\
+\bottomrule\end{longtable}\endgroup
+
+\subsubsection*{minescout-world-request version 1.0.0}
+Table~\ref{tab:fields-minescout-world-request} lists the declared fields and structural constraints for this interface. Nested paths describe records within the enclosing document. Schema constraints supplement the producer's semantic checks and do not establish physical validity.
+The producer is \nolinkurl{data-pipeline/pipeline/minescout/world.py}. The producer check is \nolinkurl{tests/unit/test_world.py::test_world_transition_contract_and_replay} and the consumer check is \nolinkurl{tests/unit/test_world.py::test_world_rejects_closed_edges_and_duplicate_inspection}. Missing data behavior is missing: reject the request with a diagnostic and no result.
+\begingroup\setlength{\tabcolsep}{3pt}\begin{longtable}{p{0.39\textwidth}p{0.17\textwidth}p{0.37\textwidth}}
+\caption{Field names, types, units and declared constraints for the minescout-world-request interface in the versioned schema.}\label{tab:fields-minescout-world-request}\\
+\toprule Field path & Type and unit & Presence and limits \\ \midrule\endfirsthead
+\toprule Field path & Type and unit & Presence and limits \\ \midrule\endhead
+schema & string & required; const=minescout.\allowbreak{}world-request/\allowbreak{}v1 \\
+mission & object & required \\
+mission.\allowbreak{}schema & string & required; const=minescout.\allowbreak{}input/\allowbreak{}v2 \\
+mission.\allowbreak{}time\_\allowbreak{}limit\_\allowbreak{}s & number (s) & required; exclusiveMinimum=0 \\
+mission.\allowbreak{}nodes & array & required; maxItems=500 \\
+mission.\allowbreak{}nodes[\allowbreak{}]\allowbreak{}.\allowbreak{}id & string & required; minLength=1 \\
+mission.\allowbreak{}edges & array & required; maxItems=2000 \\
+mission.\allowbreak{}edges[\allowbreak{}]\allowbreak{}.\allowbreak{}id & string & required; minLength=1 \\
+mission.\allowbreak{}edges[\allowbreak{}]\allowbreak{}.\allowbreak{}from & string & required; minLength=1 \\
+mission.\allowbreak{}edges[\allowbreak{}]\allowbreak{}.\allowbreak{}to & string & required; minLength=1 \\
+mission.\allowbreak{}edges[\allowbreak{}]\allowbreak{}.\allowbreak{}length\_\allowbreak{}m & number (m) & required; minimum=0 \\
+mission.\allowbreak{}edges[\allowbreak{}]\allowbreak{}.\allowbreak{}hazard\_\allowbreak{}index & number (dimensionless) & required; minimum=0; maximum=1 \\
+mission.\allowbreak{}edges[\allowbreak{}]\allowbreak{}.\allowbreak{}closed & boolean & optional \\
+mission.\allowbreak{}robots & array & required; maxItems=20 \\
+mission.\allowbreak{}robots[\allowbreak{}]\allowbreak{}.\allowbreak{}id & string & required; minLength=1 \\
+mission.\allowbreak{}robots[\allowbreak{}]\allowbreak{}.\allowbreak{}node & string & required; minLength=1 \\
+mission.\allowbreak{}robots[\allowbreak{}]\allowbreak{}.\allowbreak{}speed\_\allowbreak{}mps & number (m/\allowbreak{}s) & required; exclusiveMinimum=0 \\
+mission.\allowbreak{}robots[\allowbreak{}]\allowbreak{}.\allowbreak{}battery\_\allowbreak{}wh & number (Wh) & required; minimum=0 \\
+mission.\allowbreak{}robots[\allowbreak{}]\allowbreak{}.\allowbreak{}reserve\_\allowbreak{}fraction & number (dimensionless) & required; minimum=0; maximum=1 \\
+mission.\allowbreak{}robots[\allowbreak{}]\allowbreak{}.\allowbreak{}wh\_\allowbreak{}per\_\allowbreak{}m & number (Wh/\allowbreak{}m) & required; minimum=0 \\
+mission.\allowbreak{}tasks & array & required; maxItems=200 \\
+mission.\allowbreak{}tasks[\allowbreak{}]\allowbreak{}.\allowbreak{}id & string & required; minLength=1 \\
+mission.\allowbreak{}tasks[\allowbreak{}]\allowbreak{}.\allowbreak{}node & string & required; minLength=1 \\
+mission.\allowbreak{}tasks[\allowbreak{}]\allowbreak{}.\allowbreak{}priority & number (priority units) & required; minimum=0 \\
+mission.\allowbreak{}tasks[\allowbreak{}]\allowbreak{}.\allowbreak{}duration\_\allowbreak{}s & number (s) & required; minimum=0 \\
+actions & array & required; maxItems=5000 \\
+actions[\allowbreak{}]\allowbreak{} [\allowbreak{}variant 1]\allowbreak{}.\allowbreak{}kind & string & required; const=observe\_\allowbreak{}closure \\
+actions[\allowbreak{}]\allowbreak{} [\allowbreak{}variant 1]\allowbreak{}.\allowbreak{}edge\_\allowbreak{}id & string & required; minLength=1 \\
+actions[\allowbreak{}]\allowbreak{} [\allowbreak{}variant 1]\allowbreak{}.\allowbreak{}closed & boolean & required \\
+actions[\allowbreak{}]\allowbreak{} [\allowbreak{}variant 2]\allowbreak{}.\allowbreak{}kind & string & required; const=move \\
+actions[\allowbreak{}]\allowbreak{} [\allowbreak{}variant 2]\allowbreak{}.\allowbreak{}robot\_\allowbreak{}id & string & required; minLength=1 \\
+actions[\allowbreak{}]\allowbreak{} [\allowbreak{}variant 2]\allowbreak{}.\allowbreak{}edge\_\allowbreak{}id & string & required; minLength=1 \\
+actions[\allowbreak{}]\allowbreak{} [\allowbreak{}variant 3]\allowbreak{}.\allowbreak{}kind & string & required; const=inspect \\
+actions[\allowbreak{}]\allowbreak{} [\allowbreak{}variant 3]\allowbreak{}.\allowbreak{}robot\_\allowbreak{}id & string & required; minLength=1 \\
+actions[\allowbreak{}]\allowbreak{} [\allowbreak{}variant 3]\allowbreak{}.\allowbreak{}task\_\allowbreak{}id & string & required; minLength=1 \\
+\bottomrule\end{longtable}\endgroup
+
+\subsubsection*{minescout-world-result version 1.0.0}
+Table~\ref{tab:fields-minescout-world-result} lists the declared fields and structural constraints for this interface. Nested paths describe records within the enclosing document. Schema constraints supplement the producer's semantic checks and do not establish physical validity.
+The producer is \nolinkurl{data-pipeline/pipeline/minescout/world.py}. The producer check is \nolinkurl{tests/unit/test_world.py::test_world_transition_contract_and_replay} and the consumer check is \nolinkurl{tests/unit/test_world.py::test_world_transition_contract_and_replay}. Missing data behavior is missing: invalid actions produce no result.
+\begingroup\setlength{\tabcolsep}{3pt}\begin{longtable}{p{0.39\textwidth}p{0.17\textwidth}p{0.37\textwidth}}
+\caption{Field names, types, units and declared constraints for the minescout-world-result interface in the versioned schema.}\label{tab:fields-minescout-world-result}\\
+\toprule Field path & Type and unit & Presence and limits \\ \midrule\endfirsthead
+\toprule Field path & Type and unit & Presence and limits \\ \midrule\endhead
+schema & string & required; const=minescout.\allowbreak{}world-result/\allowbreak{}v1 \\
+synthetic\_\allowbreak{}only & boolean & required; const=True \\
+safety\_\allowbreak{}clearance & null & required \\
+robots & object & required \\
+robots.\allowbreak{}\{key\} & object & map value \\
+robots.\allowbreak{}\{key\}.\allowbreak{}node & string & required; minLength=1 \\
+robots.\allowbreak{}\{key\}.\allowbreak{}elapsed\_\allowbreak{}s & number (s) & required; minimum=0 \\
+robots.\allowbreak{}\{key\}.\allowbreak{}energy\_\allowbreak{}wh & number (Wh) & required; minimum=0 \\
+completed\_\allowbreak{}task\_\allowbreak{}ids & array & required \\
+history & array & required; maxItems=5000 \\
+history[\allowbreak{}]\allowbreak{}.\allowbreak{}event\_\allowbreak{}index & integer & required; minimum=0 \\
+history[\allowbreak{}]\allowbreak{}.\allowbreak{}robots & object & required \\
+history[\allowbreak{}]\allowbreak{}.\allowbreak{}robots.\allowbreak{}\{key\} & object & map value \\
+history[\allowbreak{}]\allowbreak{}.\allowbreak{}robots.\allowbreak{}\{key\}.\allowbreak{}node & string & required; minLength=1 \\
+history[\allowbreak{}]\allowbreak{}.\allowbreak{}robots.\allowbreak{}\{key\}.\allowbreak{}elapsed\_\allowbreak{}s & number (s) & required; minimum=0 \\
+history[\allowbreak{}]\allowbreak{}.\allowbreak{}robots.\allowbreak{}\{key\}.\allowbreak{}energy\_\allowbreak{}wh & number (Wh) & required; minimum=0 \\
+history[\allowbreak{}]\allowbreak{}.\allowbreak{}completed\_\allowbreak{}task\_\allowbreak{}ids & array & required \\
+history[\allowbreak{}]\allowbreak{}.\allowbreak{}closed\_\allowbreak{}edge\_\allowbreak{}ids & array & required \\
+\bottomrule\end{longtable}\endgroup
+
+\subsubsection*{minescout-input version 2.0.0}
+Table~\ref{tab:fields-minescout-input} lists the declared fields and structural constraints for this interface. Nested paths describe records within the enclosing document. Schema constraints supplement the producer's semantic checks and do not establish physical validity.
+The producer is \nolinkurl{data-pipeline/pipeline/minescout/planner.py}. The producer check is \nolinkurl{tests/contracts/test_input_contract.py::test_valid_synthetic_input_conforms} and the consumer check is \nolinkurl{frontend/src/engine/planner.test.ts::matches_the_Python_CPU_planner_on_the_committed_synthetic_fixture}. Missing data behavior is missing: the synthetic scenario is absent; the CLI reports its path and exits without a result.
+\begingroup\setlength{\tabcolsep}{3pt}\begin{longtable}{p{0.39\textwidth}p{0.17\textwidth}p{0.37\textwidth}}
+\caption{Field names, types, units and declared constraints for the minescout-input interface in the versioned schema.}\label{tab:fields-minescout-input}\\
+\toprule Field path & Type and unit & Presence and limits \\ \midrule\endfirsthead
+\toprule Field path & Type and unit & Presence and limits \\ \midrule\endhead
+schema & string & required; const=minescout.\allowbreak{}input/\allowbreak{}v2 \\
+time\_\allowbreak{}limit\_\allowbreak{}s & number (s) & required; exclusiveMinimum=0 \\
+nodes & array & required; maxItems=500 \\
+nodes[\allowbreak{}]\allowbreak{}.\allowbreak{}id & string & required; minLength=1 \\
+edges & array & required; maxItems=2000 \\
+edges[\allowbreak{}]\allowbreak{}.\allowbreak{}id & string & required; minLength=1 \\
+edges[\allowbreak{}]\allowbreak{}.\allowbreak{}from & string & required; minLength=1 \\
+edges[\allowbreak{}]\allowbreak{}.\allowbreak{}to & string & required; minLength=1 \\
+edges[\allowbreak{}]\allowbreak{}.\allowbreak{}length\_\allowbreak{}m & number (m) & required; minimum=0 \\
+edges[\allowbreak{}]\allowbreak{}.\allowbreak{}hazard\_\allowbreak{}index & number (dimensionless) & required; minimum=0; maximum=1 \\
+edges[\allowbreak{}]\allowbreak{}.\allowbreak{}closed & boolean & optional \\
+robots & array & required; maxItems=20 \\
+robots[\allowbreak{}]\allowbreak{}.\allowbreak{}id & string & required; minLength=1 \\
+robots[\allowbreak{}]\allowbreak{}.\allowbreak{}node & string & required; minLength=1 \\
+robots[\allowbreak{}]\allowbreak{}.\allowbreak{}speed\_\allowbreak{}mps & number (m/\allowbreak{}s) & required; exclusiveMinimum=0 \\
+robots[\allowbreak{}]\allowbreak{}.\allowbreak{}battery\_\allowbreak{}wh & number (Wh) & required; minimum=0 \\
+robots[\allowbreak{}]\allowbreak{}.\allowbreak{}reserve\_\allowbreak{}fraction & number (dimensionless) & required; minimum=0; maximum=1 \\
+robots[\allowbreak{}]\allowbreak{}.\allowbreak{}wh\_\allowbreak{}per\_\allowbreak{}m & number (Wh/\allowbreak{}m) & required; minimum=0 \\
+tasks & array & required; maxItems=200 \\
+tasks[\allowbreak{}]\allowbreak{}.\allowbreak{}id & string & required; minLength=1 \\
+tasks[\allowbreak{}]\allowbreak{}.\allowbreak{}node & string & required; minLength=1 \\
+tasks[\allowbreak{}]\allowbreak{}.\allowbreak{}priority & number (priority units) & required; minimum=0 \\
+tasks[\allowbreak{}]\allowbreak{}.\allowbreak{}duration\_\allowbreak{}s & number (s) & required; minimum=0 \\
+\bottomrule\end{longtable}\endgroup
+
+\subsubsection*{minescout-result version 1.0.0}
+Table~\ref{tab:fields-minescout-result} lists the declared fields and structural constraints for this interface. Nested paths describe records within the enclosing document. Schema constraints supplement the producer's semantic checks and do not establish physical validity.
+The producer is \nolinkurl{data-pipeline/pipeline/minescout/planner.py}. The producer check is \nolinkurl{tests/contracts/test_minescout.py::test_committed_result_matches_schema} and the consumer check is \nolinkurl{frontend/src/engine/planner.test.ts::matches_the_Python_CPU_planner_on_the_committed_synthetic_fixture}. Missing data behavior is missing: the planner has not produced an output; the frontend computes its local synthetic result.
+\begingroup\setlength{\tabcolsep}{3pt}\begin{longtable}{p{0.39\textwidth}p{0.17\textwidth}p{0.37\textwidth}}
+\caption{Field names, types, units and declared constraints for the minescout-result interface in the versioned schema.}\label{tab:fields-minescout-result}\\
+\toprule Field path & Type and unit & Presence and limits \\ \midrule\endfirsthead
+\toprule Field path & Type and unit & Presence and limits \\ \midrule\endhead
+schema & string & required; const=minescout.\allowbreak{}result/\allowbreak{}v1 \\
+algorithm & string & required \\
+input\_\allowbreak{}sha256 & string & required; pattern=\textasciicircum{}[\allowbreak{}a-f0-9]\allowbreak{}\{64\}\$ \\
+seed & integer & required \\
+assignments & array & required \\
+assignments[\allowbreak{}]\allowbreak{}.\allowbreak{}robot\_\allowbreak{}id & string & required \\
+assignments[\allowbreak{}]\allowbreak{}.\allowbreak{}task\_\allowbreak{}ids & array & required \\
+assignments[\allowbreak{}]\allowbreak{}.\allowbreak{}edge\_\allowbreak{}ids & array & required \\
+assignments[\allowbreak{}]\allowbreak{}.\allowbreak{}estimated\_\allowbreak{}energy\_\allowbreak{}wh & number (Wh) & required; minimum=0 \\
+assignments[\allowbreak{}]\allowbreak{}.\allowbreak{}elapsed\_\allowbreak{}s & number (s) & required; minimum=0 \\
+unassigned\_\allowbreak{}task\_\allowbreak{}ids & array & required \\
+synthetic\_\allowbreak{}only & boolean & required; const=True \\
+safety\_\allowbreak{}clearance & null & required \\
+\bottomrule\end{longtable}\endgroup
+
+\subsubsection*{minescout-recourse-request version 1.0.0}
+Table~\ref{tab:fields-minescout-recourse-request} lists the declared fields and structural constraints for this interface. Nested paths describe records within the enclosing document. Schema constraints supplement the producer's semantic checks and do not establish physical validity.
+The producer is \nolinkurl{data-pipeline/pipeline/minescout/recourse.py}. The producer check is \nolinkurl{tests/contracts/test_recourse_contract.py::test_recourse_request_conforms_to_contract} and the consumer check is \nolinkurl{tests/unit/test_recourse.py::test_adversarial_recourse_result_matches_schema_and_is_deterministic}. Missing data behavior is missing: the finite synthetic uncertainty request is absent; the recourse CLI reports the path and produces no result.
+\begingroup\setlength{\tabcolsep}{3pt}\begin{longtable}{p{0.39\textwidth}p{0.17\textwidth}p{0.37\textwidth}}
+\caption{Field names, types, units and declared constraints for the minescout-recourse-request interface in the versioned schema.}\label{tab:fields-minescout-recourse-request}\\
+\toprule Field path & Type and unit & Presence and limits \\ \midrule\endfirsthead
+\toprule Field path & Type and unit & Presence and limits \\ \midrule\endhead
+schema & string & required; const=minescout.\allowbreak{}recourse-request/\allowbreak{}v1 \\
+mission & object & required \\
+mission.\allowbreak{}schema & string & required; const=minescout.\allowbreak{}input/\allowbreak{}v2 \\
+mission.\allowbreak{}time\_\allowbreak{}limit\_\allowbreak{}s & number (s) & required; exclusiveMinimum=0 \\
+mission.\allowbreak{}nodes & array & required; maxItems=500 \\
+mission.\allowbreak{}nodes[\allowbreak{}]\allowbreak{}.\allowbreak{}id & string & required; minLength=1 \\
+mission.\allowbreak{}edges & array & required; maxItems=2000 \\
+mission.\allowbreak{}edges[\allowbreak{}]\allowbreak{}.\allowbreak{}id & string & required; minLength=1 \\
+mission.\allowbreak{}edges[\allowbreak{}]\allowbreak{}.\allowbreak{}from & string & required; minLength=1 \\
+mission.\allowbreak{}edges[\allowbreak{}]\allowbreak{}.\allowbreak{}to & string & required; minLength=1 \\
+mission.\allowbreak{}edges[\allowbreak{}]\allowbreak{}.\allowbreak{}length\_\allowbreak{}m & number (m) & required; minimum=0 \\
+mission.\allowbreak{}edges[\allowbreak{}]\allowbreak{}.\allowbreak{}hazard\_\allowbreak{}index & number (dimensionless) & required; minimum=0; maximum=1 \\
+mission.\allowbreak{}edges[\allowbreak{}]\allowbreak{}.\allowbreak{}closed & boolean & optional \\
+mission.\allowbreak{}robots & array & required; maxItems=3 \\
+mission.\allowbreak{}robots[\allowbreak{}]\allowbreak{}.\allowbreak{}id & string & required; minLength=1 \\
+mission.\allowbreak{}robots[\allowbreak{}]\allowbreak{}.\allowbreak{}node & string & required; minLength=1 \\
+mission.\allowbreak{}robots[\allowbreak{}]\allowbreak{}.\allowbreak{}speed\_\allowbreak{}mps & number (m/\allowbreak{}s) & required; exclusiveMinimum=0 \\
+mission.\allowbreak{}robots[\allowbreak{}]\allowbreak{}.\allowbreak{}battery\_\allowbreak{}wh & number (Wh) & required; minimum=0 \\
+mission.\allowbreak{}robots[\allowbreak{}]\allowbreak{}.\allowbreak{}reserve\_\allowbreak{}fraction & number (dimensionless) & required; minimum=0; maximum=1 \\
+mission.\allowbreak{}robots[\allowbreak{}]\allowbreak{}.\allowbreak{}wh\_\allowbreak{}per\_\allowbreak{}m & number (Wh/\allowbreak{}m) & required; minimum=0 \\
+mission.\allowbreak{}tasks & array & required; maxItems=6 \\
+mission.\allowbreak{}tasks[\allowbreak{}]\allowbreak{}.\allowbreak{}id & string & required; minLength=1 \\
+mission.\allowbreak{}tasks[\allowbreak{}]\allowbreak{}.\allowbreak{}node & string & required; minLength=1 \\
+mission.\allowbreak{}tasks[\allowbreak{}]\allowbreak{}.\allowbreak{}priority & number (priority units) & required; minimum=0 \\
+mission.\allowbreak{}tasks[\allowbreak{}]\allowbreak{}.\allowbreak{}duration\_\allowbreak{}s & number (s) & required; minimum=0 \\
+uncertain\_\allowbreak{}edge\_\allowbreak{}ids & array & required; maxItems=8 \\
+battery\_\allowbreak{}scales & array & required; maxItems=4 \\
+uncertainty\_\allowbreak{}budget & integer & required; minimum=0; maximum=4 \\
+\bottomrule\end{longtable}\endgroup
+
+\subsubsection*{minescout-recourse-result version 2.0.0}
+Table~\ref{tab:fields-minescout-recourse-result} lists the declared fields and structural constraints for this interface. Nested paths describe records within the enclosing document. Schema constraints supplement the producer's semantic checks and do not establish physical validity.
+The producer is \nolinkurl{data-pipeline/pipeline/minescout/recourse.py}. The producer check is \nolinkurl{tests/unit/test_recourse.py::test_adversarial_recourse_result_matches_schema_and_is_deterministic} and the consumer check is \nolinkurl{frontend/src/engine/planner.test.ts::adversarial_Python_and_TypeScript_budgeted_recourse_agree_on_the_finite_uncertainty_set}. Missing data behavior is missing: the recourse method has not generated its result; the workbench can compute the finite synthetic fixture locally.
+\begingroup\setlength{\tabcolsep}{3pt}\begin{longtable}{p{0.39\textwidth}p{0.17\textwidth}p{0.37\textwidth}}
+\caption{Field names, types, units and declared constraints for the minescout-recourse-result interface in the versioned schema.}\label{tab:fields-minescout-recourse-result}\\
+\toprule Field path & Type and unit & Presence and limits \\ \midrule\endfirsthead
+\toprule Field path & Type and unit & Presence and limits \\ \midrule\endhead
+schema & string & required; const=minescout.\allowbreak{}recourse-result/\allowbreak{}v2 \\
+algorithm & string & required; const=budgeted-common-commitment-exact-recourse/\allowbreak{}v2 \\
+request\_\allowbreak{}sha256 & string & required; pattern=\textasciicircum{}[\allowbreak{}a-f0-9]\allowbreak{}\{64\}\$ \\
+uncertainty\_\allowbreak{}budget & integer & required; minimum=0; maximum=4 \\
+uncertainty\_\allowbreak{}scenarios & integer & required; minimum=1; maximum=128 \\
+protected\_\allowbreak{}commitment & variant & required \\
+protected\_\allowbreak{}commitment [\allowbreak{}variant 2]\allowbreak{}.\allowbreak{}task\_\allowbreak{}id & string & required \\
+protected\_\allowbreak{}commitment [\allowbreak{}variant 2]\allowbreak{}.\allowbreak{}robot\_\allowbreak{}id & string & required \\
+worst\_\allowbreak{}case & object & required \\
+worst\_\allowbreak{}case.\allowbreak{}covered\_\allowbreak{}priority & number (priority units) & required; minimum=0 \\
+worst\_\allowbreak{}case.\allowbreak{}uncovered\_\allowbreak{}priority & number (priority units) & required; minimum=0 \\
+worst\_\allowbreak{}case.\allowbreak{}total\_\allowbreak{}time\_\allowbreak{}s & number (s) & required; minimum=0 \\
+worst\_\allowbreak{}case.\allowbreak{}total\_\allowbreak{}energy\_\allowbreak{}wh & number (Wh) & required; minimum=0 \\
+scenario\_\allowbreak{}results & array & required; minItems=1; maxItems=128 \\
+scenario\_\allowbreak{}results[\allowbreak{}]\allowbreak{}.\allowbreak{}scenario\_\allowbreak{}id & string & required \\
+scenario\_\allowbreak{}results[\allowbreak{}]\allowbreak{}.\allowbreak{}closed\_\allowbreak{}edge\_\allowbreak{}ids & array & required \\
+scenario\_\allowbreak{}results[\allowbreak{}]\allowbreak{}.\allowbreak{}battery\_\allowbreak{}scale & number (dimensionless) & required; exclusiveMinimum=0; maximum=1 \\
+scenario\_\allowbreak{}results[\allowbreak{}]\allowbreak{}.\allowbreak{}assignments & array & required \\
+scenario\_\allowbreak{}results[\allowbreak{}]\allowbreak{}.\allowbreak{}assignments[\allowbreak{}]\allowbreak{}.\allowbreak{}robot\_\allowbreak{}id & string & required \\
+scenario\_\allowbreak{}results[\allowbreak{}]\allowbreak{}.\allowbreak{}assignments[\allowbreak{}]\allowbreak{}.\allowbreak{}task\_\allowbreak{}ids & array & required \\
+scenario\_\allowbreak{}results[\allowbreak{}]\allowbreak{}.\allowbreak{}assignments[\allowbreak{}]\allowbreak{}.\allowbreak{}edge\_\allowbreak{}ids & array & required \\
+scenario\_\allowbreak{}results[\allowbreak{}]\allowbreak{}.\allowbreak{}assignments[\allowbreak{}]\allowbreak{}.\allowbreak{}estimated\_\allowbreak{}energy\_\allowbreak{}wh & number (Wh) & required; minimum=0 \\
+scenario\_\allowbreak{}results[\allowbreak{}]\allowbreak{}.\allowbreak{}assignments[\allowbreak{}]\allowbreak{}.\allowbreak{}elapsed\_\allowbreak{}s & number (s) & required; minimum=0 \\
+scenario\_\allowbreak{}results[\allowbreak{}]\allowbreak{}.\allowbreak{}unassigned\_\allowbreak{}task\_\allowbreak{}ids & array & required \\
+scenario\_\allowbreak{}results[\allowbreak{}]\allowbreak{}.\allowbreak{}covered\_\allowbreak{}priority & number (priority units) & required; minimum=0 \\
+scenario\_\allowbreak{}results[\allowbreak{}]\allowbreak{}.\allowbreak{}total\_\allowbreak{}time\_\allowbreak{}s & number (s) & required; minimum=0 \\
+scenario\_\allowbreak{}results[\allowbreak{}]\allowbreak{}.\allowbreak{}total\_\allowbreak{}energy\_\allowbreak{}wh & number (Wh) & required; minimum=0 \\
+synthetic\_\allowbreak{}only & boolean & required; const=True \\
+safety\_\allowbreak{}clearance & null & required \\
+\bottomrule\end{longtable}\endgroup
+
+\subsubsection*{api version 2.0.0}
+Table~\ref{tab:fields-api} lists the declared fields and structural constraints for this interface. Nested paths describe records within the enclosing document. Schema constraints supplement the producer's semantic checks and do not establish physical validity.
+The producer is \nolinkurl{app/routers/content.py}. The producer check is \nolinkurl{tests/contracts/test_export_api.py::test_export_api_reads_only_indexed_documents} and the consumer check is \nolinkurl{tests/contracts/test_export_api.py::test_export_api_reports_unavailable_documents}. Missing data behavior is missing: unknown documents return 404 and unavailable indexed documents return 503.
+\begingroup\setlength{\tabcolsep}{3pt}\begin{longtable}{p{0.39\textwidth}p{0.17\textwidth}p{0.37\textwidth}}
+\caption{Field names, types, units and declared constraints for the api interface in the versioned schema.}\label{tab:fields-api}\\
+\toprule Field path & Type and unit & Presence and limits \\ \midrule\endfirsthead
+\toprule Field path & Type and unit & Presence and limits \\ \midrule\endhead
+GET /\allowbreak{}health & operation & responses 200 \\
+GET /\allowbreak{}api/\allowbreak{}bake & operation & responses 200, 503 \\
+GET /\allowbreak{}api/\allowbreak{}missions/\allowbreak{}\{mission\}/\allowbreak{}\{kind\} & operation & responses 200, 404, 503 \\
+BakeIndex.\allowbreak{}schema & string & required; const=minescout.\allowbreak{}bake-index/\allowbreak{}v1 \\
+BakeIndex.\allowbreak{}synthetic\_\allowbreak{}only & boolean & required; const=True \\
+BakeIndex.\allowbreak{}files & object & required; minProperties=1 \\
+BakeIndex.\allowbreak{}files.\allowbreak{}\{key\} & string & pattern=\textasciicircum{}[\allowbreak{}a-f0-9]\allowbreak{}\{64\}\$ \\
+MissionInput.\allowbreak{}schema & string & required; const=minescout.\allowbreak{}input/\allowbreak{}v2 \\
+MissionInput.\allowbreak{}time\_\allowbreak{}limit\_\allowbreak{}s & number (s) & required; exclusiveMinimum=0 \\
+MissionInput.\allowbreak{}nodes & array & required; maxItems=500 \\
+MissionInput.\allowbreak{}nodes[\allowbreak{}]\allowbreak{}.\allowbreak{}id & string & required; minLength=1 \\
+MissionInput.\allowbreak{}edges & array & required; maxItems=2000 \\
+MissionInput.\allowbreak{}edges[\allowbreak{}]\allowbreak{}.\allowbreak{}id & string & required; minLength=1 \\
+MissionInput.\allowbreak{}edges[\allowbreak{}]\allowbreak{}.\allowbreak{}from & string & required; minLength=1 \\
+MissionInput.\allowbreak{}edges[\allowbreak{}]\allowbreak{}.\allowbreak{}to & string & required; minLength=1 \\
+MissionInput.\allowbreak{}edges[\allowbreak{}]\allowbreak{}.\allowbreak{}length\_\allowbreak{}m & number (m) & required; minimum=0 \\
+MissionInput.\allowbreak{}edges[\allowbreak{}]\allowbreak{}.\allowbreak{}hazard\_\allowbreak{}index & number (dimensionless) & required; minimum=0; maximum=1 \\
+MissionInput.\allowbreak{}edges[\allowbreak{}]\allowbreak{}.\allowbreak{}closed & boolean & optional \\
+MissionInput.\allowbreak{}robots & array & required; maxItems=20 \\
+MissionInput.\allowbreak{}robots[\allowbreak{}]\allowbreak{}.\allowbreak{}id & string & required; minLength=1 \\
+MissionInput.\allowbreak{}robots[\allowbreak{}]\allowbreak{}.\allowbreak{}node & string & required; minLength=1 \\
+MissionInput.\allowbreak{}robots[\allowbreak{}]\allowbreak{}.\allowbreak{}speed\_\allowbreak{}mps & number (m/\allowbreak{}s) & required; exclusiveMinimum=0 \\
+MissionInput.\allowbreak{}robots[\allowbreak{}]\allowbreak{}.\allowbreak{}battery\_\allowbreak{}wh & number (Wh) & required; minimum=0 \\
+MissionInput.\allowbreak{}robots[\allowbreak{}]\allowbreak{}.\allowbreak{}reserve\_\allowbreak{}fraction & number (dimensionless) & required; minimum=0; maximum=1 \\
+MissionInput.\allowbreak{}robots[\allowbreak{}]\allowbreak{}.\allowbreak{}wh\_\allowbreak{}per\_\allowbreak{}m & number (Wh/\allowbreak{}m) & required; minimum=0 \\
+MissionInput.\allowbreak{}tasks & array & required; maxItems=200 \\
+MissionInput.\allowbreak{}tasks[\allowbreak{}]\allowbreak{}.\allowbreak{}id & string & required; minLength=1 \\
+MissionInput.\allowbreak{}tasks[\allowbreak{}]\allowbreak{}.\allowbreak{}node & string & required; minLength=1 \\
+MissionInput.\allowbreak{}tasks[\allowbreak{}]\allowbreak{}.\allowbreak{}priority & number (priority units) & required; minimum=0 \\
+MissionInput.\allowbreak{}tasks[\allowbreak{}]\allowbreak{}.\allowbreak{}duration\_\allowbreak{}s & number (s) & required; minimum=0 \\
+MissionResult.\allowbreak{}schema & string & required; const=minescout.\allowbreak{}result/\allowbreak{}v1 \\
+MissionResult.\allowbreak{}algorithm & string & required \\
+MissionResult.\allowbreak{}input\_\allowbreak{}sha256 & string & required; pattern=\textasciicircum{}[\allowbreak{}a-f0-9]\allowbreak{}\{64\}\$ \\
+MissionResult.\allowbreak{}seed & integer & required \\
+MissionResult.\allowbreak{}assignments & array & required \\
+MissionResult.\allowbreak{}assignments[\allowbreak{}]\allowbreak{}.\allowbreak{}robot\_\allowbreak{}id & string & required \\
+MissionResult.\allowbreak{}assignments[\allowbreak{}]\allowbreak{}.\allowbreak{}task\_\allowbreak{}ids & array & required \\
+MissionResult.\allowbreak{}assignments[\allowbreak{}]\allowbreak{}.\allowbreak{}edge\_\allowbreak{}ids & array & required \\
+MissionResult.\allowbreak{}assignments[\allowbreak{}]\allowbreak{}.\allowbreak{}estimated\_\allowbreak{}energy\_\allowbreak{}wh & number (Wh) & required; minimum=0 \\
+MissionResult.\allowbreak{}assignments[\allowbreak{}]\allowbreak{}.\allowbreak{}elapsed\_\allowbreak{}s & number (s) & required; minimum=0 \\
+MissionResult.\allowbreak{}unassigned\_\allowbreak{}task\_\allowbreak{}ids & array & required \\
+MissionResult.\allowbreak{}synthetic\_\allowbreak{}only & boolean & required; const=True \\
+MissionResult.\allowbreak{}safety\_\allowbreak{}clearance & null & required \\
+RecourseRequest.\allowbreak{}schema & string & required; const=minescout.\allowbreak{}recourse-request/\allowbreak{}v1 \\
+RecourseRequest.\allowbreak{}mission & object & required \\
+RecourseRequest.\allowbreak{}mission.\allowbreak{}schema & string & required; const=minescout.\allowbreak{}input/\allowbreak{}v2 \\
+RecourseRequest.\allowbreak{}mission.\allowbreak{}time\_\allowbreak{}limit\_\allowbreak{}s & number (s) & required; exclusiveMinimum=0 \\
+RecourseRequest.\allowbreak{}mission.\allowbreak{}nodes & array & required; maxItems=500 \\
+RecourseRequest.\allowbreak{}mission.\allowbreak{}nodes[\allowbreak{}]\allowbreak{}.\allowbreak{}id & string & required; minLength=1 \\
+RecourseRequest.\allowbreak{}mission.\allowbreak{}edges & array & required; maxItems=2000 \\
+RecourseRequest.\allowbreak{}mission.\allowbreak{}edges[\allowbreak{}]\allowbreak{}.\allowbreak{}id & string & required; minLength=1 \\
+RecourseRequest.\allowbreak{}mission.\allowbreak{}edges[\allowbreak{}]\allowbreak{}.\allowbreak{}from & string & required; minLength=1 \\
+RecourseRequest.\allowbreak{}mission.\allowbreak{}edges[\allowbreak{}]\allowbreak{}.\allowbreak{}to & string & required; minLength=1 \\
+RecourseRequest.\allowbreak{}mission.\allowbreak{}edges[\allowbreak{}]\allowbreak{}.\allowbreak{}length\_\allowbreak{}m & number (m) & required; minimum=0 \\
+RecourseRequest.\allowbreak{}mission.\allowbreak{}edges[\allowbreak{}]\allowbreak{}.\allowbreak{}hazard\_\allowbreak{}index & number (dimensionless) & required; minimum=0; maximum=1 \\
+RecourseRequest.\allowbreak{}mission.\allowbreak{}edges[\allowbreak{}]\allowbreak{}.\allowbreak{}closed & boolean & optional \\
+RecourseRequest.\allowbreak{}mission.\allowbreak{}robots & array & required; maxItems=3 \\
+RecourseRequest.\allowbreak{}mission.\allowbreak{}robots[\allowbreak{}]\allowbreak{}.\allowbreak{}id & string & required; minLength=1 \\
+RecourseRequest.\allowbreak{}mission.\allowbreak{}robots[\allowbreak{}]\allowbreak{}.\allowbreak{}node & string & required; minLength=1 \\
+RecourseRequest.\allowbreak{}mission.\allowbreak{}robots[\allowbreak{}]\allowbreak{}.\allowbreak{}speed\_\allowbreak{}mps & number (m/\allowbreak{}s) & required; exclusiveMinimum=0 \\
+RecourseRequest.\allowbreak{}mission.\allowbreak{}robots[\allowbreak{}]\allowbreak{}.\allowbreak{}battery\_\allowbreak{}wh & number (Wh) & required; minimum=0 \\
+RecourseRequest.\allowbreak{}mission.\allowbreak{}robots[\allowbreak{}]\allowbreak{}.\allowbreak{}reserve\_\allowbreak{}fraction & number (dimensionless) & required; minimum=0; maximum=1 \\
+RecourseRequest.\allowbreak{}mission.\allowbreak{}robots[\allowbreak{}]\allowbreak{}.\allowbreak{}wh\_\allowbreak{}per\_\allowbreak{}m & number (Wh/\allowbreak{}m) & required; minimum=0 \\
+RecourseRequest.\allowbreak{}mission.\allowbreak{}tasks & array & required; maxItems=6 \\
+RecourseRequest.\allowbreak{}mission.\allowbreak{}tasks[\allowbreak{}]\allowbreak{}.\allowbreak{}id & string & required; minLength=1 \\
+RecourseRequest.\allowbreak{}mission.\allowbreak{}tasks[\allowbreak{}]\allowbreak{}.\allowbreak{}node & string & required; minLength=1 \\
+RecourseRequest.\allowbreak{}mission.\allowbreak{}tasks[\allowbreak{}]\allowbreak{}.\allowbreak{}priority & number (priority units) & required; minimum=0 \\
+RecourseRequest.\allowbreak{}mission.\allowbreak{}tasks[\allowbreak{}]\allowbreak{}.\allowbreak{}duration\_\allowbreak{}s & number (s) & required; minimum=0 \\
+RecourseRequest.\allowbreak{}uncertain\_\allowbreak{}edge\_\allowbreak{}ids & array & required; maxItems=8 \\
+RecourseRequest.\allowbreak{}battery\_\allowbreak{}scales & array & required; maxItems=4 \\
+RecourseRequest.\allowbreak{}uncertainty\_\allowbreak{}budget & integer & required; minimum=0; maximum=4 \\
+RecourseResult.\allowbreak{}schema & string & required; const=minescout.\allowbreak{}recourse-result/\allowbreak{}v2 \\
+RecourseResult.\allowbreak{}algorithm & string & required; const=budgeted-common-commitment-exact-recourse/\allowbreak{}v2 \\
+RecourseResult.\allowbreak{}request\_\allowbreak{}sha256 & string & required; pattern=\textasciicircum{}[\allowbreak{}a-f0-9]\allowbreak{}\{64\}\$ \\
+RecourseResult.\allowbreak{}uncertainty\_\allowbreak{}budget & integer & required; minimum=0; maximum=4 \\
+RecourseResult.\allowbreak{}uncertainty\_\allowbreak{}scenarios & integer & required; minimum=1; maximum=128 \\
+RecourseResult.\allowbreak{}protected\_\allowbreak{}commitment & variant & required \\
+RecourseResult.\allowbreak{}protected\_\allowbreak{}commitment [\allowbreak{}variant 2]\allowbreak{}.\allowbreak{}task\_\allowbreak{}id & string & required \\
+RecourseResult.\allowbreak{}protected\_\allowbreak{}commitment [\allowbreak{}variant 2]\allowbreak{}.\allowbreak{}robot\_\allowbreak{}id & string & required \\
+RecourseResult.\allowbreak{}worst\_\allowbreak{}case & object & required \\
+RecourseResult.\allowbreak{}worst\_\allowbreak{}case.\allowbreak{}covered\_\allowbreak{}priority & number (priority units) & required; minimum=0 \\
+RecourseResult.\allowbreak{}worst\_\allowbreak{}case.\allowbreak{}uncovered\_\allowbreak{}priority & number (priority units) & required; minimum=0 \\
+RecourseResult.\allowbreak{}worst\_\allowbreak{}case.\allowbreak{}total\_\allowbreak{}time\_\allowbreak{}s & number (s) & required; minimum=0 \\
+RecourseResult.\allowbreak{}worst\_\allowbreak{}case.\allowbreak{}total\_\allowbreak{}energy\_\allowbreak{}wh & number (Wh) & required; minimum=0 \\
+RecourseResult.\allowbreak{}scenario\_\allowbreak{}results & array & required; minItems=1; maxItems=128 \\
+RecourseResult.\allowbreak{}scenario\_\allowbreak{}results[\allowbreak{}]\allowbreak{}.\allowbreak{}scenario\_\allowbreak{}id & string & required \\
+RecourseResult.\allowbreak{}scenario\_\allowbreak{}results[\allowbreak{}]\allowbreak{}.\allowbreak{}closed\_\allowbreak{}edge\_\allowbreak{}ids & array & required \\
+RecourseResult.\allowbreak{}scenario\_\allowbreak{}results[\allowbreak{}]\allowbreak{}.\allowbreak{}battery\_\allowbreak{}scale & number (dimensionless) & required; exclusiveMinimum=0; maximum=1 \\
+RecourseResult.\allowbreak{}scenario\_\allowbreak{}results[\allowbreak{}]\allowbreak{}.\allowbreak{}assignments & array & required \\
+RecourseResult.\allowbreak{}scenario\_\allowbreak{}results[\allowbreak{}]\allowbreak{}.\allowbreak{}assignments[\allowbreak{}]\allowbreak{}.\allowbreak{}robot\_\allowbreak{}id & string & required \\
+RecourseResult.\allowbreak{}scenario\_\allowbreak{}results[\allowbreak{}]\allowbreak{}.\allowbreak{}assignments[\allowbreak{}]\allowbreak{}.\allowbreak{}task\_\allowbreak{}ids & array & required \\
+RecourseResult.\allowbreak{}scenario\_\allowbreak{}results[\allowbreak{}]\allowbreak{}.\allowbreak{}assignments[\allowbreak{}]\allowbreak{}.\allowbreak{}edge\_\allowbreak{}ids & array & required \\
+RecourseResult.\allowbreak{}scenario\_\allowbreak{}results[\allowbreak{}]\allowbreak{}.\allowbreak{}assignments[\allowbreak{}]\allowbreak{}.\allowbreak{}estimated\_\allowbreak{}energy\_\allowbreak{}wh & number (Wh) & required; minimum=0 \\
+RecourseResult.\allowbreak{}scenario\_\allowbreak{}results[\allowbreak{}]\allowbreak{}.\allowbreak{}assignments[\allowbreak{}]\allowbreak{}.\allowbreak{}elapsed\_\allowbreak{}s & number (s) & required; minimum=0 \\
+RecourseResult.\allowbreak{}scenario\_\allowbreak{}results[\allowbreak{}]\allowbreak{}.\allowbreak{}unassigned\_\allowbreak{}task\_\allowbreak{}ids & array & required \\
+RecourseResult.\allowbreak{}scenario\_\allowbreak{}results[\allowbreak{}]\allowbreak{}.\allowbreak{}covered\_\allowbreak{}priority & number (priority units) & required; minimum=0 \\
+RecourseResult.\allowbreak{}scenario\_\allowbreak{}results[\allowbreak{}]\allowbreak{}.\allowbreak{}total\_\allowbreak{}time\_\allowbreak{}s & number (s) & required; minimum=0 \\
+RecourseResult.\allowbreak{}scenario\_\allowbreak{}results[\allowbreak{}]\allowbreak{}.\allowbreak{}total\_\allowbreak{}energy\_\allowbreak{}wh & number (Wh) & required; minimum=0 \\
+RecourseResult.\allowbreak{}synthetic\_\allowbreak{}only & boolean & required; const=True \\
+RecourseResult.\allowbreak{}safety\_\allowbreak{}clearance & null & required \\
+WorldRequest.\allowbreak{}schema & string & required; const=minescout.\allowbreak{}world-request/\allowbreak{}v1 \\
+WorldRequest.\allowbreak{}mission & object & required \\
+WorldRequest.\allowbreak{}mission.\allowbreak{}schema & string & required; const=minescout.\allowbreak{}input/\allowbreak{}v2 \\
+WorldRequest.\allowbreak{}mission.\allowbreak{}time\_\allowbreak{}limit\_\allowbreak{}s & number (s) & required; exclusiveMinimum=0 \\
+WorldRequest.\allowbreak{}mission.\allowbreak{}nodes & array & required; maxItems=500 \\
+WorldRequest.\allowbreak{}mission.\allowbreak{}nodes[\allowbreak{}]\allowbreak{}.\allowbreak{}id & string & required; minLength=1 \\
+WorldRequest.\allowbreak{}mission.\allowbreak{}edges & array & required; maxItems=2000 \\
+WorldRequest.\allowbreak{}mission.\allowbreak{}edges[\allowbreak{}]\allowbreak{}.\allowbreak{}id & string & required; minLength=1 \\
+WorldRequest.\allowbreak{}mission.\allowbreak{}edges[\allowbreak{}]\allowbreak{}.\allowbreak{}from & string & required; minLength=1 \\
+WorldRequest.\allowbreak{}mission.\allowbreak{}edges[\allowbreak{}]\allowbreak{}.\allowbreak{}to & string & required; minLength=1 \\
+WorldRequest.\allowbreak{}mission.\allowbreak{}edges[\allowbreak{}]\allowbreak{}.\allowbreak{}length\_\allowbreak{}m & number (m) & required; minimum=0 \\
+WorldRequest.\allowbreak{}mission.\allowbreak{}edges[\allowbreak{}]\allowbreak{}.\allowbreak{}hazard\_\allowbreak{}index & number (dimensionless) & required; minimum=0; maximum=1 \\
+WorldRequest.\allowbreak{}mission.\allowbreak{}edges[\allowbreak{}]\allowbreak{}.\allowbreak{}closed & boolean & optional \\
+WorldRequest.\allowbreak{}mission.\allowbreak{}robots & array & required; maxItems=20 \\
+WorldRequest.\allowbreak{}mission.\allowbreak{}robots[\allowbreak{}]\allowbreak{}.\allowbreak{}id & string & required; minLength=1 \\
+WorldRequest.\allowbreak{}mission.\allowbreak{}robots[\allowbreak{}]\allowbreak{}.\allowbreak{}node & string & required; minLength=1 \\
+WorldRequest.\allowbreak{}mission.\allowbreak{}robots[\allowbreak{}]\allowbreak{}.\allowbreak{}speed\_\allowbreak{}mps & number (m/\allowbreak{}s) & required; exclusiveMinimum=0 \\
+WorldRequest.\allowbreak{}mission.\allowbreak{}robots[\allowbreak{}]\allowbreak{}.\allowbreak{}battery\_\allowbreak{}wh & number (Wh) & required; minimum=0 \\
+WorldRequest.\allowbreak{}mission.\allowbreak{}robots[\allowbreak{}]\allowbreak{}.\allowbreak{}reserve\_\allowbreak{}fraction & number (dimensionless) & required; minimum=0; maximum=1 \\
+WorldRequest.\allowbreak{}mission.\allowbreak{}robots[\allowbreak{}]\allowbreak{}.\allowbreak{}wh\_\allowbreak{}per\_\allowbreak{}m & number (Wh/\allowbreak{}m) & required; minimum=0 \\
+WorldRequest.\allowbreak{}mission.\allowbreak{}tasks & array & required; maxItems=200 \\
+WorldRequest.\allowbreak{}mission.\allowbreak{}tasks[\allowbreak{}]\allowbreak{}.\allowbreak{}id & string & required; minLength=1 \\
+WorldRequest.\allowbreak{}mission.\allowbreak{}tasks[\allowbreak{}]\allowbreak{}.\allowbreak{}node & string & required; minLength=1 \\
+WorldRequest.\allowbreak{}mission.\allowbreak{}tasks[\allowbreak{}]\allowbreak{}.\allowbreak{}priority & number (priority units) & required; minimum=0 \\
+WorldRequest.\allowbreak{}mission.\allowbreak{}tasks[\allowbreak{}]\allowbreak{}.\allowbreak{}duration\_\allowbreak{}s & number (s) & required; minimum=0 \\
+WorldRequest.\allowbreak{}actions & array & required; maxItems=5000 \\
+WorldRequest.\allowbreak{}actions[\allowbreak{}]\allowbreak{} [\allowbreak{}variant 1]\allowbreak{}.\allowbreak{}kind & string & required; const=observe\_\allowbreak{}closure \\
+WorldRequest.\allowbreak{}actions[\allowbreak{}]\allowbreak{} [\allowbreak{}variant 1]\allowbreak{}.\allowbreak{}edge\_\allowbreak{}id & string & required; minLength=1 \\
+WorldRequest.\allowbreak{}actions[\allowbreak{}]\allowbreak{} [\allowbreak{}variant 1]\allowbreak{}.\allowbreak{}closed & boolean & required \\
+WorldRequest.\allowbreak{}actions[\allowbreak{}]\allowbreak{} [\allowbreak{}variant 2]\allowbreak{}.\allowbreak{}kind & string & required; const=move \\
+WorldRequest.\allowbreak{}actions[\allowbreak{}]\allowbreak{} [\allowbreak{}variant 2]\allowbreak{}.\allowbreak{}robot\_\allowbreak{}id & string & required; minLength=1 \\
+WorldRequest.\allowbreak{}actions[\allowbreak{}]\allowbreak{} [\allowbreak{}variant 2]\allowbreak{}.\allowbreak{}edge\_\allowbreak{}id & string & required; minLength=1 \\
+WorldRequest.\allowbreak{}actions[\allowbreak{}]\allowbreak{} [\allowbreak{}variant 3]\allowbreak{}.\allowbreak{}kind & string & required; const=inspect \\
+WorldRequest.\allowbreak{}actions[\allowbreak{}]\allowbreak{} [\allowbreak{}variant 3]\allowbreak{}.\allowbreak{}robot\_\allowbreak{}id & string & required; minLength=1 \\
+WorldRequest.\allowbreak{}actions[\allowbreak{}]\allowbreak{} [\allowbreak{}variant 3]\allowbreak{}.\allowbreak{}task\_\allowbreak{}id & string & required; minLength=1 \\
+WorldResult.\allowbreak{}schema & string & required; const=minescout.\allowbreak{}world-result/\allowbreak{}v1 \\
+WorldResult.\allowbreak{}synthetic\_\allowbreak{}only & boolean & required; const=True \\
+WorldResult.\allowbreak{}safety\_\allowbreak{}clearance & null & required \\
+WorldResult.\allowbreak{}robots & object & required \\
+WorldResult.\allowbreak{}robots.\allowbreak{}\{key\} & object & map value \\
+WorldResult.\allowbreak{}robots.\allowbreak{}\{key\}.\allowbreak{}node & string & required; minLength=1 \\
+WorldResult.\allowbreak{}robots.\allowbreak{}\{key\}.\allowbreak{}elapsed\_\allowbreak{}s & number (s) & required; minimum=0 \\
+WorldResult.\allowbreak{}robots.\allowbreak{}\{key\}.\allowbreak{}energy\_\allowbreak{}wh & number (Wh) & required; minimum=0 \\
+WorldResult.\allowbreak{}completed\_\allowbreak{}task\_\allowbreak{}ids & array & required \\
+WorldResult.\allowbreak{}history & array & required; maxItems=5000 \\
+WorldResult.\allowbreak{}history[\allowbreak{}]\allowbreak{}.\allowbreak{}event\_\allowbreak{}index & integer & required; minimum=0 \\
+WorldResult.\allowbreak{}history[\allowbreak{}]\allowbreak{}.\allowbreak{}robots & object & required \\
+WorldResult.\allowbreak{}history[\allowbreak{}]\allowbreak{}.\allowbreak{}robots.\allowbreak{}\{key\} & object & map value \\
+WorldResult.\allowbreak{}history[\allowbreak{}]\allowbreak{}.\allowbreak{}robots.\allowbreak{}\{key\}.\allowbreak{}node & string & required; minLength=1 \\
+WorldResult.\allowbreak{}history[\allowbreak{}]\allowbreak{}.\allowbreak{}robots.\allowbreak{}\{key\}.\allowbreak{}elapsed\_\allowbreak{}s & number (s) & required; minimum=0 \\
+WorldResult.\allowbreak{}history[\allowbreak{}]\allowbreak{}.\allowbreak{}robots.\allowbreak{}\{key\}.\allowbreak{}energy\_\allowbreak{}wh & number (Wh) & required; minimum=0 \\
+WorldResult.\allowbreak{}history[\allowbreak{}]\allowbreak{}.\allowbreak{}completed\_\allowbreak{}task\_\allowbreak{}ids & array & required \\
+WorldResult.\allowbreak{}history[\allowbreak{}]\allowbreak{}.\allowbreak{}closed\_\allowbreak{}edge\_\allowbreak{}ids & array & required \\
+PairedEvaluation.\allowbreak{}schema & string & required; const=minescout.\allowbreak{}paired-evaluation/\allowbreak{}v1 \\
+PairedEvaluation.\allowbreak{}synthetic\_\allowbreak{}only & boolean & required; const=True \\
+PairedEvaluation.\allowbreak{}oracle\_\allowbreak{}scope & string & required; const=perfect-information, all task orders, same route cost model \\
+PairedEvaluation.\allowbreak{}superiority\_\allowbreak{}claim & null & required \\
+PairedEvaluation.\allowbreak{}scenarios & array & required; minItems=1; maxItems=128 \\
+PairedEvaluation.\allowbreak{}scenarios[\allowbreak{}]\allowbreak{}.\allowbreak{}scenario\_\allowbreak{}id & string & required; minLength=1 \\
+PairedEvaluation.\allowbreak{}scenarios[\allowbreak{}]\allowbreak{}.\allowbreak{}oracle\_\allowbreak{}covered\_\allowbreak{}priority & number & required; minimum=0 \\
+PairedEvaluation.\allowbreak{}scenarios[\allowbreak{}]\allowbreak{}.\allowbreak{}methods & object & required \\
+PairedEvaluation.\allowbreak{}scenarios[\allowbreak{}]\allowbreak{}.\allowbreak{}methods.\allowbreak{}greedy & object & required \\
+PairedEvaluation.\allowbreak{}scenarios[\allowbreak{}]\allowbreak{}.\allowbreak{}methods.\allowbreak{}greedy.\allowbreak{}covered\_\allowbreak{}priority & number (priority units) & required; minimum=0 \\
+PairedEvaluation.\allowbreak{}scenarios[\allowbreak{}]\allowbreak{}.\allowbreak{}methods.\allowbreak{}greedy.\allowbreak{}total\_\allowbreak{}time\_\allowbreak{}s & number (s) & required; minimum=0 \\
+PairedEvaluation.\allowbreak{}scenarios[\allowbreak{}]\allowbreak{}.\allowbreak{}methods.\allowbreak{}greedy.\allowbreak{}total\_\allowbreak{}energy\_\allowbreak{}wh & number (Wh) & required; minimum=0 \\
+PairedEvaluation.\allowbreak{}scenarios[\allowbreak{}]\allowbreak{}.\allowbreak{}methods.\allowbreak{}auction & object & required \\
+PairedEvaluation.\allowbreak{}scenarios[\allowbreak{}]\allowbreak{}.\allowbreak{}methods.\allowbreak{}auction.\allowbreak{}covered\_\allowbreak{}priority & number (priority units) & required; minimum=0 \\
+PairedEvaluation.\allowbreak{}scenarios[\allowbreak{}]\allowbreak{}.\allowbreak{}methods.\allowbreak{}auction.\allowbreak{}total\_\allowbreak{}time\_\allowbreak{}s & number (s) & required; minimum=0 \\
+PairedEvaluation.\allowbreak{}scenarios[\allowbreak{}]\allowbreak{}.\allowbreak{}methods.\allowbreak{}auction.\allowbreak{}total\_\allowbreak{}energy\_\allowbreak{}wh & number (Wh) & required; minimum=0 \\
+PairedEvaluation.\allowbreak{}scenarios[\allowbreak{}]\allowbreak{}.\allowbreak{}methods.\allowbreak{}recourse & object & required \\
+PairedEvaluation.\allowbreak{}scenarios[\allowbreak{}]\allowbreak{}.\allowbreak{}methods.\allowbreak{}recourse.\allowbreak{}covered\_\allowbreak{}priority & number (priority units) & required; minimum=0 \\
+PairedEvaluation.\allowbreak{}scenarios[\allowbreak{}]\allowbreak{}.\allowbreak{}methods.\allowbreak{}recourse.\allowbreak{}total\_\allowbreak{}time\_\allowbreak{}s & number (s) & required; minimum=0 \\
+PairedEvaluation.\allowbreak{}scenarios[\allowbreak{}]\allowbreak{}.\allowbreak{}methods.\allowbreak{}recourse.\allowbreak{}total\_\allowbreak{}energy\_\allowbreak{}wh & number (Wh) & required; minimum=0 \\
+Health.\allowbreak{}status & string & required; const=ok \\
+Error.\allowbreak{}detail & string & required \\
+\bottomrule\end{longtable}\endgroup

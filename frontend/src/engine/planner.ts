@@ -37,7 +37,7 @@ export function validateInput(input: Input): void {
   }
 }
 
-function shortest(edges: Edge[], start: string, goal: string): { path: Edge[]; length: number; weightedLength: number } | null {
+export function shortest(edges: Edge[], start: string, goal: string): { path: Edge[]; length: number; weightedLength: number } | null {
   const dist = new Map<string, number>([[start, 0]]);
   const prev = new Map<string, { node: string; edge: Edge }>();
   const queue: [number, string][] = [[0, start]];

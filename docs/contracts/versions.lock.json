@@ -1,38 +1,23 @@
 {
-  "params-record": {
+  "minescout-paired-evaluation": {
     "version": "1.0.0",
-    "schema": "docs/contracts/schemas/params-record.schema.json",
-    "sha256": "9bb67b0438a99919879390e60ed4c4fa5622d954b671b4fe65d0c84fa58c08d7"
+    "schema": "docs/contracts/schemas/minescout-paired-evaluation.schema.json",
+    "sha256": "a0e08e510f35415b06dc61de244a4151255142205c4278e8dc68c9fd14ac0e0b"
   },
-  "case-index": {
-    "version": "2.0.0",
-    "schema": "docs/contracts/schemas/case-index.schema.json",
-    "sha256": "251a03c8b3443fbca43d836f6c3a317612bc0024cae17bd2eb0115ad8474e1b4"
-  },
-  "case-manifest": {
-    "version": "4.0.0",
-    "schema": "docs/contracts/schemas/case-manifest.schema.json",
-    "sha256": "ee989d8e0168baadeea2ee8b4636217456cd295a8c9934319cccc7de6698d257"
-  },
-  "trace": {
+  "minescout-bake-index": {
     "version": "1.0.0",
-    "schema": "docs/contracts/schemas/trace.schema.json",
-    "sha256": "289a6a33872155448b1c8b41d39d26606e828f90f7d7b8447d8614d49b26202d"
+    "schema": "docs/contracts/schemas/minescout-bake-index.schema.json",
+    "sha256": "3b016e5eb89289d31145aaae3244a23df3d91e3da494c6852f5bcaf55fe0d2ba"
   },
-  "surrogate-model": {
+  "minescout-world-request": {
     "version": "1.0.0",
-    "schema": "docs/contracts/schemas/surrogate-model.schema.json",
-    "sha256": "8c4389be72823246f840283ceb2a2d1ee0527d30b089559a11dc052ed75eb814"
+    "schema": "docs/contracts/schemas/minescout-world-request.schema.json",
+    "sha256": "62358f2b4989dda3560a3cf987c16c61e070ef2543eeceb379f340e03abc439c"
   },
-  "readiness": {
+  "minescout-world-result": {
     "version": "1.0.0",
-    "schema": "docs/contracts/schemas/readiness.schema.json",
-    "sha256": "de86ae161c0f333c11b95884ef07fd3e7f59b54f74d513cb823a093889f76d5a"
-  },
-  "api": {
-    "version": "1.0.0",
-    "schema": "docs/contracts/api.openapi.json",
-    "sha256": "46a68a0faf5256d3e39e51316f645ce1593c6f2da77c76b2188d05cdb21b14e5"
+    "schema": "docs/contracts/schemas/minescout-world-result.schema.json",
+    "sha256": "a65e26e50815c630526c90ccc139bde2e200e07fbd70486ca5583f63b03c7d6a"
   },
   "minescout-input": {
     "version": "2.0.0",
@@ -50,8 +35,13 @@
     "sha256": "a1014bbdae74fcdb98e21d03fbbd0b14a0718a9bfdfe9619aa71b7a351929541"
   },
   "minescout-recourse-result": {
-    "version": "1.0.0",
+    "version": "2.0.0",
     "schema": "docs/contracts/schemas/minescout-recourse-result.schema.json",
-    "sha256": "e60e6fd44ffd22ac2d1a37d2407f36b9112dd03005b2a6de4cb2505dc928e5d3"
+    "sha256": "4f8609c533688ce426be78b5379f02e7ad01a00ba660ce3d328cb7128a64dd4a"
+  },
+  "api": {
+    "version": "2.0.0",
+    "schema": "docs/contracts/api.openapi.json",
+    "sha256": "7297a15befdbffa180072d08ef407c0f80075ce937070cecc62edcd0742b5f3f"
   }
 }

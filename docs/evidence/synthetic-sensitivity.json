@@ -1,0 +1,847 @@
+{
+  "missions": [
+    {
+      "outcomes": [
+        {
+          "budget": 0,
+          "scenarios": 1,
+          "worst_case": {
+            "covered_priority": 6.0,
+            "total_energy_wh": 90.0,
+            "total_time_s": 150.66666666666666,
+            "uncovered_priority": 0.0
+          }
+        },
+        {
+          "budget": 1,
+          "scenarios": 4,
+          "worst_case": {
+            "covered_priority": 6.0,
+            "total_energy_wh": 90.0,
+            "total_time_s": 150.66666666666666,
+            "uncovered_priority": 0.0
+          }
+        },
+        {
+          "budget": 2,
+          "scenarios": 7,
+          "worst_case": {
+            "covered_priority": 6.0,
+            "total_energy_wh": 90.0,
+            "total_time_s": 150.66666666666666,
+            "uncovered_priority": 0.0
+          }
+        }
+      ],
+      "seed": 949400
+    },
+    {
+      "outcomes": [
+        {
+          "budget": 0,
+          "scenarios": 1,
+          "worst_case": {
+            "covered_priority": 11.0,
+            "total_energy_wh": 102.0,
+            "total_time_s": 108.5,
+            "uncovered_priority": 0.0
+          }
+        },
+        {
+          "budget": 1,
+          "scenarios": 4,
+          "worst_case": {
+            "covered_priority": 11.0,
+            "total_energy_wh": 104.0,
+            "total_time_s": 109.16666666666666,
+            "uncovered_priority": 0.0
+          }
+        },
+        {
+          "budget": 2,
+          "scenarios": 7,
+          "worst_case": {
+            "covered_priority": 6.0,
+            "total_energy_wh": 104.0,
+            "total_time_s": 109.16666666666666,
+            "uncovered_priority": 5.0
+          }
+        }
+      ],
+      "seed": 949401
+    },
+    {
+      "outcomes": [
+        {
+          "budget": 0,
+          "scenarios": 1,
+          "worst_case": {
+            "covered_priority": 10.0,
+            "total_energy_wh": 28.0,
+            "total_time_s": 99.0,
+            "uncovered_priority": 0.0
+          }
+        },
+        {
+          "budget": 1,
+          "scenarios": 4,
+          "worst_case": {
+            "covered_priority": 10.0,
+            "total_energy_wh": 28.0,
+            "total_time_s": 99.0,
+            "uncovered_priority": 0.0
+          }
+        },
+        {
+          "budget": 2,
+          "scenarios": 7,
+          "worst_case": {
+            "covered_priority": 10.0,
+            "total_energy_wh": 28.0,
+            "total_time_s": 99.0,
+            "uncovered_priority": 0.0
+          }
+        }
+      ],
+      "seed": 949402
+    },
+    {
+      "outcomes": [
+        {
+          "budget": 0,
+          "scenarios": 1,
+          "worst_case": {
+            "covered_priority": 12.0,
+            "total_energy_wh": 0.0,
+            "total_time_s": 84.0,
+            "uncovered_priority": 0.0
+          }
+        },
+        {
+          "budget": 1,
+          "scenarios": 4,
+          "worst_case": {
+            "covered_priority": 12.0,
+            "total_energy_wh": 0.0,
+            "total_time_s": 84.0,
+            "uncovered_priority": 0.0
+          }
+        },
+        {
+          "budget": 2,
+          "scenarios": 7,
+          "worst_case": {
+            "covered_priority": 12.0,
+            "total_energy_wh": 0.0,
+            "total_time_s": 84.0,
+            "uncovered_priority": 0.0
+          }
+        }
+      ],
+      "seed": 949403
+    },
+    {
+      "outcomes": [
+        {
+          "budget": 0,
+          "scenarios": 1,
+          "worst_case": {
+            "covered_priority": 12.0,
+            "total_energy_wh": 36.0,
+            "total_time_s": 159.0,
+            "uncovered_priority": 0.0
+          }
+        },
+        {
+          "budget": 1,
+          "scenarios": 4,
+          "worst_case": {
+            "covered_priority": 12.0,
+            "total_energy_wh": 36.0,
+            "total_time_s": 159.0,
+            "uncovered_priority": 0.0
+          }
+        },
+        {
+          "budget": 2,
+          "scenarios": 7,
+          "worst_case": {
+            "covered_priority": 12.0,
+            "total_energy_wh": 36.0,
+            "total_time_s": 159.0,
+            "uncovered_priority": 0.0
+          }
+        }
+      ],
+      "seed": 949404
+    },
+    {
+      "outcomes": [
+        {
+          "budget": 0,
+          "scenarios": 1,
+          "worst_case": {
+            "covered_priority": 6.0,
+            "total_energy_wh": 52.0,
+            "total_time_s": 106.0,
+            "uncovered_priority": 1.0
+          }
+        },
+        {
+          "budget": 1,
+          "scenarios": 4,
+          "worst_case": {
+            "covered_priority": 6.0,
+            "total_energy_wh": 52.0,
+            "total_time_s": 106.0,
+            "uncovered_priority": 1.0
+          }
+        },
+        {
+          "budget": 2,
+          "scenarios": 7,
+          "worst_case": {
+            "covered_priority": 6.0,
+            "total_energy_wh": 52.0,
+            "total_time_s": 106.0,
+            "uncovered_priority": 1.0
+          }
+        }
+      ],
+      "seed": 949405
+    },
+    {
+      "outcomes": [
+        {
+          "budget": 0,
+          "scenarios": 1,
+          "worst_case": {
+            "covered_priority": 7.0,
+            "total_energy_wh": 78.0,
+            "total_time_s": 121.0,
+            "uncovered_priority": 0.0
+          }
+        },
+        {
+          "budget": 1,
+          "scenarios": 4,
+          "worst_case": {
+            "covered_priority": 3.0,
+            "total_energy_wh": 78.0,
+            "total_time_s": 121.0,
+            "uncovered_priority": 4.0
+          }
+        },
+        {
+          "budget": 2,
+          "scenarios": 7,
+          "worst_case": {
+            "covered_priority": 3.0,
+            "total_energy_wh": 78.0,
+            "total_time_s": 121.0,
+            "uncovered_priority": 4.0
+          }
+        }
+      ],
+      "seed": 949406
+    },
+    {
+      "outcomes": [
+        {
+          "budget": 0,
+          "scenarios": 1,
+          "worst_case": {
+            "covered_priority": 9.0,
+            "total_energy_wh": 50.0,
+            "total_time_s": 110.66666666666667,
+            "uncovered_priority": 0.0
+          }
+        },
+        {
+          "budget": 1,
+          "scenarios": 4,
+          "worst_case": {
+            "covered_priority": 9.0,
+            "total_energy_wh": 50.0,
+            "total_time_s": 110.66666666666667,
+            "uncovered_priority": 0.0
+          }
+        },
+        {
+          "budget": 2,
+          "scenarios": 7,
+          "worst_case": {
+            "covered_priority": 9.0,
+            "total_energy_wh": 50.0,
+            "total_time_s": 110.66666666666667,
+            "uncovered_priority": 0.0
+          }
+        }
+      ],
+      "seed": 949407
+    },
+    {
+      "outcomes": [
+        {
+          "budget": 0,
+          "scenarios": 1,
+          "worst_case": {
+            "covered_priority": 10.0,
+            "total_energy_wh": 162.0,
+            "total_time_s": 155.33333333333334,
+            "uncovered_priority": 0.0
+          }
+        },
+        {
+          "budget": 1,
+          "scenarios": 4,
+          "worst_case": {
+            "covered_priority": 9.0,
+            "total_energy_wh": 162.0,
+            "total_time_s": 155.33333333333334,
+            "uncovered_priority": 1.0
+          }
+        },
+        {
+          "budget": 2,
+          "scenarios": 7,
+          "worst_case": {
+            "covered_priority": 9.0,
+            "total_energy_wh": 162.0,
+            "total_time_s": 155.33333333333334,
+            "uncovered_priority": 1.0
+          }
+        }
+      ],
+      "seed": 949408
+    },
+    {
+      "outcomes": [
+        {
+          "budget": 0,
+          "scenarios": 1,
+          "worst_case": {
+            "covered_priority": 7.0,
+            "total_energy_wh": 66.0,
+            "total_time_s": 106.0,
+            "uncovered_priority": 0.0
+          }
+        },
+        {
+          "budget": 1,
+          "scenarios": 4,
+          "worst_case": {
+            "covered_priority": 7.0,
+            "total_energy_wh": 66.0,
+            "total_time_s": 106.0,
+            "uncovered_priority": 0.0
+          }
+        },
+        {
+          "budget": 2,
+          "scenarios": 7,
+          "worst_case": {
+            "covered_priority": 7.0,
+            "total_energy_wh": 66.0,
+            "total_time_s": 106.0,
+            "uncovered_priority": 0.0
+          }
+        }
+      ],
+      "seed": 949409
+    },
+    {
+      "outcomes": [
+        {
+          "budget": 0,
+          "scenarios": 1,
+          "worst_case": {
+            "covered_priority": 8.0,
+            "total_energy_wh": 132.0,
+            "total_time_s": 133.33333333333331,
+            "uncovered_priority": 0.0
+          }
+        },
+        {
+          "budget": 1,
+          "scenarios": 4,
+          "worst_case": {
+            "covered_priority": 8.0,
+            "total_energy_wh": 132.0,
+            "total_time_s": 133.33333333333331,
+            "uncovered_priority": 0.0
+          }
+        },
+        {
+          "budget": 2,
+          "scenarios": 7,
+          "worst_case": {
+            "covered_priority": 3.0,
+            "total_energy_wh": 132.0,
+            "total_time_s": 133.33333333333331,
+            "uncovered_priority": 5.0
+          }
+        }
+      ],
+      "seed": 949410
+    },
+    {
+      "outcomes": [
+        {
+          "budget": 0,
+          "scenarios": 1,
+          "worst_case": {
+            "covered_priority": 9.0,
+            "total_energy_wh": 150.0,
+            "total_time_s": 166.0,
+            "uncovered_priority": 0.0
+          }
+        },
+        {
+          "budget": 1,
+          "scenarios": 4,
+          "worst_case": {
+            "covered_priority": 6.0,
+            "total_energy_wh": 198.0,
+            "total_time_s": 192.5,
+            "uncovered_priority": 3.0
+          }
+        },
+        {
+          "budget": 2,
+          "scenarios": 7,
+          "worst_case": {
+            "covered_priority": 6.0,
+            "total_energy_wh": 198.0,
+            "total_time_s": 192.5,
+            "uncovered_priority": 3.0
+          }
+        }
+      ],
+      "seed": 949411
+    },
+    {
+      "outcomes": [
+        {
+          "budget": 0,
+          "scenarios": 1,
+          "worst_case": {
+            "covered_priority": 10.0,
+            "total_energy_wh": 291.0,
+            "total_time_s": 116.5,
+            "uncovered_priority": 2.0
+          }
+        },
+        {
+          "budget": 1,
+          "scenarios": 4,
+          "worst_case": {
+            "covered_priority": 10.0,
+            "total_energy_wh": 360.0,
+            "total_time_s": 128.0,
+            "uncovered_priority": 2.0
+          }
+        },
+        {
+          "budget": 2,
+          "scenarios": 7,
+          "worst_case": {
+            "covered_priority": 5.0,
+            "total_energy_wh": 210.0,
+            "total_time_s": 86.0,
+            "uncovered_priority": 7.0
+          }
+        }
+      ],
+      "seed": 949412
+    },
+    {
+      "outcomes": [
+        {
+          "budget": 0,
+          "scenarios": 1,
+          "worst_case": {
+            "covered_priority": 5.0,
+            "total_energy_wh": 60.0,
+            "total_time_s": 97.0,
+            "uncovered_priority": 0.0
+          }
+        },
+        {
+          "budget": 1,
+          "scenarios": 4,
+          "worst_case": {
+            "covered_priority": 4.0,
+            "total_energy_wh": 219.0,
+            "total_time_s": 97.0,
+            "uncovered_priority": 1.0
+          }
+        },
+        {
+          "budget": 2,
+          "scenarios": 7,
+          "worst_case": {
+            "covered_priority": 0,
+            "total_energy_wh": 219.0,
+            "total_time_s": 97.0,
+            "uncovered_priority": 5.0
+          }
+        }
+      ],
+      "seed": 949413
+    },
+    {
+      "outcomes": [
+        {
+          "budget": 0,
+          "scenarios": 1,
+          "worst_case": {
+            "covered_priority": 6.0,
+            "total_energy_wh": 99.0,
+            "total_time_s": 82.0,
+            "uncovered_priority": 0.0
+          }
+        },
+        {
+          "budget": 1,
+          "scenarios": 4,
+          "worst_case": {
+            "covered_priority": 6.0,
+            "total_energy_wh": 261.0,
+            "total_time_s": 118.0,
+            "uncovered_priority": 0.0
+          }
+        },
+        {
+          "budget": 2,
+          "scenarios": 7,
+          "worst_case": {
+            "covered_priority": 0,
+            "total_energy_wh": 261.0,
+            "total_time_s": 118.0,
+            "uncovered_priority": 6.0
+          }
+        }
+      ],
+      "seed": 949414
+    },
+    {
+      "outcomes": [
+        {
+          "budget": 0,
+          "scenarios": 1,
+          "worst_case": {
+            "covered_priority": 8.0,
+            "total_energy_wh": 60.0,
+            "total_time_s": 80.0,
+            "uncovered_priority": 2.0
+          }
+        },
+        {
+          "budget": 1,
+          "scenarios": 4,
+          "worst_case": {
+            "covered_priority": 8.0,
+            "total_energy_wh": 60.0,
+            "total_time_s": 80.0,
+            "uncovered_priority": 2.0
+          }
+        },
+        {
+          "budget": 2,
+          "scenarios": 7,
+          "worst_case": {
+            "covered_priority": 8.0,
+            "total_energy_wh": 60.0,
+            "total_time_s": 80.0,
+            "uncovered_priority": 2.0
+          }
+        }
+      ],
+      "seed": 949415
+    },
+    {
+      "outcomes": [
+        {
+          "budget": 0,
+          "scenarios": 1,
+          "worst_case": {
+            "covered_priority": 6.0,
+            "total_energy_wh": 231.0,
+            "total_time_s": 106.33333333333334,
+            "uncovered_priority": 1.0
+          }
+        },
+        {
+          "budget": 1,
+          "scenarios": 4,
+          "worst_case": {
+            "covered_priority": 0,
+            "total_energy_wh": 231.0,
+            "total_time_s": 106.33333333333334,
+            "uncovered_priority": 7.0
+          }
+        },
+        {
+          "budget": 2,
+          "scenarios": 7,
+          "worst_case": {
+            "covered_priority": 0,
+            "total_energy_wh": 231.0,
+            "total_time_s": 106.33333333333334,
+            "uncovered_priority": 7.0
+          }
+        }
+      ],
+      "seed": 949416
+    },
+    {
+      "outcomes": [
+        {
+          "budget": 0,
+          "scenarios": 1,
+          "worst_case": {
+            "covered_priority": 9.0,
+            "total_energy_wh": 0.0,
+            "total_time_s": 109.0,
+            "uncovered_priority": 0.0
+          }
+        },
+        {
+          "budget": 1,
+          "scenarios": 4,
+          "worst_case": {
+            "covered_priority": 9.0,
+            "total_energy_wh": 0.0,
+            "total_time_s": 109.0,
+            "uncovered_priority": 0.0
+          }
+        },
+        {
+          "budget": 2,
+          "scenarios": 7,
+          "worst_case": {
+            "covered_priority": 9.0,
+            "total_energy_wh": 0.0,
+            "total_time_s": 109.0,
+            "uncovered_priority": 0.0
+          }
+        }
+      ],
+      "seed": 949417
+    },
+    {
+      "outcomes": [
+        {
+          "budget": 0,
+          "scenarios": 1,
+          "worst_case": {
+            "covered_priority": 8.0,
+            "total_energy_wh": 44.0,
+            "total_time_s": 122.0,
+            "uncovered_priority": 0.0
+          }
+        },
+        {
+          "budget": 1,
+          "scenarios": 4,
+          "worst_case": {
+            "covered_priority": 8.0,
+            "total_energy_wh": 44.0,
+            "total_time_s": 122.0,
+            "uncovered_priority": 0.0
+          }
+        },
+        {
+          "budget": 2,
+          "scenarios": 7,
+          "worst_case": {
+            "covered_priority": 8.0,
+            "total_energy_wh": 44.0,
+            "total_time_s": 122.0,
+            "uncovered_priority": 0.0
+          }
+        }
+      ],
+      "seed": 949418
+    },
+    {
+      "outcomes": [
+        {
+          "budget": 0,
+          "scenarios": 1,
+          "worst_case": {
+            "covered_priority": 2.0,
+            "total_energy_wh": 123.0,
+            "total_time_s": 57.5,
+            "uncovered_priority": 8.0
+          }
+        },
+        {
+          "budget": 1,
+          "scenarios": 4,
+          "worst_case": {
+            "covered_priority": 0,
+            "total_energy_wh": 123.0,
+            "total_time_s": 57.5,
+            "uncovered_priority": 10.0
+          }
+        },
+        {
+          "budget": 2,
+          "scenarios": 7,
+          "worst_case": {
+            "covered_priority": 0,
+            "total_energy_wh": 123.0,
+            "total_time_s": 57.5,
+            "uncovered_priority": 10.0
+          }
+        }
+      ],
+      "seed": 949419
+    },
+    {
+      "outcomes": [
+        {
+          "budget": 0,
+          "scenarios": 1,
+          "worst_case": {
+            "covered_priority": 4.0,
+            "total_energy_wh": 180.0,
+            "total_time_s": 170.5,
+            "uncovered_priority": 0.0
+          }
+        },
+        {
+          "budget": 1,
+          "scenarios": 4,
+          "worst_case": {
+            "covered_priority": 1.0,
+            "total_energy_wh": 180.0,
+            "total_time_s": 170.5,
+            "uncovered_priority": 3.0
+          }
+        },
+        {
+          "budget": 2,
+          "scenarios": 7,
+          "worst_case": {
+            "covered_priority": 0,
+            "total_energy_wh": 180.0,
+            "total_time_s": 170.5,
+            "uncovered_priority": 4.0
+          }
+        }
+      ],
+      "seed": 949420
+    },
+    {
+      "outcomes": [
+        {
+          "budget": 0,
+          "scenarios": 1,
+          "worst_case": {
+            "covered_priority": 13.0,
+            "total_energy_wh": 135.0,
+            "total_time_s": 149.0,
+            "uncovered_priority": 0.0
+          }
+        },
+        {
+          "budget": 1,
+          "scenarios": 4,
+          "worst_case": {
+            "covered_priority": 13.0,
+            "total_energy_wh": 135.0,
+            "total_time_s": 149.0,
+            "uncovered_priority": 0.0
+          }
+        },
+        {
+          "budget": 2,
+          "scenarios": 7,
+          "worst_case": {
+            "covered_priority": 13.0,
+            "total_energy_wh": 135.0,
+            "total_time_s": 149.0,
+            "uncovered_priority": 0.0
+          }
+        }
+      ],
+      "seed": 949421
+    },
+    {
+      "outcomes": [
+        {
+          "budget": 0,
+          "scenarios": 1,
+          "worst_case": {
+            "covered_priority": 10.0,
+            "total_energy_wh": 138.0,
+            "total_time_s": 173.0,
+            "uncovered_priority": 0.0
+          }
+        },
+        {
+          "budget": 1,
+          "scenarios": 4,
+          "worst_case": {
+            "covered_priority": 7.0,
+            "total_energy_wh": 138.0,
+            "total_time_s": 173.0,
+            "uncovered_priority": 3.0
+          }
+        },
+        {
+          "budget": 2,
+          "scenarios": 7,
+          "worst_case": {
+            "covered_priority": 7.0,
+            "total_energy_wh": 138.0,
+            "total_time_s": 173.0,
+            "uncovered_priority": 3.0
+          }
+        }
+      ],
+      "seed": 949422
+    },
+    {
+      "outcomes": [
+        {
+          "budget": 0,
+          "scenarios": 1,
+          "worst_case": {
+            "covered_priority": 3.0,
+            "total_energy_wh": 177.0,
+            "total_time_s": 167.5,
+            "uncovered_priority": 0.0
+          }
+        },
+        {
+          "budget": 1,
+          "scenarios": 4,
+          "worst_case": {
+            "covered_priority": 2.0,
+            "total_energy_wh": 30.0,
+            "total_time_s": 89.0,
+            "uncovered_priority": 1.0
+          }
+        },
+        {
+          "budget": 2,
+          "scenarios": 7,
+          "worst_case": {
+            "covered_priority": 2.0,
+            "total_energy_wh": 30.0,
+            "total_time_s": 89.0,
+            "uncovered_priority": 1.0
+          }
+        }
+      ],
+      "seed": 949423
+    }
+  ],
+  "schema": "minescout.synthetic-sensitivity/v1",
+  "scope": "Exploratory reuse of the observed second study missions, not independent validation",
+  "synthetic_only": true
+}

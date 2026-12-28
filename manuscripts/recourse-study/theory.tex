@@ -1,0 +1,28 @@
+\section{Theory}
+The route decomposition is valid under three assumptions. Each task is assigned at most once. Robot resource constraints are independent. The objective compares coverage before additive time and energy. The route rule is fixed for each leg and scenario. These assumptions allow an allocation to be represented by one ordered subset per robot. They exclude shared chargers, collision avoidance and constraints that require two robots to arrive together.
+
+For a fixed robot and task subset $S$, let $L_r(S)$ contain the feasible ordered routes visiting exactly that subset. Define the retained route by
+\begin{equation} \hat\pi_r(S)=\arg\min_{\pi\in L_r(S)}(t_r(\pi),b_r(\pi),\operatorname{id}(\pi)). \end{equation}
+If the set is empty, the subset is unavailable for that robot. If a protected first task is required, the set contains only routes beginning with that task for the designated robot. Other robots cannot include it. This restriction is enforced before the subset is retained.
+
+Consider an allocation containing a route $\pi$ for robot $r$ and subset $S$. Replacing it with $\hat\pi_r(S)$ preserves the assigned tasks. It cannot violate another robot's constraints because those constraints depend only on that robot's own route. Coverage remains unchanged. The replacement cannot increase time, and when time ties it cannot increase energy. Thus the discarded route cannot improve the lexicographic score. The conclusion concerns the specified additive score and would not follow for an objective depending on the order of interactions between robots.
+
+For the combination step, let $A_k(U)$ be the best allocation covering union $U$ after processing the first $k$ robots. The initial state is the empty union with zero resources. For a candidate subset $S$ of robot $k+1$, the extension is permitted only when
+\begin{equation} U\cap S=\varnothing. \end{equation}
+The new union and resource totals are
+\begin{equation} U'=U\cup S, \end{equation}
+\begin{equation} t'=t(A_k(U))+t_{k+1}(\hat\pi_{k+1}(S)), \end{equation}
+\begin{equation} b'=b(A_k(U))+b_{k+1}(\hat\pi_{k+1}(S)). \end{equation}
+If two extensions produce the same union, the lower time and then lower energy allocation is retained. By induction, the retained state is sufficient for every later robot because future feasibility depends on the union and the later robot's own resources. The identifier tie rule makes the selected representative deterministic.
+
+After the final robot, each union has a fixed priority sum. Comparing the retained representatives yields the best scenario score within the stated route family. The proof does not require every task to be assigned. An unreachable task is absent from every feasible subset and therefore from every union. An empty union remains available unless a protected first task is required. A candidate without a feasible protected route is rejected.
+
+The outer search is finite. It evaluates at most one empty candidate and one candidate for each task and robot pair. For each candidate it evaluates the same scenario family. The result is optimal with respect to the defined candidate score after the scenario allocation rule has been applied. This is a narrower statement than optimality over all contingent policies. A policy that accepts less coverage in a nonbinding scenario could improve a global resource objective without changing worst coverage. The implementation does not search that larger policy family.
+
+The number of ordered subsets grows quickly. If there are $n$ tasks, the number of distinct unions is at most
+\begin{equation} |\mathcal{U}|\leq 2^n. \end{equation}
+For a direct combination of current unions and next robot subsets, at most $4^n$ pairs are examined at a robot stage. Many pairs overlap and are rejected. Route enumeration can also stop when time or energy exceeds the limit, since every further increment is nonnegative. This pruning is invalid for a model with charging or negative time increments. The implementation's small task bound reflects these growth properties.
+
+The event budget gives a nested family when the eligible edges and battery scales are fixed. If $\Gamma_1\leq\Gamma_2$, then
+\begin{equation} \mathcal{S}_{\Gamma_1}\subseteq\mathcal{S}_{\Gamma_2}. \end{equation}
+Adding scenarios can remove protected candidates and can lower a candidate's minimum coverage. The best worst coverage cannot increase under this expansion when the same candidate and route families are used. Time and energy summaries need not be monotone because the selected candidate and scenario allocations can change. This property is a check on the sensitivity experiment, not a prediction of real event rates.

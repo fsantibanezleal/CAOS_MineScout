@@ -3,7 +3,7 @@
   "source_repository": "https://github.com/fsantibanezleal/ExampleProject",
   "tag": "v0.01.002",
   "source_commit": "bbdd7909b2ee523881383764eb969eaab079d4de",
-  "author": "project contributor Santib\u00e1\u00f1ez-Leal",
+  "author": "Historical project contributor",
   "manuscript_license": "CC BY 4.0",
   "technical_report": {
     "record": "https://zenodo.org/records/23899079",
@@ -641,5 +641,32 @@
       "bytes": 1412
     }
   },
-  "storage_note": "The two historical Markdown authority files retain exact bytes under .md.fixture storage names, because their source-repository links are not active template wiki links. The real-source control materializes original names into an external sandbox before checking the actual content guard. No link rule is waived and no historical source byte is rewritten."
+  "storage_note": "The two historical Markdown authority files retain exact bytes under .md.fixture storage names, because their source-repository links are not active template wiki links. The real-source control materializes original names into an external sandbox before checking the actual content guard. No link rule is waived and no historical source byte is rewritten.",
+  "public_snapshot_redactions": {
+    "docs/contracts/catalog.md": {
+      "bytes": 24801,
+      "sha256": "4ca999aac311b5263730eeeaf5186cfd12f5f0bc224cecb11003c4f471526e9b"
+    },
+    "manuscripts/coupled-peak-study/12-reproducibility.tex": {
+      "bytes": 2801,
+      "sha256": "19294b4e42bac669990c9d2392b1b1ee7739de0a18b5a3727560d98e80a3a146"
+    },
+    "manuscripts/coupled-peak-study/main.tex": {
+      "bytes": 3003,
+      "sha256": "059fd10fc77a335660de1af05deca2a35b35886f79721a91d3ad2f6dd089a128"
+    },
+    "manuscripts/soft-constraint-study/12-reproducibility.tex": {
+      "bytes": 2985,
+      "sha256": "d150d0a859fd0b94f0d40f4bc048b01076704bc6926fe58450fd166e8b95b1f5"
+    },
+    "manuscripts/soft-constraint-study/main.tex": {
+      "bytes": 3266,
+      "sha256": "c9a9e99775895cb0b195dafd20c94382926cff37bf2314b7650dc5a318806fe1"
+    },
+    "product.json": {
+      "bytes": 1404,
+      "sha256": "7958f97402c4021553ead89c96f8336a8a2b8cb7c23c1513752925ba825818ad"
+    }
+  },
+  "redaction_note": "The public snapshot removes internal identifiers and machine paths. Original source hashes remain in files; redacted bytes are checked against public_snapshot_redactions."
 }

@@ -1,0 +1,155 @@
+{
+  "oracle_scope": "perfect-information, all task orders, same route cost model",
+  "scenarios": [
+    {
+      "methods": {
+        "auction": {
+          "covered_priority": 14,
+          "total_energy_wh": 56.0,
+          "total_time_s": 220.0
+        },
+        "greedy": {
+          "covered_priority": 12,
+          "total_energy_wh": 277.0,
+          "total_time_s": 245.83333333333334
+        },
+        "recourse": {
+          "covered_priority": 14.0,
+          "total_energy_wh": 56.0,
+          "total_time_s": 220.0
+        }
+      },
+      "oracle_covered_priority": 14.0,
+      "scenario_id": "base"
+    },
+    {
+      "methods": {
+        "auction": {
+          "covered_priority": 14,
+          "total_energy_wh": 56.0,
+          "total_time_s": 220.0
+        },
+        "greedy": {
+          "covered_priority": 11,
+          "total_energy_wh": 56.0,
+          "total_time_s": 185.0
+        },
+        "recourse": {
+          "covered_priority": 14.0,
+          "total_energy_wh": 56.0,
+          "total_time_s": 220.0
+        }
+      },
+      "oracle_covered_priority": 14.0,
+      "scenario_id": "closed-e1"
+    },
+    {
+      "methods": {
+        "auction": {
+          "covered_priority": 5,
+          "total_energy_wh": 0.0,
+          "total_time_s": 75.0
+        },
+        "greedy": {
+          "covered_priority": 5,
+          "total_energy_wh": 0.0,
+          "total_time_s": 75.0
+        },
+        "recourse": {
+          "covered_priority": 5.0,
+          "total_energy_wh": 0.0,
+          "total_time_s": 75.0
+        }
+      },
+      "oracle_covered_priority": 5.0,
+      "scenario_id": "closed-e2"
+    },
+    {
+      "methods": {
+        "auction": {
+          "covered_priority": 5,
+          "total_energy_wh": 0.0,
+          "total_time_s": 75.0
+        },
+        "greedy": {
+          "covered_priority": 5,
+          "total_energy_wh": 0.0,
+          "total_time_s": 75.0
+        },
+        "recourse": {
+          "covered_priority": 5.0,
+          "total_energy_wh": 0.0,
+          "total_time_s": 75.0
+        }
+      },
+      "oracle_covered_priority": 5.0,
+      "scenario_id": "closed-e1-e2"
+    },
+    {
+      "methods": {
+        "auction": {
+          "covered_priority": 14,
+          "total_energy_wh": 56.0,
+          "total_time_s": 220.0
+        },
+        "greedy": {
+          "covered_priority": 12,
+          "total_energy_wh": 277.0,
+          "total_time_s": 245.83333333333334
+        },
+        "recourse": {
+          "covered_priority": 14.0,
+          "total_energy_wh": 56.0,
+          "total_time_s": 220.0
+        }
+      },
+      "oracle_covered_priority": 14.0,
+      "scenario_id": "battery-0.8"
+    },
+    {
+      "methods": {
+        "auction": {
+          "covered_priority": 14,
+          "total_energy_wh": 56.0,
+          "total_time_s": 220.0
+        },
+        "greedy": {
+          "covered_priority": 11,
+          "total_energy_wh": 56.0,
+          "total_time_s": 185.0
+        },
+        "recourse": {
+          "covered_priority": 14.0,
+          "total_energy_wh": 56.0,
+          "total_time_s": 220.0
+        }
+      },
+      "oracle_covered_priority": 14.0,
+      "scenario_id": "mixed-e1-battery-0.8"
+    },
+    {
+      "methods": {
+        "auction": {
+          "covered_priority": 5,
+          "total_energy_wh": 0.0,
+          "total_time_s": 75.0
+        },
+        "greedy": {
+          "covered_priority": 5,
+          "total_energy_wh": 0.0,
+          "total_time_s": 75.0
+        },
+        "recourse": {
+          "covered_priority": 5.0,
+          "total_energy_wh": 0.0,
+          "total_time_s": 75.0
+        }
+      },
+      "oracle_covered_priority": 5.0,
+      "scenario_id": "mixed-e2-battery-0.8"
+    }
+  ],
+  "schema": "minescout.paired-evaluation/v1",
+  "superiority_claim": null,
+  "synthetic_only": true
+}

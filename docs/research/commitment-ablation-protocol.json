@@ -1,0 +1,17 @@
+{
+  "schema": "minescout.commitment-ablation-protocol/v1",
+  "first_seed": 959400,
+  "missions": 24,
+  "bootstrap_seed": 18432,
+  "bootstrap_draws": 5000,
+  "primary": "best feasible nonempty commitment minus empty commitment in minimum scenario covered priority",
+  "secondary": "feasible nonempty candidate count and worst time and energy, with infeasible missions retained",
+  "sampling_unit": "synthetic mission; bootstrap conditional on nonempty feasibility",
+  "scope": "Prospective synthetic matched ablation; same generated mission, scenario set and exact route solver for both arms. No field inference.",
+  "source_sha256": {
+    "data-pipeline/pipeline/minescout/planner.py": "a0b9a7eed5404ef2e48c9d2a27530b289bf34612107c6ad1a3a200e9c4898d1c",
+    "data-pipeline/pipeline/minescout/recourse.py": "2118ba954663345043a73a38034135695cd2a6869804c5ee133cb52f1355511e",
+    "data-pipeline/pipeline/minescout/study.py": "27d0a1cf8a22bfe1e4b88d28fa4d60bb70ab5fc0388df71a7f93292233d835a9",
+    "data-pipeline/pipeline/minescout/ablation.py": "767151ba9044cb7a815d3d3cf906c1142441b73a7a676c7a1a5510554f61ad48"
+  }
+}

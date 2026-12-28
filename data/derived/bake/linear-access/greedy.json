@@ -1,0 +1,33 @@
+{
+  "algorithm": "priority-greedy-risk-weighted-dijkstra/v1",
+  "assignments": [
+    {
+      "edge_ids": [
+        "e1"
+      ],
+      "elapsed_s": 64.16666666666667,
+      "estimated_energy_wh": 105.0,
+      "robot_id": "uav-1",
+      "task_ids": [
+        "junction-check"
+      ]
+    },
+    {
+      "edge_ids": [
+        "e2"
+      ],
+      "elapsed_s": 80.0,
+      "estimated_energy_wh": 56.0,
+      "robot_id": "uav-2",
+      "task_ids": [
+        "face-check"
+      ]
+    }
+  ],
+  "input_sha256": "6412de74055e55b530ff1735c0f56ad29f4b82e5b43e17a803db898225ad1dfb",
+  "safety_clearance": null,
+  "schema": "minescout.result/v1",
+  "seed": 0,
+  "synthetic_only": true,
+  "unassigned_task_ids": []
+}

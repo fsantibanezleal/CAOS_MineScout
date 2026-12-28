@@ -1,0 +1,103 @@
+\section{Methods}
+\subsection{Priority allocation and graph routing}\label{sec:greedy}
+The graph has nonnegative weights because both edge length and hazard index are nonnegative. Dijkstra's label setting procedure therefore applies to the active graph \cite{dijkstra}. A tentative distance is an upper bound obtained from a discovered path. When the smallest tentative distance is removed from the queue, no path through an unsettled node can improve it because every remaining edge adds a nonnegative amount. The implementation retains predecessors to reconstruct the selected path and caches a tree for each source encountered during a plan. A zero length edge is permitted, so predecessors must never be changed after a node is settled. This rule prevents a zero weight cycle from becoming a cycle in the reconstructed path.
+
+For a source $a$, let $L_a(v)$ denote the current weighted distance to node $v$. The relaxation of an edge from $u$ to $v$ is
+\begin{equation} L_a(v)\leftarrow\min\{L_a(v),L_a(u)+w_{uv}\}. \end{equation}
+The route also stores the physical distance accumulated along the chosen predecessor chain. This value is needed because the resource equations use distance rather than weighted distance. A tie in path cost can leave multiple physical distances possible. Stable ordering of identifiers and the queue resolves ties deterministically for the implemented graph traversal. The chosen path is consequently a defined part of the model. An alternative tie policy could produce different energy totals while preserving the optimal weighted distance.
+
+After routing, the greedy policy sorts tasks by decreasing priority and then by identifier. For each task it evaluates every robot from that robot's current node. A candidate is discarded when no route exists or when the resulting time or energy exceeds the limits. Among feasible candidates the policy chooses the smallest resulting elapsed time, using the robot identifier to break ties. This differs from selecting the smallest marginal travel time because accumulated work affects the decision. Once assigned, a task is never moved to another robot. This makes the output easy to trace but can leave a later task unassigned even when a different earlier choice would have allowed it.
+
+\begin{equation} \mathcal{F}_{rj}=\{r:t_r+\Delta t_{rj}\leq T,\ b_r+\Delta b_{rj}\leq B_r(1-q_r)\}. \end{equation}
+\begin{equation} r^*=\arg\min_{r\in\mathcal{F}_{rj}}(t_r+\Delta t_{rj},\operatorname{id}(r)). \end{equation}
+The set is empty when no robot can perform the next task. The policy then records the task as unassigned and continues. In the implementation the minimum is lexicographic and the time comparison is numerical. It is not a guarantee that the sum of covered priorities is maximal. Consider two robots with different battery capacities and a task near both of them. Assigning that task to the faster robot can consume the only capacity that would have enabled a later remote task. The graph representation contains enough information to evaluate such a counterexample without invoking any physical robot model.
+
+\begin{algorithm}[ht]\caption{Priority allocation with feasible risk weighted graph routes for a synthetic mission}\label{alg:greedy}
+\begin{algorithmic}[1]
+\State Validate the mission and build the active graph
+\For{each task in descending priority and identifier order}
+  \State Evaluate the cached route from every robot
+  \State Discard candidates violating time or reserve limits
+  \State Choose the feasible robot with minimum resulting time
+  \State Update its route and resources, or retain the unassigned task
+\EndFor
+\end{algorithmic}\end{algorithm}
+Algorithm~\ref{alg:greedy} performs at most one candidate evaluation per task and robot after the route trees are available. A binary heap implementation of a shortest path tree takes order $(|V|+|E|)\log |V|$ time. The total cost depends on the number of distinct robot positions used as sources. The tree cache trades memory for fewer repeated graph searches. The implementation limits the accepted graph size and does not claim a constant time response for arbitrary graph topology. The local CPU measurements report the tested workload and retain the individual repetitions.
+
+The route tree is built lazily for a source. Suppose the unsettled node $u$ has the smallest tentative weight. If a shorter path to $u$ existed, consider the first unsettled node on that path. Its predecessor would already have been settled and would have supplied a tentative value no greater than the path prefix. Nonnegative weights imply that the prefix cannot exceed the complete path weight. This contradicts the choice of $u$ unless the prefix has equal weight, in which case the chosen distance is still optimal. The predecessor rule gives a concrete path realizing the value.
+
+The physical distance carried with a label follows the selected predecessor, so the route is not a solution to a separate shortest distance problem. For example, an edge of length ten and hazard one has weight twenty. Two edges of length six with zero hazard have combined weight twelve and are preferred even though their physical length is twelve. The example illustrates the interpretation of the heuristic without assigning a probability to either route. A different hazard scale can reverse the ordering.
+
+At each allocation step, feasibility follows from the resource inequalities and the state update. Initially both resource totals are zero. A successful step checks the proposed totals before storing them. An unsuccessful step changes neither total. By induction every stored robot state respects the declared bounds. The argument applies to the arithmetic model and does not account for uncertainty in the supplied speed or consumption values. It also does not require the policy to maximize coverage.
+
+The implementation sorts identifiers to make equal priority decisions reproducible. This is useful for regression checks but can create a systematic preference for a particular robot when resources are equal. Renaming robots can change the assignment without changing the objective. A reproducibility record must preserve identifiers as well as numerical inputs. The input digest binds the result to the canonical representation used by the CPU producer.
+
+\subsection{Sequential auction}\label{sec:auction}
+An auction provides a different ordering mechanism for assigning tasks. The general assignment auction and decentralized task allocation literature establish the broader context \cite{bertsekas,kuhn,choi,gerkey,korsah}. MineScout uses a centralized sequential bid calculation on a graph. It does not implement a distributed consensus protocol, price updates or the optimal assignment auction of \cite{bertsekas}. The distinction matters because the same word describes different mathematical procedures. The mining deployment in \cite{miningflight} includes operational components beyond the graph allocation studied here.
+
+At each iteration every pending task and robot pair receives a feasible bid if the route respects the remaining resources. The bid rewards priority and penalizes marginal elapsed time and weighted distance. The coefficient multiplying weighted distance is fixed at $0.01$ in the implementation. It is a heuristic scale parameter rather than a calibrated conversion from hazard to time. Because the denominator can be zero for a task at the current node with zero duration, the implementation applies a positive numerical floor.
+
+\begin{equation} m_{rj}=\Delta t_{rj}+\lambda W(P_{rj}),\qquad \lambda=0.01. \end{equation}
+\begin{equation} \beta_{rj}=p_j/\max(m_{rj},10^{-9}). \end{equation}
+The largest bid wins, with task and robot identifiers resolving ties. The selected robot updates its current node and resource totals. The task is removed from the pending set, and all remaining bids are recomputed. The procedure ends when no feasible bid remains. This differs from the priority policy because a nearby lower priority task may be selected first when it has a larger ratio. The resulting route can be shorter while leaving a high priority remote task unassigned. Priority coverage must therefore be reported alongside time and energy.
+
+\begin{algorithm}[ht]\caption{Sequential feasible bidding and state updates for the synthetic inspection allocation policy}\label{alg:auction}
+\begin{algorithmic}[1]
+\State Initialize the pending tasks and robot states
+\While{a feasible task and robot bid exists}
+  \State Calculate marginal time, energy and weighted path cost
+  \State Select the largest bid with stable identifier ties
+  \State Commit the task and update the selected robot
+\EndWhile
+\State Return the remaining tasks as unassigned
+\end{algorithmic}\end{algorithm}
+Algorithm~\ref{alg:auction} can evaluate order $|R||J|^2$ task and robot pairs over a complete assignment. Graph tree caching reduces repeated shortest path work but does not remove the bid enumeration. The algorithm assumes that all decisions are made centrally from one consistent graph. It has no communication delay, asynchronous messages or auction convergence condition. It terminates because every successful iteration removes one task and the pending set is finite. Termination does not establish optimality for the coverage objective.
+
+The denominator combines quantities with different interpretations. The time term includes service duration and travel time. The weighted path term uses metres multiplied by a fixed coefficient that acts as a heuristic time conversion. The coefficient is not estimated from the synthetic study. A change in units or in this coefficient changes the policy and should trigger a new comparison. A near task with small priority can outrank a distant task with larger priority when the ratio is sufficiently high.
+
+The bid is recomputed after every assignment because the robot's current node changes. A task can become cheaper after another task on the same branch is visited. Conversely, a previously feasible task can exceed the remaining battery or time. The procedure makes no attempt to undo a winning bid. This differs from a static assignment solver, which assumes the cost matrix is fixed while assignments are selected.
+
+The published assignment auction in \cite{bertsekas} uses prices and a relaxation procedure. The consensus method in \cite{choi} addresses agreement among agents. Here the term auction denotes the local selection of the largest feasible marginal bid. There is no convergence test because there are no distributed prices or competing message histories. Comparisons with field systems must account for this simplified communication assumption.
+
+An exact coverage oracle can reveal when the bid ordering is suboptimal. If the oracle covers a greater total priority, the difference reflects the ordering and commitment rules under the same route model. Equal coverage can coexist with different time or energy. An oracle for coverage alone does not establish that either policy minimizes those resources among all equal coverage assignments.
+
+The comparison also depends on whether an oracle observes the scenario before making decisions. In the paired evaluation each baseline is rerun on the known active graph. Its coverage is therefore not the coverage of a single precommitted route subjected to a later closure.
+
+\subsection{Common commitment and scenario recourse}\label{sec:recourse}
+The bounded recourse procedure separates one commitment from decisions made after an uncertainty scenario is known. Budgeted uncertainty and adjustable decisions have established precedents in robust optimization \cite{bertsimas,adjustable,soyster}. The present implementation is a finite enumeration of authored events and does not derive a compact robust counterpart. It is a research hypothesis about a useful inspection decision structure. No claim of a new optimization theorem or a superior field policy follows from this construction.
+
+An uncertain edge may close and a battery scale may reduce the available capacity of every robot. The base scenario has neither event. A closure consumes one unit of the budget and a battery reduction consumes one unit. At most one battery scale is used in a scenario. The generator enumerates all combinations of selected closures within the budget and the mixed combinations that include one reduction. It rejects requests that would exceed 128 scenarios. The input also limits the number of tasks to six, robots to three, uncertain edges to eight and battery scales to four.
+
+\begin{equation} \mathcal{S}_\Gamma=\{(F,\alpha):F\subseteq U,\ \alpha\in A\cup\{1\},\ |F|+\mathbf{1}_{\alpha<1}\leq\Gamma\}. \end{equation}
+Here $U$ is the set of uncertain edges and $A$ contains the distinct declared reductions below one. The base case belongs to the set for every budget. A candidate commitment $z=(j,r)$ requires task $j$ to be the first task of robot $r$ in every scenario. Other robots cannot take that task. The alternative $z=\varnothing$ has no protected task. The procedure rejects a protected pair when its first leg is infeasible in any scenario.
+
+For each surviving candidate and scenario, the solver enumerates feasible task orders for each robot. Each leg uses the same deterministic weighted shortest path rule as the baseline policies. The solver retains the best route for each task subset by elapsed time and then energy. Since the robots have independent limits and no collision constraints, a route with greater time and energy for the same subset cannot improve the combined objective. A dynamic combination step joins disjoint subsets and retains the best allocation for every union. Tasks not in the union remain unassigned. This step is necessary because a feasible solution may omit a task even when some other tasks are reachable.
+
+\begin{equation} \mathcal{A}_{r}(S,\xi)=\{(t,b,P):\text{robot }r\text{ visits exactly }S\text{ feasibly in }\xi\}. \end{equation}
+\begin{equation} \bigcup_r S_r\subseteq J,\qquad S_r\cap S_{r'}=\varnothing\quad(r\ne r'). \end{equation}
+\begin{equation} z^*=\arg\min_z(-C_{\min}(z),T_{\max}(z),E_{\max}(z),\operatorname{id}(z)). \end{equation}
+The last component denotes the stable identifier ordering of candidate pairs. Within each scenario, the allocation is chosen by covered priority, summed time, summed energy and stable task identifiers. The worst time and energy in the candidate score can arise from different scenarios. The reported score is therefore a tuple of separate bounds, not necessarily the outcome of one execution.
+
+\begin{algorithm}[ht]\caption{Finite common commitment search with exhaustive feasible scenario specific route allocation}\label{alg:recourse}
+\begin{algorithmic}[1]
+\State Enumerate the budgeted closure and battery scenarios
+\For{each protected task and robot pair and the empty commitment}
+  \For{each scenario}
+    \State Enumerate feasible ordered routes for every robot
+    \State Combine disjoint task subsets and retain the best allocation
+  \EndFor
+  \State Reject infeasible commitments and score the remaining candidate
+\EndFor
+\State Return the lexicographically best candidate and all scenario results
+\end{algorithmic}\end{algorithm}
+Algorithm~\ref{alg:recourse} is exact within its declared route family and commitment structure. It does not optimize over arbitrary paths or simultaneous robot motion. For $n$ tasks, enumerating ordered subsets for one robot can require the sum of $n!/(n-k)!$ over $k$ from zero to $n$. Combining disjoint subsets is bounded by a function exponential in $n$ for each robot. Multiplication by the scenario count and the number of candidate commitments explains the strict size limits. The solver is intended for small teaching and research instances. A larger deployment would need a different optimization design and new correctness and performance evidence.
+
+For one robot and a fixed task subset, the search compares complete ordered routes. Only the route with the smallest elapsed time and then energy is retained. The replacement argument depends on the absence of interaction constraints. Replacing a route with another route covering the same subset cannot change another robot's feasibility. If time ties, lower energy cannot worsen the lexicographic objective. A stable identifier comparison resolves the remaining tie. The argument would fail if two robots could block one another on an edge or if a shared charger constrained simultaneous use.
+
+The combination step processes robots in a fixed order. For each union of assigned tasks it retains the best time and energy pair and the corresponding route records. An extension is accepted only when the next robot's subset is disjoint from the current union. By induction the retained state is sufficient for every later extension because future feasibility depends on the union, not on the earlier route history. After the final robot, the search evaluates the sum of priorities in each union. This includes the empty union when no commitment is required.
+
+The protected task must be first for the designated robot. This restriction is stronger than merely assigning the task to the same robot in every scenario. It permits the procedure to test whether the initial commitment survives each declared closure and battery reduction. The path to that first task can differ by scenario because the active graph changes. The commitment fixes the task and robot, not a physical edge sequence.
+
+The outer search compares a finite list of candidates. A candidate is discarded if its protected first task is infeasible in any scenario. For every surviving candidate the solver computes an optimal scenario allocation using the priority, time and energy ordering. It then records the minimum priority and separate maxima of time and energy. The final candidate is chosen lexicographically. This is a defined policy construction, not a proof that the separate extrema are attained together or that every possible contingent policy has been searched.
+
+The empty commitment remains a meaningful alternative. It permits all tasks to be selected after the scenario is observed. A protected candidate can win only through the stated scoring and tie rules. This makes the value of an early commitment an empirical question for the chosen objective. A system requiring irreversible action before observation would need additional constraints on the empty candidate and on the information available at decision time.

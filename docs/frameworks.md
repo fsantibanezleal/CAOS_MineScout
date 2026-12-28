@@ -1,10 +1,9 @@
-# Frameworks
+# Runtime and framework choices
 
-One card per research-chosen engine/library, **the deep research, made binding**. Every engine the pipeline uses
-gets a card here AND an exact pin in the matching `requirements-*.txt`. No hand-rolled toy substitute for a SOTA
-engine the research prescribed.
+The CPU planner uses Python standard-library heaps, hashing and JSON. The browser implementation uses TypeScript
+and React on the shared CAOS shell. The workbench computes locally and the static build includes the verified
+synthetic exports. No GPU runtime is required.
 
-- [00, card TEMPLATE](frameworks/00_TEMPLATE.md), copy per engine to `frameworks/<NN>_<tool>/<tool>.md`
-
-*(The template's EXAMPLE engine is numpy-only SIR, so it ships no SOTA card. A real product adds e.g.
-`01_yade/`, `02_ortools/`, `03_mintpy/`, `04_torch/`.)*
+NVIDIA Isaac Sim and Cosmos have distinct simulation and world-model roles. The documented workstation has
+8 GB of GPU memory, below the cited workstation and model profiles. Neither tool was run. See the
+[research dossier](research/problem-and-evidence.md) for sources and limits.

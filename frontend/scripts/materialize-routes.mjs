@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { STANDARD_ROUTES } from '@fasl-work/caos-app-shell/keys';
 
 const frontend = join(dirname(fileURLToPath(import.meta.url)), '..');
-const dist = join(frontend, 'dist');
+const dist = process.env.CAOS_BUILD_DIR || join(frontend, 'dist');
 const index = join(dist, 'index.html');
 if (!existsSync(index)) {
   console.error('[materialize-routes] dist/index.html is missing: run vite build first');

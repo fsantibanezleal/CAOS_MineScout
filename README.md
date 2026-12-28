@@ -1,21 +1,24 @@
 # MineScout
 
-MineScout is a research prototype for rehearsing underground post-blast aerial inspection missions on synthetic tunnel graphs. It compares a deterministic priority-greedy planner, a sequential auction, and a bounded finite-uncertainty recourse planner. It does not assess mine safety, validate an inspection plan, or control a robot.
+MineScout compares finite-scenario inspection planning and matched commitment evidence. It is a research prototype for rehearsing underground post-blast aerial inspection missions on synthetic tunnel graphs. It compares a deterministic priority-greedy planner, a sequential auction, and a bounded finite-uncertainty recourse planner. It does not assess mine safety, validate an inspection plan, or control a robot.
 
-Source repository: [CAOS_MineScout](https://github.com/fsantibanezleal/CAOS_MineScout). The public web app has not been deployed.
+Source repository: [CAOS_MineScout](https://github.com/fsantibanezleal/CAOS_MineScout). Web release target: [MineScout](https://minescout.fasl-work.com/).
+
+Manuscript records: [technical report](https://doi.org/10.5281/zenodo.25692438) and [matched study](https://doi.org/10.5281/zenodo.25692441).
 
 ## Areas
 
 | Area | Folder | Status | What it holds |
 |---|---|---|---|
 | Web | [`frontend/`](frontend/) | active | Bilingual web interface and interactive mission workbench. |
-| API | [`app/`](app/) | dormant: the current prototype runs its planners locally | Unused read-only service scaffold from the application base. |
+| API | [`app/`](app/) | active | Read-only service for indexed synthetic exports. The browser computes locally. |
 | Core pipelines | [`data-pipeline/`](data-pipeline/) | active | CPU mission validation, planning and artifact generation. |
-| Packages | [NumPy](https://pypi.org/project/numpy/) | dormant: only the inherited generic pipeline still declares it | Dependency cleanup remains part of replacing the template pipeline. |
-| Notebooks | [`notebooks/`](notebooks/) | dormant: inherited sample lessons need replacement | Notebook folders and the quality-check tooling. |
-| Data | [`data/`](data/) | active | Synthetic tunnel requests and results; inherited demo artifacts still need removal. |
-| Contracts | [`docs/contracts/`](docs/contracts/) | active | Versioned mission schemas alongside inherited rows awaiting cleanup. |
-| Documentation | [`docs/`](docs/) | active | Mission design and research alongside base documents still being replaced. |
+| Packages | [jsonschema](https://pypi.org/project/jsonschema/) | active | The CPU planner uses the standard library. Validation and notebooks have separate dependencies. |
+| Notebooks | [`notebooks/`](notebooks/) | active | Eight mirrored English and Spanish lessons cover the tool and its evidence boundaries. |
+| Data | [`data/`](data/) | active | Synthetic tunnel requests and reproducible results. |
+| Contracts | [`docs/contracts/`](docs/contracts/) | active | Versioned mission, result, replay and API contracts. |
+| Documentation | [`docs/`](docs/) | active | Mission design, research protocols and evidence. |
+| Manuscripts | [`manuscripts/`](manuscripts/) | draft | LaTeX report and study. Publication records are linked below. |
 | Tests and gates | [`tests/`](tests/) and [`scripts/`](scripts/) | active | Unit, schema, replay, frontend and product quality checks. |
 | Deploy | [`deploy/`](deploy/) | active | GitHub Pages deployment configuration; no release is live. |
 
@@ -24,9 +27,9 @@ Source repository: [CAOS_MineScout](https://github.com/fsantibanezleal/CAOS_Mine
 Python 3.11 or later is required. Install the development dependencies with `python -m pip install -r requirements-dev.txt`.
 
 ```powershell
-python data-pipeline/run_minescout.py data/examples/linear-drift.json data/derived/minescout-result.json --method greedy
-python data-pipeline/run_minescout.py data/examples/linear-drift.json data/derived/minescout-auction-result.json --method auction
-python data-pipeline/run_recourse.py data/examples/recourse-request.json data/derived/recourse-result.json
+python data-pipeline/run_minescout.py data/examples/linear-drift.json <output-directory>/greedy.json --method greedy
+python data-pipeline/run_minescout.py data/examples/linear-drift.json <output-directory>/auction.json --method auction
+python data-pipeline/run_recourse.py data/examples/recourse-request.json <output-directory>/recourse.json
 ```
 
 The recourse method enumerates a small declared synthetic uncertainty set. It is intended for method inspection, not operational dispatch.

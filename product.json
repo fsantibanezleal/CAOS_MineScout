@@ -3,7 +3,7 @@
   "slug": "minescout",
   "tagline": {
     "en": "Rehearse underground inspection missions under uncertainty",
-    "es": "Ensaya misiones de inspección subterránea bajo incertidumbre"
+    "es": "Ensaya misiones de inspecciÃ³n subterrÃ¡nea bajo incertidumbre"
   },
   "repo": "https://github.com/fsantibanezleal/CAOS_MineScout",
   "visibility": "public",
@@ -12,9 +12,27 @@
   "year": 2026,
   "method_entrypoints": [
     "pipeline.minescout.planner.plan_method",
-    "pipeline.minescout.recourse.plan_recourse"
+    "pipeline.minescout.recourse.plan_recourse",
+    "pipeline.minescout.planner.plan",
+    "pipeline.minescout.planner.auction_plan",
+    "pipeline.minescout.evaluation.evaluate"
   ],
-  "manuscripts": [],
+  "manuscripts": [
+    {
+      "kind": "technical-report",
+      "concept_doi": "10.5281/zenodo.25692438",
+      "title": "Finite-Scenario Planning for Synthetic Underground Inspections",
+      "version": "0.01.000",
+      "covers": ["BS-1"]
+    },
+    {
+      "kind": "manuscript",
+      "concept_doi": "10.5281/zenodo.25692441",
+      "title": "Matched Synthetic Inspection Tests Show No Coverage Gain from Forced Commitments",
+      "version": "v0.01",
+      "covers": ["BS-1"]
+    }
+  ],
   "showcase": {
     "story_routes": [
       "/story/context",
@@ -22,5 +40,15 @@
       "/story/decision",
       "/story/method"
     ]
+  },
+  "pipeline_stage_sources": {
+    "validate": "data-pipeline/pipeline/minescout/planner.py",
+    "route": "data-pipeline/pipeline/minescout/planner.py",
+    "greedy": "data-pipeline/pipeline/minescout/planner.py",
+    "auction": "data-pipeline/pipeline/minescout/planner.py",
+    "recourse": "data-pipeline/pipeline/minescout/recourse.py",
+    "evaluate": "data-pipeline/pipeline/minescout/evaluation.py",
+    "bake": "data-pipeline/pipeline/minescout/bake.py",
+    "simulate": "data-pipeline/pipeline/minescout/world.py"
   }
 }

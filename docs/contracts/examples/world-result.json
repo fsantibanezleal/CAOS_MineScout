@@ -1,0 +1,79 @@
+{
+  "schema": "minescout.world-result/v1",
+  "synthetic_only": true,
+  "safety_clearance": null,
+  "robots": {
+    "uav-1": {
+      "node": "entry",
+      "elapsed_s": 0.0,
+      "energy_wh": 0.0
+    },
+    "uav-2": {
+      "node": "face",
+      "elapsed_s": 140.0,
+      "energy_wh": 56.0
+    }
+  },
+  "completed_task_ids": [
+    "inspect-face"
+  ],
+  "history": [
+    {
+      "event_index": 0,
+      "robots": {
+        "uav-1": {
+          "node": "entry",
+          "elapsed_s": 0.0,
+          "energy_wh": 0.0
+        },
+        "uav-2": {
+          "node": "face",
+          "elapsed_s": 20.0,
+          "energy_wh": 56.0
+        }
+      },
+      "completed_task_ids": [],
+      "closed_edge_ids": []
+    },
+    {
+      "event_index": 1,
+      "robots": {
+        "uav-1": {
+          "node": "entry",
+          "elapsed_s": 0.0,
+          "energy_wh": 0.0
+        },
+        "uav-2": {
+          "node": "face",
+          "elapsed_s": 140.0,
+          "energy_wh": 56.0
+        }
+      },
+      "completed_task_ids": [
+        "inspect-face"
+      ],
+      "closed_edge_ids": []
+    },
+    {
+      "event_index": 2,
+      "robots": {
+        "uav-1": {
+          "node": "entry",
+          "elapsed_s": 0.0,
+          "energy_wh": 0.0
+        },
+        "uav-2": {
+          "node": "face",
+          "elapsed_s": 140.0,
+          "energy_wh": 56.0
+        }
+      },
+      "completed_task_ids": [
+        "inspect-face"
+      ],
+      "closed_edge_ids": [
+        "e2"
+      ]
+    }
+  ]
+}

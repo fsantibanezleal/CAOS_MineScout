@@ -1,0 +1,80 @@
+\section{Experimental design}
+The prospective protocol fixes twenty four missions with seeds 949400 through 949423. Each mission has four nodes, two robots and three tasks. The generator creates a connected graph and optionally adds a further edge. Edge lengths are sampled as integers and hazard indices from a small discrete set. Robot starting locations, speeds, capacities and consumption rates vary. Tasks can share a location and differ in priority and service duration. The mission time limit also varies. These choices define the synthetic population represented by the study.
+
+Two edges are selected as eligible closures and the battery reduction is fixed at a scale of three quarters. The event budget is two. The resulting family includes the base case, each single closure, both closures, the battery reduction and the mixed cases. The protocol gives no probability to these events. A worst case result is a minimum over this finite family, not an estimate of a quantile of actual mine conditions.
+
+The priority greedy baseline processes tasks in descending priority order and selects a feasible robot by resulting elapsed time. The sequential auction baseline selects the feasible task and robot pair with the largest priority per marginal cost. The cost includes time and a fixed weighted distance term. Both policies are rerun for each known scenario. They do not produce a single frozen plan before the scenario is observed. The proposed procedure chooses a common candidate using the entire declared family and then supplies scenario specific allocations.
+
+For mission $i$ and method $m$, let $C_{im\xi}$ be the covered priority in scenario $\xi$. The primary mission outcome is
+\begin{equation} Y_{im}=\min_{\xi\in\mathcal{S}_i}C_{im\xi}. \end{equation}
+For baseline $b$, the paired difference and mean are
+\begin{equation} D_{ib}=Y_{i,\mathrm{recourse}}-Y_{ib}, \end{equation}
+\begin{equation} \bar D_b=\frac{1}{N}\sum_{i=1}^{N}D_{ib}. \end{equation}
+The bootstrap resamples whole mission differences with replacement. It uses five thousand draws and a fixed seed. The reported interval is the empirical percentile interval. Scenario rows are dependent because they share the same graph, tasks and robot resources. Treating those rows as independent samples would give the wrong sampling unit.
+
+The perfect information oracle searches all task orders and robot assignments under the same selected path rule. It reports maximum coverage for each scenario. It does not require a common first task and is not a policy that can be executed before observations. The oracle is limited to small instances. Its coverage can be used as an upper bound for the scenario allocation, but its result cannot validate the physical resource assumptions.
+
+Table~\ref{tab:protocol} records the fixed study dimensions. The source hashes and protocol were committed before the second study was executed. An earlier study evaluated a restricted search that did not enumerate all task orders and could fail on unreachable tasks. Its results remain available with the earlier source revision. They are not pooled with the corrected study.
+
+\input{protocol-detail}
+
+\section{Results}
+Table~\ref{tab:comparisons} shows the paired results. Against greedy, recourse has three wins, twenty one ties and no losses. Against auction it has one win, twenty three ties and no losses. The mean differences are 0.208 and 0.125 priority units. Both intervals include zero. A sample with no losses does not establish that the method cannot lose on another graph or under a different model.
+
+Figure~\ref{fig:difference-greedy} shows the sparse differences against greedy. Figure~\ref{fig:difference-auction} shows that only one mission contributes a positive difference against auction. In mission 949404 the worst coverage is twelve for recourse and nine for both baselines. In mission 949418 it is eight for recourse and auction and seven for greedy. In mission 949423 it is two for recourse and auction and one for greedy. The remaining missions have equal worst coverage in each paired comparison.
+
+Figure~\ref{fig:paired-counts} summarizes the signs of the differences. It does not show their magnitudes. Figure~\ref{fig:worst-coverage} retains the absolute coverage levels and shows why a small mean difference can coexist with a few substantial individual differences. The ordering of missions is the seed order, not a physical progression through a mine. The connecting lines are visual aids.
+
+Table~\ref{tab:oracle} compares base coverage with the perfect information oracle. Figure~\ref{fig:oracle-gap} shows the corresponding mission gaps. A zero gap indicates that the method reaches the oracle's coverage in that scenario. It does not establish equality of task identities, time or energy. Nor does it imply that a common protected task can attain the same coverage in every scenario.
+
+Figure~\ref{fig:nominal-drop} compares nominal and worst coverage. A small drop can occur because the nominal coverage is already low. The figure should be read with the absolute coverage plot. The study does not treat stability alone as success. A policy that assigns no tasks would have no drop while providing no inspection coverage.
+
+\input{../shared/tables-study}
+\input{figures}
+
+\input{results-detail}
+
+\section{Ablation}
+The exploratory sensitivity changes the event budget while retaining the observed mission requests. Table~\ref{tab:sensitivity} reports the mean worst coverage and number of scenarios for budgets zero, one and two. The mean coverage falls from 7.958 to 6.958 and then 5.875. The analysis uses the same twenty four missions as the primary study. It is therefore a sensitivity analysis of the observed sample and provides no fresh independent evidence.
+
+At budget zero the only scenario is the base case. At budget one a single closure or battery reduction is allowed. At budget two the family also contains the two closures together and mixed closure and battery events. The larger family includes all the smaller family's scenarios. A lower worst coverage can result when a new scenario makes a formerly feasible task unreachable or exhausts a robot's resources.
+
+The budget sensitivity changes the uncertainty family and cannot isolate the protected first task. A separate prospective protocol compares the best feasible nonempty commitment with the empty commitment on twenty four fresh synthetic missions. Both arms use identical scenarios, route rules and exact search. The nonempty arm must assign its chosen first task to the same robot across scenarios. The empty arm permits independent choices in each scenario.
+
+\input{ablation-detail}
+
+\section{Discussion}
+The observed differences are concentrated in a small part of the sample. This makes the result sensitive to the generator and the distribution of graph bottlenecks. A task near a bridge edge can lose access under closure, while another task at the same node can remain reachable through an alternate path. The priority and resource values determine whether the alternate route is feasible. A difference in the worst coverage metric can therefore arise from a single task or a change in several assignments.
+
+The comparison combines two differences in procedure. The proposed method enumerates feasible orders, while the baselines make local choices. The proposed method also considers the common first task across scenarios. The primary experiment does not identify how much of a difference is caused by each feature. The separate matched experiment uses the same exact solver with no protected task to isolate the latter. The empty candidate is not separately reported as a baseline in the primary study.
+
+The time and energy metrics need careful interpretation. A policy can use less energy because it assigns fewer tasks. Comparing resource totals without coverage can reward omission. A conditional comparison at matched coverage would answer a different question. The method's lexicographic objective first protects priority coverage and then compares resource totals. It does not assert that one unit of time has the same value as one unit of energy.
+
+The finite event budget is a design parameter. Increasing it provides protection against more combinations but can reduce guaranteed coverage. The observed decline in the sensitivity study is a property of the declared graphs and resources. It is not an estimate of the economic cost of protection in a mine. Selecting a realistic uncertainty set would require independently observed access and battery information.
+
+\input{discussion-detail}
+
+\section{Limitations}
+The model is symbolic. It does not represent passage geometry, vehicle dynamics, sensing quality, ventilation or communication. The hazard index is not a calibrated probability. A path selected by weighted distance may be longer in physical distance than an alternative. The solver does not search all possible physical paths and does not account for return travel. A robot can finish at its last task under the model even when recovery would be impossible in practice.
+
+The sample contains only small generated missions. Its public seed range and authored distributions cannot represent the diversity of real mining environments. Bootstrap intervals describe resampling variation in the observed mission differences. They do not include uncertainty about the generator or model assumptions. A separate field study would need independent site observations, a defined target population and a protected evaluation set.
+
+The search has factorial route enumeration and exponential subset combination components. The implementation enforces small bounds on tasks, robots and scenarios. These bounds do not imply a measured latency guarantee for every accepted request. The baseline CPU campaign does not measure the exhaustive solver. A scalable method would require additional algorithmic and performance evidence.
+
+\input{limitations-detail}
+
+\section{Reproducibility}
+The repository contains the generator, protocol, full mission records and source identity checks. Run the study command from the repository root and compare its structured output with the committed second study record. The sensitivity command reproduces the exploratory budget analysis. The figure and table scripts read the committed evidence. Historical results require the source revision recorded with the earlier protocol.
+
+The implementation tests compare small instances with an independently coded all order coverage oracle and compare the CPU and browser results on committed fixtures. These checks verify parts of the symbolic computation. They do not validate the model against physical observations. The document's source and build commands are provided so the mathematical and empirical claims can be examined together.
+
+\input{reproduction-detail}
+
+\section{Conclusions}
+The bounded procedure makes the common commitment and scenario allocation decisions explicit. In the second synthetic study, the mean paired worst coverage differences were small and their intervals included zero. The evidence supports inspection of the algorithm and its assumptions. It does not establish general superiority, a novel theorem or field readiness.
+
+The matched experiment compares protected and empty commitments under identical exact search and scenario information. Its result does not support a coverage advantage for forced commitment. A field evaluation would require independently measured resources and access conditions, a defined site population and a held out evaluation protocol. Those requirements remain outside the present synthetic study.
+
+The present comparison also shows why nominal coverage and worst coverage should be reported separately. A common commitment can constrain a nominal allocation while preserving a different outcome in a difficult scenario. Both outcomes are visible in the records and can be checked without assuming that one aggregate score captures every operational preference.
+
+The next evaluation should record the number of protected tasks and the computational cost of each decision alongside coverage, so that any improvement can be interpreted against its resource requirements.

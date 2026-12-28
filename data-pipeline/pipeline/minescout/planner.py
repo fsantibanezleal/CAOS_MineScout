@@ -6,6 +6,7 @@ import heapq
 import json
 import math
 from collections import defaultdict
+from functools import lru_cache
 from typing import Any
 
 
@@ -70,13 +71,17 @@ def _path(graph: dict[str, list[tuple[str, str, float, float]]], start: str, goa
     q = [(0.0, start)]
     best = {start: 0.0}
     prev: dict[str, tuple[str, str]] = {}
+    settled: set[str] = set()
     while q:
         d, u = heapq.heappop(q)
-        if d != best.get(u):
+        if d != best.get(u) or u in settled:
             continue
+        settled.add(u)
         if u == goal:
             break
         for v, eid, length, risk in sorted(graph.get(u, [])):
+            if v in settled:
+                continue
             cost = length * (1.0 + risk)
             nd = d + cost
             if nd < best.get(v, math.inf) or (nd == best.get(v, math.inf) and eid < prev.get(v, ("", "~"))[1]):
@@ -92,6 +97,50 @@ def _path(graph: dict[str, list[tuple[str, str, float, float]]], start: str, goa
     return list(reversed(edges)), best[goal]
 
 
+def _route_index(graph):
+    """Cache shortest-path trees per mission; materialize edges only for accepted bids.
+
+    A full tree settles nodes in the same order as _path. Its lifetime is one plan,
+    so closures or changes to another mission cannot reuse stale routes.
+    """
+    @lru_cache(maxsize=None)
+    def tree(start):
+        queue = [(0.0, start)]
+        best, previous, metres = {start: 0.0}, {}, {start: 0.0}
+        settled = set()
+        while queue:
+            distance, node = heapq.heappop(queue)
+            if distance != best.get(node) or node in settled:
+                continue
+            settled.add(node)
+            for dest, edge_id, length, risk in sorted(graph.get(node, [])):
+                if dest in settled:
+                    continue
+                candidate = distance + length * (1.0 + risk)
+                if candidate < best.get(dest, math.inf) or (
+                    candidate == best.get(dest, math.inf) and edge_id < previous.get(dest, ("", "~"))[1]
+                ):
+                    best[dest] = candidate
+                    previous[dest] = (node, edge_id)
+                    metres[dest] = metres[node] + length
+                    heapq.heappush(queue, (candidate, dest))
+        return best, previous, metres
+
+    def route(start, goal, *, edges=False):
+        best, previous, metres = tree(start)
+        if goal not in best:
+            return None
+        if not edges:
+            return metres[goal], best[goal]
+        result, node = [], goal
+        while node != start:
+            node, edge_id = previous[node]
+            result.append(edge_id)
+        return list(reversed(result))
+
+    return route
+
+
 def plan(s: dict[str, Any], seed: int = 0) -> dict[str, Any]:
     validate(s)
     graph: dict[str, list[tuple[str, str, float, float]]] = defaultdict(list)
@@ -99,6 +148,7 @@ def plan(s: dict[str, Any], seed: int = 0) -> dict[str, Any]:
         if not e.get("closed", False):
             graph[e["from"]].append((e["to"], e["id"], float(e["length_m"]), float(e["hazard_index"])))
             graph[e["to"]].append((e["from"], e["id"], float(e["length_m"]), float(e["hazard_index"])))
+    route_index = _route_index(graph)
     robots = sorted(s["robots"], key=lambda x: x["id"])
     tasks = sorted(s["tasks"], key=lambda x: (-x["priority"], x["id"]))
     state = {r["id"]: {"node": r["node"], "elapsed": 0.0, "energy": 0.0, "edges": [], "tasks": []} for r in robots}
@@ -106,22 +156,19 @@ def plan(s: dict[str, Any], seed: int = 0) -> dict[str, Any]:
         candidates = []
         for robot in robots:
             st = state[robot["id"]]
-            found = _path(graph, st["node"], task["node"])
+            found = route_index(st["node"], task["node"])
             if found is None:
                 continue
-            route, weighted = found
-            # Physical length is looked up separately; weighted length only biases away from hazardous edges.
-            lengths = {e["id"]: e["length_m"] for e in s["edges"]}
-            length = sum(lengths[eid] for eid in route)
+            length, _ = found
             energy = length * robot["wh_per_m"]
             travel = length / robot["speed_mps"]
             new_e = st["energy"] + energy
             new_t = st["elapsed"] + travel + task["duration_s"]
             if new_e <= robot["battery_wh"] * (1.0 - robot["reserve_fraction"]) and new_t <= s["time_limit_s"]:
-                candidates.append((new_t, robot["id"], robot, st, route, length, energy, travel))
+                candidates.append((new_t, robot["id"], robot, st, st["node"], energy, travel))
         if candidates:
-            _, _, robot, st, route, length, energy, travel = min(candidates, key=lambda x: (x[0], x[1]))
-            st["edges"].extend(route)
+            _, _, robot, st, start, energy, travel = min(candidates, key=lambda x: (x[0], x[1]))
+            st["edges"].extend(route_index(start, task["node"], edges=True))
             st["tasks"].append(task["id"])
             st["node"] = task["node"]
             st["energy"] += energy
@@ -142,24 +189,23 @@ def auction_plan(s: dict[str, Any], seed: int = 0) -> dict[str, Any]:
     """
     validate(s)
     graph: dict[str, list[tuple[str, str, float, float]]] = defaultdict(list)
-    lengths = {e["id"]: float(e["length_m"]) for e in s["edges"]}
     for e in s["edges"]:
         if not e.get("closed", False):
             graph[e["from"]].append((e["to"], e["id"], float(e["length_m"]), float(e["hazard_index"])))
             graph[e["to"]].append((e["from"], e["id"], float(e["length_m"]), float(e["hazard_index"])))
+    route_index = _route_index(graph)
     robots = sorted(s["robots"], key=lambda x: x["id"])
     pending = {t["id"]: t for t in s["tasks"]}
     states = {r["id"]: {"node": r["node"], "elapsed": 0.0, "energy": 0.0, "edges": [], "tasks": []} for r in robots}
     while pending:
-        bids: list[tuple[float, str, str, dict[str, Any], list[str], float, float, float]] = []
+        bids: list[tuple[float, str, str, dict[str, Any], str, float, float, float]] = []
         for task in pending.values():
             for robot in robots:
                 st = states[robot["id"]]
-                route = _path(graph, st["node"], task["node"])
-                if route is None:
+                costs = route_index(st["node"], task["node"])
+                if costs is None:
                     continue
-                edge_ids, weighted_length = route
-                length = sum(lengths[eid] for eid in edge_ids)
+                length, weighted_length = costs
                 energy = length * float(robot["wh_per_m"])
                 travel = length / float(robot["speed_mps"])
                 elapsed = travel + float(task["duration_s"])
@@ -170,14 +216,14 @@ def auction_plan(s: dict[str, Any], seed: int = 0) -> dict[str, Any]:
                 # A larger bid is more priority per unit of marginal travel, risk, and dwell.
                 marginal_cost = elapsed + weighted_length * 0.01
                 bid = float(task["priority"]) / max(marginal_cost, 1e-9)
-                bids.append((bid, task["id"], robot["id"], task, edge_ids, length, energy, elapsed))
+                bids.append((bid, task["id"], robot["id"], task, st["node"], length, energy, elapsed))
         if not bids:
             break
-        _, task_id, robot_id, task, edge_ids, _, energy, elapsed = min(
+        _, task_id, robot_id, task, start, _, energy, elapsed = min(
             bids, key=lambda x: (-x[0], x[1], x[2])
         )
         st = states[robot_id]
-        st["edges"].extend(edge_ids)
+        st["edges"].extend(route_index(start, task["node"], edges=True))
         st["tasks"].append(task_id)
         st["node"] = task["node"]
         st["energy"] += energy

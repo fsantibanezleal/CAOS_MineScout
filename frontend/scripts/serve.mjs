@@ -5,7 +5,7 @@ import { servePages } from '@fasl-work/caos-app-shell/serve';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const dist = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
+const dist = process.env.CAOS_BUILD_DIR || join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 const portArg = process.argv.indexOf('--port');
 const port = portArg > 0 ? Number(process.argv[portArg + 1]) : 4173;
 const server = await servePages(dist, process.env.VITE_BASE || '/', port);

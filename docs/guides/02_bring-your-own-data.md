@@ -1,16 +1,10 @@
-# Guide: bring your own data
+# Use a synthetic mission
 
-A product applies to new data, not only to its baked cases. The door is contract 1
-(`data-pipeline/pipeline/io/contract.py`).
+Prepare a JSON document conforming to `docs/contracts/schemas/minescout-input.schema.json`.
+The validator also checks unique identifiers, finite values and references between nodes, edges, robots and tasks.
+Lengths use metres, speed uses metres per second, time uses seconds and energy uses watt-hours.
 
-1. Put the input in the documented format (see [`data/README.md`](../../data/README.md); in the example, a parameters
-   CSV with `case_id,beta,gamma,N,I0[,days]`) under `data/raw/`, which git ignores.
-2. Run the pipeline on it with a sandbox output, for example
-   `python data-pipeline/run.py <case> --output build/mine`. Contract 1 validates each record: rejected with its
-   reason when it breaks the schema or a range, flagged when plausible but unusual, accepted otherwise.
-3. The pipeline writes an artifact and a manifest in the same shapes as the built-in cases, and checks the result
-   against the expected ranges declared for it.
-4. In the web, the live engine re-runs any case with the reader's values; a reader exploring a parameter set does
-   not need a bake at all.
-
-If your data does not fit, extend contract 1 and its tests deliberately; never loosen it to let bad data through.
+Run `python data-pipeline/minescout_cli.py greedy <mission.json>` or select auction.
+For bounded uncertainty, use the recourse request schema and the recourse command.
+The output describes synthetic assignments and carries no safety clearance. Do not include mine telemetry or
+sensitive site maps in public files.

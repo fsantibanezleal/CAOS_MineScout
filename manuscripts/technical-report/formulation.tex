@@ -1,0 +1,80 @@
+\section{Introduction}
+Underground inspection presents a coordination problem even when each robot can navigate independently. An operator may need to examine several locations before a mission deadline while preserving enough battery for a reserve. An access change can invalidate a planned route and a task may remain unassigned. The published aerial mining deployment described in \cite{miningflight} provides a concrete setting for multi-agent coordination. The inspection and gas monitoring study in \cite{mininguav} illustrates why the distinction between an observation and an operational clearance matters. The charging study in \cite{minecharging} considers another resource decision that this implementation leaves outside its model.
+
+MineScout represents the planning question using an undirected graph and a finite collection of tasks. The implementation is intended for transparent comparison of allocation rules on authored examples. It cannot infer whether a tunnel is safe from a scalar hazard index. It also cannot command a robot or determine the quality of an inspection. Those distinctions affect the interpretation of every result in the report.
+
+The contributions are a common input and output boundary for the implemented policies, a bounded exhaustive recourse procedure, a symbolic event replay model, and a reproducible paired synthetic study. The browser provides a local workbench using the same planning definitions as the CPU producer. The exported records make it possible to compare results without depending on a running service. The remaining sections define the model and contracts, describe the procedures, and interpret the measured results within their stated limits.
+
+\subsection{Context for the modeling choices}
+Task allocation is a family of problems with different assumptions about robots, tasks and time. The taxonomy in \cite{gerkey} distinguishes single task robots from robots that can perform multiple tasks and distinguishes independent tasks from tasks that require coordination. The expanded analysis in \cite{korsah} considers dependencies between utilities and constraints. MineScout gives each task to at most one robot and does not model simultaneous cooperation. This makes a graph and a sequence of service decisions sufficient for the symbolic problem. It also excludes inspection tasks that require two robots to observe the same location at the same time.
+
+Assignment algorithms provide useful reference points for the decision structure. The Hungarian method solves a static assignment problem \cite{kuhn,kuhnchapter}. The auction algorithm in \cite{bertsekas} uses a distributed relaxation mechanism for assignment. The consensus based approach in \cite{choi} addresses coordination under a different communication model. The local sequential bid used here has neither a price equilibrium nor a communication protocol. Treating it as an implementation of either published algorithm would make the comparison misleading. The published methods motivate the policy family and clarify which assumptions have been removed.
+
+Routing introduces a sequence dependence absent from a static assignment matrix. Early vehicle dispatch and savings approaches illustrate how route construction changes the cost of later deliveries \cite{dantzig,clarke}. The vehicle routing literature also considers explicit time windows and depot constraints \cite{solomon,routingreview}. The collection in \cite{heldkarp} uses dynamic programming for sequencing, which motivates retaining the best partial result for a defined state. MineScout does not impose depot return or a separate time window for each task. Its per robot deadline is a simpler constraint and should not be substituted for those richer formulations.
+
+Graph search provides a route within the declared symbolic space. The heuristic search formulation in \cite{astar} can use a lower bound to focus exploration. Incremental search in \cite{dstar} can reuse information as terrain costs change. The current producer instead constructs and caches shortest path trees for a fixed active graph. Multi agent path finding can explicitly represent conflicts between agents \cite{cbs}. Sampling based motion planning addresses a continuous configuration space \cite{prm,karaman}. Neither collision resolution nor continuous configuration search is included in the current route model.
+
+Robust optimization distinguishes uncertainty sets from probability distributions. Set inclusive constraints appear in \cite{soyster}, while \cite{bental,bertsimas} develop approaches for uncertain optimization and the price of protection. Discrete network decisions have related robust formulations \cite{robustnetwork}. Adjustable decisions are treated in \cite{adjustable}. The finite event budget here is an authored design choice, not an estimate of event frequency. The selected commitment limits adaptability, and the remaining tasks can change across scenarios. The formulation is deliberately small enough to inspect through enumeration.
+
+Simulation studies require a distinction between implementation verification and validation of the modeled system. The guidance in \cite{sargent} motivates separate checks of code and assumptions. Computer experiment design and sampling methods address how the input space is explored \cite{experiments,latin}. Bootstrap resampling provides an empirical description of sampling variation under a stated sampling unit \cite{efron}. Approximation results in \cite{approximation} concern guarantees that require a defined optimization problem and assumptions. No approximation ratio is established for the greedy or auction policies in this implementation.
+
+\section{Problem formulation}
+Let $G=(V,E)$ be an undirected graph. An edge $e$ has length $d_e$ in metres and a dimensionless hazard index $h_e$ between zero and one. A closure removes the edge from the active graph. The route cost used to select a path is
+\begin{equation} w_e=d_e(1+h_e). \end{equation}
+This weight is a ranking device. It is not a probability of injury or a measured risk estimate. Given a path $P$, its physical distance and routing weight are
+\begin{equation} D(P)=\sum_{e\in P}d_e, \end{equation}
+\begin{equation} W(P)=\sum_{e\in P}w_e. \end{equation}
+The planner selects a minimum weight path and uses its distance for resource accounting. A path with smaller weight can have greater physical distance than another available path. The method does not search all paths subject to a battery constraint.
+
+Robot $r$ has speed $v_r$ in metres per second, battery capacity $B_r$ in watt hours, reserve fraction $q_r$, and consumption $c_r$ in watt hours per metre. A task $j$ has location $n_j$, priority $p_j$ and service duration $s_j$ in seconds. For a leg from the current node to task $j$, the increments are
+\begin{equation} \Delta t_{rj}=D(P_{rj})/v_r+s_j, \end{equation}
+\begin{equation} \Delta b_{rj}=c_rD(P_{rj}). \end{equation}
+No energy is charged for service time. If $t_r$ and $b_r$ are the accumulated time and energy, the leg is feasible only if
+\begin{equation} t_r+\Delta t_{rj}\leq T, \end{equation}
+\begin{equation} b_r+\Delta b_{rj}\leq B_r(1-q_r). \end{equation}
+Here $T$ is a per robot mission time limit. The model does not require a return to the starting node. Each task can be assigned at most once. With binary indicator $x_j$ for assignment, covered priority is
+\begin{equation} C(x)=\sum_j p_jx_j. \end{equation}
+Unassigned tasks remain visible in the result. Their absence from a route does not imply that they have been inspected.
+
+For recourse, let $\mathcal{S}$ contain the declared base case, permitted edge closures, battery reductions and combinations. A budget $\Gamma$ limits the number of simultaneous events. A reduced battery scale is counted as one event. The implementation considers no more than one battery scale in a scenario. For a protected task and robot pair $z$, the task is the first task of that robot in every scenario. A candidate is rejected if it is infeasible in any scenario. Each scenario has its own remaining route assignment $x^\xi$. The candidate score uses
+\begin{equation} C_{\min}(z)=\min_{\xi\in\mathcal{S}} C(x^\xi), \end{equation}
+\begin{equation} T_{\max}(z)=\max_{\xi\in\mathcal{S}}\sum_r t_r^\xi, \end{equation}
+\begin{equation} E_{\max}(z)=\max_{\xi\in\mathcal{S}}\sum_r b_r^\xi. \end{equation}
+The selection maximizes the first quantity and minimizes the next two in order. The maxima need not occur in the same scenario. A candidate with no protected task is also evaluated. These definitions describe a finite decision model and do not estimate the probability of a closure.
+
+\input{model-detail}
+
+\section{Notation}
+Table~\ref{tab:notation} fixes the units used by the contracts and equations. Priority is an input score whose scale is authored for the synthetic examples. Adding priorities is a modeling assumption and should be reconsidered if a site uses ordinal categories.
+\begin{table}[ht]\centering
+\caption{Symbols and units used by the graph planner and finite scenario evaluation in the synthetic mission model.}\label{tab:notation}
+\begin{tabular}{lll}\toprule Symbol & Meaning & Unit\\\midrule
+$V,E$ & Nodes and edges & count\\
+$d_e,h_e$ & Edge length and index & m, dimensionless\\
+$w_e$ & Routing weight & m\\
+$v_r,B_r$ & Speed and capacity & m/s, Wh\\
+$q_r,c_r$ & Reserve and consumption & fraction, Wh/m\\
+$s_j,p_j$ & Service and priority & s, score\\
+$T,\Gamma$ & Time limit and event budget & s, count\\
+$\mathcal{S}$ & Finite scenario set & count\\\bottomrule\end{tabular}
+\end{table}
+Table~\ref{tab:notation} separates the routing weight from the energy and time quantities. Although both distance and weight have length units, substituting weight for distance would overstate energy on hazardous edges. The implementation records the chosen edge identifiers so that an independent replay can recover the distance.
+
+The notation also separates the task set from the robot set. Write $J$ for the tasks and $R$ for the robots. A route is an ordered list of tasks associated with one robot. A solution consists of one list for each robot. The lists must be disjoint because completing a task twice would count its priority twice. The union can be a strict subset of $J$. This allows the model to represent infeasibility without assigning an artificial penalty that might obscure the coverage result.
+
+For a robot with task list $(j_1,\ldots,j_k)$, the starting location is $n_{r0}$ and the successive legs are $P_{r1},\ldots,P_{rk}$. The accumulated quantities are
+\begin{equation} t_r=\sum_{\ell=1}^{k}\left(D(P_{r\ell})/v_r+s_{j_\ell}\right), \end{equation}
+\begin{equation} b_r=c_r\sum_{\ell=1}^{k}D(P_{r\ell}). \end{equation}
+The empty list has zero time and energy. The formulas are valid because the model uses a constant speed and a constant consumption rate for each robot. Service duration contributes to time only. These assumptions allow the implementation to update resources incrementally. They would be insufficient for a robot whose consumption depends on slope, load or inspection sensor usage.
+
+The scenario superscript on a quantity denotes evaluation with a particular closure set and battery scale. If $\alpha$ is the scale, the available energy is
+\begin{equation} b_r^{\mathrm{available}}=\alpha B_r(1-q_r). \end{equation}
+The scale changes capacity before the reserve fraction is applied. The model does not interpret a scale as a probability. A task with zero duration at the current node can have zero marginal time and energy. The auction uses a positive denominator floor to make that case defined. Identifiers resolve remaining ties so that repeated runs can be compared.
+
+Time is a per robot limit rather than a limit on the sum across robots. Summed time measures the total assigned robot effort. Two robots each operating for the same interval can have a summed time twice the elapsed wall clock duration. No global synchronization is inferred from that sum. The world replay separately applies ordered events and records each robot's own elapsed time. These distinctions prevent a short reported total from being mistaken for a real completion time.
+
+An equivalent view of the feasible allocation is a collection of ordered subsets of tasks, one for each robot. For robot $r$, denote its ordered subset by $\pi_r$. Define $P_{r\ell}$ by applying the route rule to the previous task node and the next task node in that list. A list is infeasible if any leg has no path in the active graph. Otherwise its resource totals are calculated by the sums above. The full allocation is feasible when every list is feasible and no task occurs in two lists. This representation makes explicit why assigning a task cannot be evaluated independently of its position in a list.
+
+The route rule is part of the model. It is possible for a robot to have sufficient energy for a path that the weighted rule does not select. The solver can then reject a task even though another physical route exists. Conversely, a feasible symbolic route says nothing about the geometry or stability of the corresponding passage. These two directions of error matter when interpreting an unassigned task and when deciding whether a computed assignment should be inspected further.
+
+The uncertainty budget changes the set of constraints rather than the probability of an event. If the budget increases while the underlying uncertain edges and scales remain fixed, every scenario at the smaller budget remains in the larger set. A commitment feasible in the larger set is therefore feasible in the smaller set. The best achievable worst coverage cannot increase solely by adding scenarios under the same commitment family. Reported time and energy need not be monotone because the winning commitment and the selected allocations can change.

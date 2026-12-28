@@ -1,0 +1,17 @@
+{
+  "schema": "minescout.synthetic-study-protocol/v1",
+  "first_seed": 948200,
+  "missions": 24,
+  "bootstrap_seed": 18431,
+  "bootstrap_draws": 5000,
+  "primary": "paired mission-level difference in worst-scenario covered priority, recourse minus each baseline",
+  "sampling_unit": "synthetic mission; scenarios within a mission are dependent",
+  "scope": "prospective synthetic generator study; no field validation or sealed independent holdout",
+  "source_sha256": {
+    "data-pipeline/pipeline/minescout/planner.py": "a0b9a7eed5404ef2e48c9d2a27530b289bf34612107c6ad1a3a200e9c4898d1c",
+    "data-pipeline/pipeline/minescout/recourse.py": "d5c0f146f983841385143b55bc9ced794bb3592d0a0d4b3dfe962f96dba207d7",
+    "data-pipeline/pipeline/minescout/evaluation.py": "3ab0c8dd0a6f5a02c57af822cc6821cea5ffb7fcb783a25e2d60e50968b424ed",
+    "data-pipeline/pipeline/minescout/study.py": "3fbc61ad28409356239606201ce94fdbab6487d30f2bc9f9a35e00de40dad53d"
+  },
+  "amendment": "After first execution, normalize source hashes to LF for portable Git checkouts. No policies, seeds, metrics or sampling rules changed. Initial results were inspected before this administrative amendment."
+}

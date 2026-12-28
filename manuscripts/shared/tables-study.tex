@@ -1,0 +1,54 @@
+\begin{table}[ht]\centering
+\caption{Design and sampling units for the prospective synthetic study of bounded inspection allocation across generated missions.}\label{tab:protocol}
+\begin{tabular}{ll}
+\toprule
+Quantity & Value \\
+\midrule
+Missions & 24 \\
+First seed & 949400 \\
+Last seed & 949423 \\
+Robots per mission & 2 \\
+Tasks per mission & 3 \\
+Bootstrap draws & 5000 \\
+Sampling unit & Mission \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]\centering
+\caption{Paired worst coverage differences and percentile intervals across complete synthetic missions for both baseline policies.}\label{tab:comparisons}
+\begin{tabular}{llll}
+\toprule
+Baseline & Mean & 95\% interval & W/T/L \\
+\midrule
+auction & 0.125 & 0.000 to 0.375 & 1/23/0 \\
+greedy & 0.208 & 0.000 to 0.500 & 3/21/0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]\centering
+\caption{Mean base scenario coverage gap to the perfect information oracle on the same synthetic mission graphs.}\label{tab:oracle}
+\begin{tabular}{lll}
+\toprule
+Policy & Mean gap & Maximum gap \\
+\midrule
+greedy & 0.000 & 0.000 \\
+auction & 0.292 & 5.000 \\
+recourse & 0.250 & 5.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]\centering
+\caption{Exploratory event budget sensitivity on reused synthetic missions with mean worst coverage and scenario counts.}\label{tab:sensitivity}
+\begin{tabular}{lll}
+\toprule
+Budget & Mean coverage & Scenarios \\
+\midrule
+0 & 7.958 & 1.00 \\
+1 & 6.958 & 4.00 \\
+2 & 5.875 & 7.00 \\
+\bottomrule
+\end{tabular}
+\end{table}

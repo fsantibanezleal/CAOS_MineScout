@@ -5,8 +5,8 @@
   "type": "object",
   "required": ["schema", "algorithm", "request_sha256", "uncertainty_budget", "uncertainty_scenarios", "protected_commitment", "worst_case", "scenario_results", "synthetic_only", "safety_clearance"],
   "properties": {
-    "schema": {"const": "minescout.recourse-result/v1"},
-    "algorithm": {"const": "budgeted-common-commitment-exact-recourse/v1"},
+    "schema": {"const": "minescout.recourse-result/v2"},
+    "algorithm": {"const": "budgeted-common-commitment-exact-recourse/v2"},
     "request_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
     "uncertainty_budget": {"type": "integer", "minimum": 0, "maximum": 4},
     "uncertainty_scenarios": {"type": "integer", "minimum": 1, "maximum": 128},
