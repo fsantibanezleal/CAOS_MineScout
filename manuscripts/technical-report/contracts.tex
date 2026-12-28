@@ -68,3 +68,5 @@ The OpenAPI document defines the optional read only interface for listing and re
 Consumers must handle the not found and unavailable responses without substituting a successful empty document. The API is an integration option for a local process and is not required by the Pages deployment. Tests exercise the actual HTTP application against a temporary indexed export. A public deployment of this service would require separate operational decisions about authentication, rate limits and hosting. Those facilities are outside the static product's release topology.
 
 The service has no write endpoint. A client requiring a new plan must invoke the documented local producer or the browser planner with a validated request.
+
+\input{contract-tables}

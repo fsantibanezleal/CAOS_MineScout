@@ -39,7 +39,7 @@ The exploratory sensitivity changes the event budget while retaining the observe
 
 At budget zero the only scenario is the base case. At budget one a single closure or battery reduction is allowed. At budget two the family also contains the two closures together and mixed closure and battery events. The larger family includes all the smaller family's scenarios. A lower worst coverage can result when a new scenario makes a formerly feasible task unreachable or exhausts a robot's resources.
 
-This ablation changes the uncertainty family. It does not isolate the effect of requiring a protected first task. To isolate that effect, one could compare the best nonempty commitment with the empty commitment under identical scenario solvers and record how often the choices differ. That comparison would need a new protocol if used for a confirmatory claim. The current analysis also does not vary the heuristic hazard coefficient or introduce physical measurements.
+The budget sensitivity changes the uncertainty family and cannot isolate the protected first task. A separate prospective protocol compares the best feasible nonempty commitment with the empty commitment on twenty four fresh synthetic missions. Both arms use identical scenarios, route rules and exact search. The nonempty arm must assign its chosen first task to the same robot across scenarios. The empty arm permits independent choices in each scenario.
 
 \input{ablation-detail}
 
@@ -73,7 +73,7 @@ The implementation tests compare small instances with an independently coded all
 \section{Conclusions}
 The bounded procedure makes the common commitment and scenario allocation decisions explicit. In the second synthetic study, the mean paired worst coverage differences were small and their intervals included zero. The evidence supports inspection of the algorithm and its assumptions. It does not establish general superiority, a novel theorem or field readiness.
 
-The next experiment should compare protected and empty commitments under identical exact search and scenario information. A field evaluation would require independently measured resources and access conditions, a defined site population and a held out evaluation protocol. Those requirements remain outside the present synthetic study.
+The matched experiment compares protected and empty commitments under identical exact search and scenario information. Its result does not support a coverage advantage for forced commitment. A field evaluation would require independently measured resources and access conditions, a defined site population and a held out evaluation protocol. Those requirements remain outside the present synthetic study.
 
 The present comparison also shows why nominal coverage and worst coverage should be reported separately. A common commitment can constrain a nominal allocation while preserving a different outcome in a difficult scenario. Both outcomes are visible in the records and can be checked without assuming that one aggregate score captures every operational preference.
 
